@@ -17,6 +17,8 @@ const modes = [
   ["无人机目标计数", "无人机计数"],
 ];
 
+// 地址 #identify/image 和 #identify/audio 共用下面的识别表单。要改上传框与结果栏的排列，在同目录 identify.html 搜索 id="recognize"。
+// 要查一段鸟声的来源，跟踪 samples 中的 asset_id 到 /api/file/编号。仓库自带的录音位于 assets/audio/。
 export async function identify(type, routeParams, renderId) {
   const audio = type === "audio",
     signed = Boolean(U.who.id),

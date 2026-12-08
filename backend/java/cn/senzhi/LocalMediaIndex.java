@@ -28,8 +28,9 @@ class LocalMediaIndex implements ApplicationRunner {
 
   private Set<String> libraryFiles() throws IOException {
     var files = new HashSet<String>();
-    if (Files.isDirectory(media.atlasDirectory())) {
-      try (var archives = Files.newDirectoryStream(media.atlasDirectory(), "[0-9][0-9].zip")) {
+    for (Path directory : media.atlasDirectories()) {
+      if (!Files.isDirectory(directory)) continue;
+      try (var archives = Files.newDirectoryStream(directory, "[0-9][0-9].zip")) {
         for (var shard : archives) {
           String prefix = "atlas/" + shard.getFileName().toString().substring(0, 2) + "/";
           try (var zip = new ZipFile(shard.toFile())) {
@@ -38,8 +39,9 @@ class LocalMediaIndex implements ApplicationRunner {
         }
       }
     }
-    if (Files.isDirectory(media.birdDirectory())) {
-      try (var entries = Files.list(media.birdDirectory())) {
+    for (Path directory : media.birdDirectories()) {
+      if (!Files.isDirectory(directory)) continue;
+      try (var entries = Files.list(directory)) {
         entries.filter(Files::isRegularFile).forEach(p -> files.add("bird-audio/" + p.getFileName()));
       }
     }
@@ -55,7 +57,7 @@ class LocalMediaIndex implements ApplicationRunner {
       String name = row.getString("storage");
       boolean present = files.contains(name);
       if (name.startsWith("guide/")) present = new ClassPathResource("static/" + name).exists();
-      else if (!name.contains("/")) present = Files.isRegularFile(media.uploadDirectory().resolve(name));
+      else if (!name.contains("/")) present = media.attachment(name).isReadable();
       if (present) ids.add(row.getLong("id"));
     });
     db.update("delete from local_media");

@@ -7,6 +7,8 @@ import { loadTemplateFile, renderTemplate } from "../../templates.js";
 import * as U from "../../ui.js";
 import { html as h, go, head, setRoot, submit, toast } from "../../ui.js";
 
+// 从 #new/task 找调查任务输入框，先看下表中 task 对应的 pages/field/forms/task.html。
+// 表单外框及保存按钮在 record-editor.html，提交时本脚本再合并附件编号和地图点位。
 const editorForms = new Map([
   ["question", "pages/expert/forms/question.html#fields"],
   ["expertApplication", "pages/expert/forms/expert-application.html#fields"],

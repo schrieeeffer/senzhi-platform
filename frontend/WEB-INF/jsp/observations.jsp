@@ -1,5 +1,9 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%--
+  个人观察手记由服务器渲染。阅读顺序是 ObservationServlet.doGet 放入 request 属性，本 JSP 用这些属性生成 HTML。
+  列表的增强脚本在 frontend/pages/observations/observation-list.js。浏览器入口是 /practice/observations。
+--%>
 <!doctype html>
 <html lang="zh-CN">
     <head>

@@ -94,39 +94,52 @@ async function render(event) {
   document.title = (titles[part] || names[arg] || "森知") + " · 森知";
   window.scrollTo(0, 0);
   try {
+    // part 是 # 后面的页面名，arg 是第二段的编号或类型。例如 #identify/audio 在 identify 分支中选择声音页面。
+    // 下面每个分支旁写有实际页面文件。需要查某一块数据时，在对应脚本中找 apiGet 或 apiPost，再按旁边标出的 Java 方法往下读。
     switch (part) {
+      // 野外作业地图 → pages/field/survey-map.html。位置和图层交互分别看 map-controls.js、area-layers.js。
       case "fieldmap":
         await fieldMap(q, mark);
         break;
+      // 离线采集与轨迹 → pages/field/offline-collection.html 和同名 JS。草稿先写浏览器，补传进入 FieldExtensions.sync。
       case "fieldkit":
         await (await import("./pages/field/offline-collection.js")).fieldKit(q, mark);
         break;
+      // 个体样本库 → pages/identify/individuals.html 和同名 JS，列表读取 individual 类型的记录。
       case "individuals":
         await (await import("./pages/identify/individuals.js")).individuals(mark);
         break;
+      // 首页“查图鉴”搜索框 → pages/home/home.html 的 search-panel。home.js 把输入的 q 带到 #atlas。
       case "home":
         await home(mark);
         break;
+      // 三个账号页面分别对应 frontend/login.html、register.html、reset.html。pages/auth/auth-form.js 按各表单的 action 提交。
       case "login":
       case "register":
       case "reset":
         await auth(part, q, mark);
         break;
+      // 我的工作台 → pages/account/account.html 的 workspace-group。account.js 的 workspace 按身份显示可进入的业务。
       case "workspace":
         workspace();
         break;
+      // 个人资料 → pages/account/account.html 的 profile-settings。account.js 的 profile 读取和保存个人资料。
       case "profile":
         profile();
         break;
+      // 物种图鉴 → pages/atlas/species-list.html 和同名 JS。左边分类树另看 taxonomy-tree.html、taxonomy-tree.js。
       case "atlas":
         await showAtlas(q, mark);
         break;
+      // 观察社区 → pages/community/feed.html。feed.js 获取信息流，cards.html 排列每条帖子。
       case "community":
         await (await import("./pages/community/feed.js")).community(q, mark);
         break;
+      // 社区帖子详情 → pages/community/thread.html。discussion.html 和 discussion.js 负责评论楼层与回复。
       case "thread":
         await (await import("./pages/community/thread.js")).thread(+arg, q, mark);
         break;
+      // 列表页共用 pages/records/record-list.html 和 record-list.js。arg 是记录类型，如 task 是调查任务。下面另处理社区帖子。
       case "list":
         if (
           !Object.prototype.hasOwnProperty.call(names, arg) &&
@@ -143,23 +156,29 @@ async function render(event) {
         }
         await showList(arg, q, mark);
         break;
+      // 详情页先由 pages/records/record-detail.js 查 row.kind。物种转 species-profile.html，社区帖子视访问场景转 thread.html，其余使用 record-detail.html。
       case "item":
         await showDetail(+arg, q, mark);
         break;
+      // 调查成果与 CSV 导出 → pages/field/survey-results.html 和同名 JS。筛选交 SurveyQueryController.results，下载交 export。
       case "export":
         await showFieldResults(q, mark);
         break;
+      // “角色授权及操作追踪” → pages/admin/account-audit.html 和同名 JS，后端入口在 AdminController。
       case "audit":
         await auditDesk(q, mark);
         break;
+      // 系统概览 → pages/admin/overview.html。样本图表与明细在 overview-samples.html，按筛选条件从 Reports 读取统计。
       case "overview":
         await showOverview(q, mark);
         break;
+      // 新建帖子用 pages/community/compose.html。其他表单由 pages/editor/record-editor.js 按 arg 选取相应业务的 forms/*.html。
       case "new":
         if (arg === "post")
           await (await import("./pages/community/compose.js")).composePost(null, q, mark);
         else await editor(arg, q, mark);
         break;
+      // 编辑时先按编号读取原记录。帖子使用 compose.html，其他类型与新建共用业务字段模板，并回填原值。
       case "edit": {
         // 编辑地址里的编号交给 RecordController.detail。返回的 row.kind 决定打开社区编辑页还是通用表单，
         // row 和权限字段用于回填与权限判断。
@@ -177,9 +196,11 @@ async function render(event) {
         } else await editor(d.row.kind, q, mark, { ...d.row, files: d.files });
         break;
       }
+      // “识图”和“知音”都用 pages/identify/identify.html 的 recognition 表单。identify.js 用 arg 区分 image 和 audio，频谱见 audio-tools.js。
       case "identify":
         await identify(arg, q, mark);
         break;
+      // “知道自然问答” → pages/chat/chat.html 的 conversation 和 welcome。chat.js 管理发送与显示，登录用户的问题交 ChatController.ask。
       case "chat":
         await chat(q, mark);
         break;

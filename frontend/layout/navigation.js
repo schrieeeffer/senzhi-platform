@@ -2,6 +2,7 @@ import { renderTemplate } from "../templates.js";
 import * as U from "../ui.js";
 import { atlasManagement } from "./access.js";
 import { refreshNoticeBadge } from "../pages/account/notice-badge.js";
+// 工作台里显示的入口名称和 # 地址在这里配对。找到名称后，可以用对应地址的第一段到 app.js 查页面模板。
 export function workspaceGroups() {
   const groups = [
     [

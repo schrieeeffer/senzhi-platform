@@ -169,8 +169,8 @@ final class CatalogTables {
               "高"
             },
             """
-select s.species_id,f.filename,case when a.photo_id is null then 'frontend/'||f.storage
-  else 'database/atlas-images/'||substring(f.storage,7,2)||'.zip!'||a.photo_id||'.jpg' end,
+select s.species_id,f.filename,case when f.storage like 'guide/%' then 'assets/images/species-photos/'||substring(f.storage,7)
+  else 'assets/images/atlas-archives/'||substring(f.storage,7,2)||'.zip!'||substring(f.storage,10) end,
   f.bytes,f.credit,f.source_url,a.license,a.sha256,a.width,a.height
 from item s join asset f on f.id=s.asset_id join local_media lm on lm.asset_id=f.id join item sp on sp.id=s.species_id and sp.public_view and not sp.deleted left join atlas_image a on a.storage=f.storage
 where s.kind='sample' and not s.deleted and s.public_view and f.mime like 'image/%'

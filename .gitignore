@@ -15,7 +15,6 @@ local.properties
 !/model-config/*.example.json
 .runtime/
 # Local content, uploads, downloaded archives and model weights
-/frontend/guide/
 /data/
 /database/
 /datasets/
@@ -40,12 +39,8 @@ __pycache__/
 
 # Redistributable clone-and-run demo files
 !/demo/windows/*.zip
-!/frontend/guide/
-!/data/
-/data/*
-!/data/uploads/
 !/database/
-!/database/atlas-images/*.zip
+!/assets/images/atlas-archives/*.zip
 !/android/senzhi-field.apk
 !/target/
 /target/*

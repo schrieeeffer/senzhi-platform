@@ -1,5 +1,7 @@
 import { apiGet, apiPost } from "./api.js";
 import { renderTemplate } from "./templates.js";
+// 跨页面共用的表单、弹窗和导航函数在这里。某块页面的布局可从 pages/ 下相应 HTML 开始。
+// 例如登录控件的 name 写在 login.html，取值和提交在 pages/auth/auth-form.js。这里的 formData 负责把具名控件读成对象。
 export const names = {
   species: "物种图鉴",
   taxon: "分类节点",

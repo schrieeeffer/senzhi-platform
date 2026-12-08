@@ -1,5 +1,9 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%--
+  编辑观察草稿由服务器渲染。阅读顺序是 ObservationServlet.doGet 放入 request 属性，本 JSP 用这些属性生成 HTML。
+  点击保存时浏览器把表单直接提交给 ObservationServlet.doPost。浏览器入口是 /practice/observations。
+--%>
 <!doctype html>
 <html lang="zh-CN">
     <head>

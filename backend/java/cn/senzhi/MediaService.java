@@ -19,23 +19,41 @@ import org.springframework.web.multipart.MultipartFile;
 public class MediaService {
   final Store st;
   final Path dir;
-  final Path atlasDirectory;
-  final Path birdDirectory;
+  private final List<Path> atlasDirectories;
+  private final List<Path> birdDirectories;
 
   MediaService(
       Store st,
       @Value("${senzhi.data}") String dir,
-      @Value("${senzhi.atlas-images:database/atlas-images}") String atlasDirectory,
-      @Value("${senzhi.bird-audio:database/bird-audio}") String birdDirectory) {
-    this.atlasDirectory = Path.of(atlasDirectory).toAbsolutePath().normalize();
-    this.birdDirectory = Path.of(birdDirectory, "media").toAbsolutePath().normalize();
+      @Value("${senzhi.atlas-images:}") String atlasDirectory,
+      @Value("${senzhi.bird-audio:}") String birdDirectory) {
+    // 随项目提供的素材在 assets。旧安装放在 database 下的补充素材也可以继续读取。
+    this.atlasDirectories = atlasDirectory.isBlank()
+        ? List.of(Path.of("assets/images/atlas-archives"), Path.of("database/atlas-images"))
+        : List.of(Path.of(atlasDirectory));
+    this.birdDirectories = birdDirectory.isBlank()
+        ? List.of(Path.of("assets/audio/bird-recordings"), Path.of("database/bird-audio/media"))
+        : List.of(Path.of(birdDirectory, "media"));
     this.st = st;
     this.dir = Path.of(dir, "uploads").toAbsolutePath().normalize();
   }
 
-  Path uploadDirectory() { return dir; }
-  Path atlasDirectory() { return atlasDirectory; }
-  Path birdDirectory() { return birdDirectory; }
+  List<Path> atlasDirectories() {
+    return atlasDirectories;
+  }
+
+  List<Path> birdDirectories() {
+    return birdDirectories;
+  }
+
+  // 用户上传的原件优先读运行目录。随库的图片附件和专家申请文本在打包时放入 demo-attachments。
+  Resource attachment(String storage) {
+    Path file = dir.resolve(storage).normalize();
+    if (!file.startsWith(dir)) throw Problem.missing();
+    var uploaded = new FileSystemResource(file);
+    if (uploaded.isReadable() || !dir.equals(file.getParent())) return uploaded;
+    return new ClassPathResource("demo-attachments/" + file.getFileName());
+  }
 
   String type(byte[] b) {
     if (b.length < 12) throw Problem.bad("文件内容不完整");
@@ -201,7 +219,7 @@ public class MediaService {
     return ResponseEntity.ok()
         .cacheControl(CacheControl.noStore())
         .contentType(MediaType.parseMediaType((String) m.get("mime")))
-        .body(new FileSystemResource(dir.resolve(storage)));
+        .body(attachment(storage));
   }
 
   private boolean library(String storage) {
@@ -210,34 +228,44 @@ public class MediaService {
 
   private Resource birdAudio(String path) {
     if (!path.matches("bird-audio/(XC|IN|WM|GB)[0-9]+[.](mp3|wav|m4a|flac|ogg|aac)")) throw Problem.missing();
-    return new FileSystemResource(birdDirectory.resolve(path.substring("bird-audio/".length())));
+    String filename = path.substring("bird-audio/".length());
+    for (Path directory : birdDirectories) {
+      Path file = directory.resolve(filename);
+      if (Files.isRegularFile(file)) return new FileSystemResource(file);
+    }
+    throw Problem.missing();
   }
 
   private Resource atlasPhoto(String path) {
     if (!path.matches("atlas/[0-9]{2}/[0-9]+[.]jpg")) throw Problem.missing();
     var parts = path.split("/");
-    try (var archive =
-        new java.util.zip.ZipFile(atlasDirectory.resolve(parts[1] + ".zip").toFile())) {
-      var entry = archive.getEntry(parts[2]);
-      if (entry == null) throw Problem.missing();
-      try (var input = archive.getInputStream(entry)) {
-        return new ByteArrayResource(input.readAllBytes());
+    for (Path directory : atlasDirectories) {
+      Path shard = directory.resolve(parts[1] + ".zip");
+      if (!Files.isRegularFile(shard)) continue;
+      try (var archive = new java.util.zip.ZipFile(shard.toFile())) {
+        var entry = archive.getEntry(parts[2]);
+        if (entry == null) continue;
+        try (var input = archive.getInputStream(entry)) {
+          return new ByteArrayResource(input.readAllBytes());
+        }
+      } catch (IOException e) {
+        throw Problem.missing();
       }
-    } catch (IOException e) {
-      throw Problem.missing();
     }
+    throw Problem.missing();
   }
 
   ResponseEntity<Resource> open(Actor a, long id) {
     var m = metadata(a, id);
     String path = (String) m.get("storage");
+    // path 是数据库的介质编号。guide/ 对应 pom.xml 中的三组公开样本，附件经过上面的权限检查后读取。
     Resource resource =
         path.startsWith("guide/")
             ? new ClassPathResource("static/" + path)
             : path.startsWith("atlas/")
                 ? atlasPhoto(path)
                 : path.startsWith("bird-audio/") ? birdAudio(path)
-                : new FileSystemResource(dir.resolve(path));
+                : attachment(path);
     if (!resource.exists()) throw Problem.missing();
     return ResponseEntity.ok()
         .contentType(MediaType.parseMediaType((String) m.get("mime")))

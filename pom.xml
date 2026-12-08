@@ -69,6 +69,33 @@
           <exclude>WEB-INF/**</exclude>
         </excludes>
       </resource>
+      <!-- 图鉴照片、辨识录音和测试音在源码中分开。数据库已有的 guide/文件名与浏览器旧链接共用这个打包地址。 -->
+      <resource>
+        <directory>assets/images/species-photos</directory>
+        <targetPath>static/guide</targetPath>
+        <filtering>false</filtering>
+      </resource>
+      <resource>
+        <directory>assets/audio/identification-samples</directory>
+        <targetPath>static/guide</targetPath>
+        <filtering>false</filtering>
+      </resource>
+      <resource>
+        <directory>assets/audio/test-tones</directory>
+        <targetPath>static/guide</targetPath>
+        <filtering>false</filtering>
+      </resource>
+      <!-- 示例上传附件由 MediaService 按记录权限读取。打包位置位于私有 classpath。 -->
+      <resource>
+        <directory>assets/images/example-attachments</directory>
+        <targetPath>demo-attachments</targetPath>
+        <filtering>false</filtering>
+      </resource>
+      <resource>
+        <directory>assets/text/expert-applications</directory>
+        <targetPath>demo-attachments</targetPath>
+        <filtering>false</filtering>
+      </resource>
     </resources>
     <plugins>
       <plugin>
@@ -89,6 +116,7 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-war-plugin</artifactId>
         <configuration>
+          <!-- frontend/WEB-INF/jsp 的两个 JSP 由 ObservationServlet 转发渲染。WAR 把它们保存在 WEB-INF/jsp。 -->
           <warSourceDirectory>frontend</warSourceDirectory>
           <warSourceIncludes>WEB-INF/**</warSourceIncludes>
         </configuration>

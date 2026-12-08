@@ -1,5 +1,7 @@
 // 路径以 /api/ 为起点，对应 Java 控制器上的 @GetMapping 或 @PostMapping。
 // 调用页面已把筛选条件放进 URL。request 随请求带上会话 Cookie，Java 的 @GetMapping 从路径和查询串取值。
+// 这里是前端共用的 HTTP 入口。要查“哪个按钮发出了请求”，先在 pages/ 下搜接口路径。
+// 要查“Java 接到了哪里”，在浏览器网络面板点开该请求，响应标头 X-Senzhi-Handler 给出具体类名和方法名。
 export function apiGet(path, options = {}) {
   return request(path, { credentials: "same-origin", ...options });
 }

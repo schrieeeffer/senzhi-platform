@@ -16,6 +16,12 @@
       href="#content"
       >跳到正文</a
     >
+    <!--
+      从运行页面找源码：先看地址栏 # 后的第一段，在 frontend/app.js 找同名 case。
+      例如 #atlas 打开物种图鉴。搜索框和物种表在 pages/atlas/species-list.html，同名 .js 将关键词交给 AtlasController.searchSpecies。
+      点开物种后的 #item/编号 共用详情入口。页面里的“生境”属于 pages/atlas/species-profile.html，数据来自 GET /api/item/编号。
+      顶栏和侧栏看 layout/navigation.html 与 navigation.js。照片、录音和供下载的文本附件从仓库根目录 assets/ 查找。
+    -->
     <div id="shell"></div>
     <div id="toasts" aria-live="polite"></div>
     <dialog id="modal"></dialog>

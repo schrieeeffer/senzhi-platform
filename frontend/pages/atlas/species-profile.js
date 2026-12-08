@@ -8,6 +8,8 @@ import { renderTemplate } from "../../templates.js";
 import { html as h, ext, ref, setRoot, go, url, kv, btn, refresh, role } from "../../ui.js";
 import * as U from "../../ui.js";
 
+// 从物种档案的“生境”“形态特征”反查数据，从同目录 species-profile.html 的 habitat、morphology 区块开始。
+// 本函数把档案字段与带出处的资料拼成各段，记录详情由 RecordController.detail → RecordDetails.read 提供。
 function renderCitedFacts(title, field, editorial, profiles) {
   const used = new Set();
   const sources = [];

@@ -1,4 +1,5 @@
 // Java 在启动时填入内容指纹和完整文件清单。业务数据和离线草稿不在这个缓存中。
+// 这是浏览器在后台运行的 Service Worker。离线采集表单的按钮、点位与记录处理在 pages/field/offline-collection.js。
 const version = "__UI_RELEASE__";
 const files = /* UI_FILES */ [];
 const base = "/ui/" + version + "/";

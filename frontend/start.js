@@ -1,4 +1,5 @@
 // 启动脚本和 app.js 在同一版本目录，所有相对 import 都沿用这个版本。
+// 打开网页时先执行这里的版本检查并启动 app.js。页面地址与其业务文件的对照写在 app.js 的 switch (part) 旁。
 const base = new URL("./", import.meta.url).pathname;
 let editing = false;
 let checking = false;

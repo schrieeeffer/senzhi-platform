@@ -1,4 +1,6 @@
 // 模板键就是相对 frontend/ 的真实文件路径和 <template id>。
+// 键是业务目录名，下面列出切换到这个业务时要读取的 HTML 文件。
+// 浏览器中检查一个元素，向上找 data-view。它记录的是实际模板文件与片段名，例如 frontend/pages/atlas/species-profile.html#profile。
 const templateFiles = {
   account: ["pages/account/account.html"],
   admin: [

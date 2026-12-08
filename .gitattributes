@@ -10,5 +10,8 @@
 *.war binary
 *.exe binary
 *.bin binary
-data/uploads/** -text
+assets/images/** binary
+assets/audio/** binary
+# 保留随库演示附件的原始字节，使下载内容及数据库记录的文件大小一致。
+assets/text/expert-applications/** -text
 *.cmd text eol=crlf
