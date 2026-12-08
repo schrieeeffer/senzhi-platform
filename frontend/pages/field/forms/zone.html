@@ -1,5 +1,10 @@
 <!-- 调查分区表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
 
+<!--
+  areaId 指定上级作业区，其余字段描述分区及其边界。
+  zone-overlap.js 提交给 RecordController.create 或 edit。Fieldwork.saveArea 核对范围，
+  重叠时返回冲突信息供再次确认。
+-->
 <template id="fields">
   <label class="field">
     <span>分区名称</span>

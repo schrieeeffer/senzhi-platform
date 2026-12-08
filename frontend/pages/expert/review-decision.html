@@ -1,5 +1,10 @@
 <!-- 与 review-decision.js 配合使用。 -->
 
+<!--
+  review-decision.js 先把可选文件交 MediaController.upload，
+  再将返回的 assetId 和 reason 交 RecordController.act，
+  Workflows.act 交 ExpertCases.transition 保存补充材料。
+-->
 <template id="supplement-form">
   <form>
     <label class="field wide">

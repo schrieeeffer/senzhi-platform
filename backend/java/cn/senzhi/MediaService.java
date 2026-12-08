@@ -127,6 +127,7 @@ public class MediaService {
             digest,
             mime.startsWith("image/") ? key + ".original" : key,
             id);
+    // 上传回包中的 id 用于以后访问文件或关联业务记录。filename、mime 和 bytes 分别标明文件名、类型和原件字节数。
     return Values.of("id", id, "filename", filename, "mime", mime, "bytes", original.length);
   }
 

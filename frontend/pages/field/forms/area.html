@@ -1,5 +1,9 @@
 <!-- 作业区表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
 
+<!--
+  title、district、habitat、leader、targets、unitId 和说明随地图边界一起提交。
+  RecordController.create 或 edit 将它们交 Fieldwork.saveArea 保存，作业区地图按 id 读取边界。
+-->
 <template id="fields">
   <label class="field">
     <span>作业区名称</span>

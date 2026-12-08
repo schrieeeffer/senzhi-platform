@@ -1,5 +1,9 @@
 <!-- 调查项目表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
 
+<!--
+  title、leaderId、unitId、body 描述项目，record-editor.js 另从勾选框收集 memberIds。
+  RecordController.create 或 edit 交 Fieldwork.saveArea 写入项目及成员。
+-->
 <template id="fields">
   <label class="field">
     <span>调查项目名称</span>

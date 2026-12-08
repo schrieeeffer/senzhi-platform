@@ -158,14 +158,19 @@ export async function speciesDetail(profile, filters, renderId) {
     attributes = species.details,
     filter = { speciesId: species.id },
     [samples, observations, references] = await Promise.all([
+      // 用 speciesId 向 RecordController.list 查询 sample。samples.rows 显示样本卡片，
+      // publicOnly 按浏览或管理场景设置。
       apiGet(
         "/api/list/sample?" +
           new URLSearchParams({ ...filter, size: 6, publicOnly: !manage }),
       ),
+      // 同一个 speciesId 再查公开 observation。RecordController.list 返回的 total 用来标出可查看的观察数。
       apiGet(
         "/api/list/observation?" +
           new URLSearchParams({ ...filter, publicOnly: true, size: 6 }),
       ),
+      // 物种编号交给 AtlasController.references → Directory.references，q、page、size 用于检索和分页。
+      // references 整页交给资料表格，显示摘录、出处和许可。
       apiGet(
         "/api/species/" +
           species.id +
@@ -291,7 +296,10 @@ export async function speciesDetail(profile, filters, renderId) {
     btn(profile.favorite.length ? "取消收藏" : "收藏物种", async () => {
       if (!U.who.id) return U.login();
       if (profile.favorite.length)
+        // favorite 里是收藏记录的编号。removeRows 把这些编号交给 RecordController.remove，完成后重新读取档案。
         return U.removeRows("favorite", profile.favorite, refresh, "取消收藏");
+      // parentId 是物种编号。RecordController.create → Workflows.create 创建当前用户的 favorite，
+      // 刷新档案后显示“取消收藏”。
       await apiPost("/api/create/favorite", { parentId: species.id });
       refresh();
     }),

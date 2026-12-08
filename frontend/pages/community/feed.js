@@ -20,9 +20,12 @@ export async function community(routeParams, renderId) {
     page: routeParams.page || 1,
     size: routeParams.size || 6,
   };
+  // scope、category、q、sort 和分页条件随 URL 交给 CommunityController.feed → CommunityFeed.page。
+  // rows 绘制帖子，topics 提供分类计数。
   const sourceUrl = "/api/community/posts?" + new URLSearchParams(filter);
   const [postsPage, popularPosts] = await Promise.all([
     apiGet(sourceUrl),
+    // 热门栏单独用 sort=popular、size=3 查询 CommunityController.feed。popularPosts.rows 只用于侧栏。
     apiGet("/api/community/posts?sort=popular&size=3"),
   ]);
   if (renderId !== U.epoch) return;

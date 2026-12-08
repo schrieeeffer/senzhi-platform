@@ -105,6 +105,8 @@ function markViewRoots(markup, key) {
 }
 
 async function readTemplateFile(file) {
+  // file 是相对 frontend/ 的模板路径。WebRelease.asset 按当前版本返回 HTML，
+  // readTemplateFile 以文件路径和模板 id 登记片段，供 renderTemplate 填数据。
   const response = await fetch(new URL(file, import.meta.url));
   if (!response.ok) throw Error("无法读取页面模板：" + file);
   const source = await response.text();

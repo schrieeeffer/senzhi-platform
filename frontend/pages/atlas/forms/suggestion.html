@@ -1,5 +1,9 @@
 <!-- 图鉴修订建议表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
 
+<!--
+  speciesId 指向待修订物种，body 是建议内容。record-editor.js 交 RecordController.create，
+  Workflows.create 以 suggestion 类型保存供审核。
+-->
 <template id="fields">
   <label class="field">
     <span>物种编号</span>

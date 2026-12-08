@@ -1,5 +1,10 @@
 <!-- 识别样本表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
 
+<!--
+  title、speciesId 指明素材名称、所属物种。
+  record-editor.js 将上传得到的 assetId 一并交 RecordController.create 或 edit，
+  由 Workflows 维护样本记录。
+-->
 <template id="fields">
   <label class="field">
     <span>样本名称</span>

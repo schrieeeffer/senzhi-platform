@@ -147,6 +147,7 @@ export async function fieldKit(routeParams, renderId) {
     if (syncing || active || !navigator.onLine) return;
     syncing = true;
     try {
+      // 向 AuthController.me 查询正在使用的账号 id，与本机草稿的 owner 核对后才开始补传。
       const account = await apiGet("/api/me");
       if (account.id !== owner) throw Error("请使用保存草稿的同一账号登录");
       const records = (await record("queue", "getAll")).filter((x) => x.owner === owner);
@@ -161,9 +162,13 @@ export async function fieldKit(routeParams, renderId) {
           for (const f of rec.files || []) {
             const fd = new FormData();
             fd.append("file", f, f.name);
+            // 每个草稿附件先作为 file 上传给 MediaController.upload。按顺序收集返回的 id，放进下面补传请求的 files。
             files.push((await apiPost("/api/upload", fd)).id);
           }
           if (files.length) body.files = files;
+          // clientId 让 FieldExtensions.sync 识别重复补传。taskId、planId 对应任务与计划。
+          // observation 交给 Fieldwork.observation，track 由 sync 保存坐标序列。
+          // 服务端成功返回后才删除 IndexedDB 中的这条草稿。失败时保留供重试。
           await apiPost("/api/field/sync", body);
           await record("queue", "delete", rec.key);
           count++;
@@ -198,6 +203,7 @@ export async function fieldKit(routeParams, renderId) {
       let page = 1,
         total = 0;
       do {
+        // 向 RecordController.list 分页读取可见的 task。这里再挑本账号可采集的任务，准备写入设备的离线包。
         const d = await apiGet("/api/list/task?size=100&page=" + page);
         rows.push(...d.rows);
         total = d.total;
@@ -210,9 +216,13 @@ export async function fieldKit(routeParams, renderId) {
       );
       const saved = [];
       for (const r of allowed) {
+        // 把每个任务 id 交给 RecordController.detail → RecordDetails.read。
+        // row、points 等详情供断网时显示计划和选择采集点。
         const d = await apiGet("/api/item/" + r.id);
         const flights =
           d.row.category === "无人机巡查"
+            // 无人机任务再按 taskId 向 RecordController.list 查询 flight，筛出当前计划的架次，
+            // 离线采集时可把记录关联到该架次。
             ? (await apiGet("/api/list/flight?size=100&taskId=" + r.id)).rows.filter(
                 (f) => f.parentId === d.row.details.planId,
               )

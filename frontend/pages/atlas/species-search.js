@@ -24,6 +24,8 @@ export function bindSpeciesSearch(select) {
     select.add(new Option("正在查询…", ""));
     timer = setTimeout(async () => {
       try {
+        // 把输入框的中文名或学名作为 q 交给 AtlasController.searchSpecies。返回的 rows 生成候选项，
+        // 选中后保存的是物种 id。
         const result = await apiGet(
           "/api/list/species?size=30&q=" + encodeURIComponent(key),
         );

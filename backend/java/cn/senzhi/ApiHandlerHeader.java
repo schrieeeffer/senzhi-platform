@@ -20,6 +20,7 @@ class ApiHandlerHeader implements WebMvcConfigurer, HandlerInterceptor {
   public boolean preHandle(
       HttpServletRequest request, HttpServletResponse response, Object handler) {
     if (handler instanceof HandlerMethod method) {
+      // 浏览器开发者工具的 Network 面板可查看 X-Senzhi-Handler。值由 Spring 实际选中的控制器类名和方法名组成。
       response.setHeader(
           "X-Senzhi-Handler",
           method.getMethod().getDeclaringClass().getSimpleName()

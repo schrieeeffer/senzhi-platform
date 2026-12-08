@@ -146,6 +146,8 @@ order by case when s.title=? then 0 else 1 end,p.id limit 1
     try {
       if (!enabled("identifyEnabled")) throw Problem.conflict("管理端已暂停识别服务");
       if (input.flag("testFailure")) throw Problem.conflict("模拟接口超时，可重新提交同一文件");
+      // category 选择识别任务，engine 选择实现。vision 走 VisualRecognition.recognize，
+      // 外部模型走 RecognitionGateway.predict，本地比对和识别走 SpecimenModel。各自结果汇入任务的 details。
       if (engine.equals("demo")) {
         details.put("mode", "样本预览");
         details.put("source", "馆藏样本编号");

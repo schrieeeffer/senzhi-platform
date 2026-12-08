@@ -1,5 +1,9 @@
 <!-- 通用记录表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
 
+<!--
+  记录类型使用通用字段时，record-editor.js 读取 title、body，将类型或已有 id 写入请求地址。
+  RecordController.create 或 edit 交对应业务分支保存。
+-->
 <template id="fields">
   <label class="field">
     <span>名称 / 标题</span>

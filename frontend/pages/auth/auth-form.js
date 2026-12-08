@@ -23,6 +23,9 @@ export function bindAuthForm(form, kind, query, onRegistered) {
     button.disabled = true;
     button.textContent = "请稍候…";
     try {
+      // action 来自当前 HTML 表单。登录的 login、password 交给 AuthController.login，返回用户交给 U.user。
+      // 注册的 login、name、email、password 交给 AuthController.register，recovery 交给 onRegistered 显示。
+      // 重置的 login、recovery、password 交给 AuthController.reset，成功后进入登录页。
       const result = await apiPost(form.getAttribute("action"), values);
       if (kind === "login") {
         sessionStorage.setItem("senzhi-last-login", result.login);

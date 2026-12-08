@@ -62,6 +62,7 @@ public class MainActivity extends Activity {
     web.getSettings().setAllowFileAccess(false);
     web.getSettings().setAllowContentAccess(true);
     CookieManager.getInstance().setAcceptThirdPartyCookies(web, false);
+    // 在网页注册 SenzhiDevice，供 map-controls.js 的 locate 调用 Device.locate。
     web.addJavascriptInterface(new Device(), "SenzhiDevice");
     web.setWebViewClient(
         new WebViewClient() {
@@ -78,6 +79,8 @@ public class MainActivity extends Activity {
             return true;
           }
         });
+    // WebView 把下载 URL、文件名等交给这里，DownloadManager 携带当前会话取文件。
+    // CatalogExchange.download 返回的图鉴以 .zip 保存。
     web.setDownloadListener(
         (url, agent, disp, type, len) -> {
           Uri u = Uri.parse(url);
@@ -129,6 +132,8 @@ public class MainActivity extends Activity {
           }
 
           @Override
+          // 网页文件控件把允许的类型和多选选项交给安卓文件选择器。选中的 URI 交回 WebView，
+          // 由页面的上传处理函数将文件作为 file 字段提交。
           public boolean onShowFileChooser(
               WebView view, ValueCallback<Uri[]> result, FileChooserParams p) {
             if (files != null) files.onReceiveValue(null);
@@ -267,6 +272,7 @@ public class MainActivity extends Activity {
 
   private void deliver(JSONObject v) {
     if (web.getUrl() != null && trusted(Uri.parse(web.getUrl())))
+      // 把定位结果或 error 回调给 map-controls.js 的 window.senzhiLocation。采集页读取坐标并随观察或轨迹保存。
       web.evaluateJavascript(
           "window.senzhiLocation && window.senzhiLocation(" + v.toString() + ")", null);
   }

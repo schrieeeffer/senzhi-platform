@@ -1,5 +1,9 @@
 <!-- 专家认证申请表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
 
+<!--
+  title、body 填写专长及申请说明。record-editor.js 交 RecordController.create，
+  再由 Workflows.create 的 expertApplication 分支登记申请，管理端据状态审核。
+-->
 <template id="fields">
   <label class="field">
     <span>专业方向</span>

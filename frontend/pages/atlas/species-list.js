@@ -8,10 +8,14 @@ import * as U from "../../ui.js";
 import { html as h, ref, head, setRoot, url, refresh } from "../../ui.js";
 
 export async function showAtlas(filters, renderId) {
+  // 把关键词 q、分类节点 taxonId、资料筛选 coverage 及分页条件交给 AtlasController.searchSpecies → Directory.search。
+  // rows 放进物种表，total 用于分页。
   const sourceUrl =
     "/api/list/species?" + new URLSearchParams({ size: preference(), ...filters });
   const speciesPage = await apiGet(sourceUrl);
   const taxonomyPath = filters.taxonId
+    // 选了分类节点时，把 taxonId 交给 AtlasController.path → Directory.path。
+    // 从根到该节点的名称用于显示当前位置。
     ? await apiGet("/api/directory/" + Number(filters.taxonId) + "/path")
     : [];
   if (renderId !== U.epoch) return;

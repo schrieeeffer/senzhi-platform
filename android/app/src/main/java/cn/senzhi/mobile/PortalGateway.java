@@ -100,6 +100,7 @@ public final class PortalGateway implements Closeable {
         return;
       }
       conn =
+          // 保留请求路径和查询串转发到服务端，后端仍由对应的 Spring 方法处理。状态码、响应头和内容再返回 WebView。
           (HttpURLConnection) URI.create(upstream + req[1]).toURL().openConnection(Proxy.NO_PROXY);
       conn.setInstanceFollowRedirects(false);
       conn.setConnectTimeout(4500);

@@ -1,5 +1,9 @@
 <!-- 与 count-editor.js 配合使用。 -->
 
+<!--
+  assetId 在这里是文件编号。浏览器将它交给 MediaController.file，
+  MediaService.open 返回的文件内容用于计数编辑器中的底图。
+-->
 <template id="count-editor">
   <p>在照片上依次点选矩形的两个对角。可以撤销或清空后重新标注。</p>
   <div class="count-photo">

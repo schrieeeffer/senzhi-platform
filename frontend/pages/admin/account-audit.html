@@ -1,5 +1,10 @@
 <!-- 账号授权与审计。GET /api/list/account、GET /api/list/log、POST /api/account/{id} → AdminController；app_user、audit_log。 -->
 
+<!--
+  授权表单把 role、unitId、active 交 AdminController.account。
+  日志表单把 q、since、until 等筛选交 AdminController.logList。
+  account-audit.js 分别更新账号状态和日志行。
+-->
 <template id="audit-desk">
   <div class="audit-desk">
     <header class="service-title">

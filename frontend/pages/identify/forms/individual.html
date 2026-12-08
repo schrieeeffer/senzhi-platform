@@ -1,5 +1,9 @@
 <!-- 个体样本表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
 
+<!--
+  speciesId 关联动物，title、body 描述个体。上传器先取得照片 assetId。
+  RecordController.create 或 edit 交 Workflows 保存个体档案，供后续比对。
+-->
 <template id="fields">
   <label class="field">
     <span>个体编号</span>

@@ -1,5 +1,10 @@
 <!-- 野外观察表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
 
+<!--
+  date、speciesId、habitat、quantity 等记录所见。pointId、经纬度和定位来源描述采集地点，
+  files 是附件编号。record-editor.js 将这些字段连同草稿与公开选项交 RecordController.create 或 edit，
+  Fieldwork.observation 核对并保存。
+-->
 <template id="fields">
   <label class="field">
     <span>观察标题</span>

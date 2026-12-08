@@ -7,6 +7,7 @@ import { dialogForm, refresh } from "../../ui.js";
 
 export async function openReview(row, detail) {
   const counting = !!detail.countReview;
+  // 非计数复核从 WorkspaceController.choices 取 featured 作为物种候选，最后提交的是所选物种的 id。
   const species = counting ? [] : (await U.choices()).featured;
   const options = [
     ["", "请选择物种"],
@@ -24,6 +25,8 @@ export async function openReview(row, detail) {
         ? [target, "专家核定数量", "number"]
         : [target, "确认物种", "select", options],
     ],
+    // 把 reason、verdict 以及 speciesId 或 reviewedCount 交给 RecordController.act → Workflows.act → ExpertCases.transition，
+    // 由专家答复分支写回观察或核定数量。
     (v) => apiPost("/api/action/" + row.id + "/answer", v),
     { speciesId: row.speciesId },
   );
@@ -64,8 +67,13 @@ export async function supplement(record) {
     if (f) {
       const fd = new FormData();
       fd.append("file", f);
+      // 有补充附件时，先把 file 交给 MediaController.upload。把返回的文件编号放进 v.assetId，
+      // 与文字说明一同提交。
       v.assetId = (await apiPost("/api/upload", fd)).id;
     }
+    // record.id 指定要补充的工单，
+    // reason 和可选 assetId 交给 RecordController.act → Workflows.act → ExpertCases.transition 的 supplement 分支。
+    // 刷新详情以读取补充记录。
     await apiPost("/api/action/" + record.id + "/supplement", v);
     U.closeModal();
     refresh();

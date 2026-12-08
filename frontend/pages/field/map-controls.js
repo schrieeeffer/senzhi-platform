@@ -454,11 +454,15 @@ export function locate() {
         window.senzhiLocation = null;
         reject(Error("定位超时，可手工补位并说明原因"));
       }, 22000);
+      // 安卓的 MainActivity 将定位结果交回此函数。成功时读取经度、纬度、精度和时间作为本次 fix，
+      // 有 error 时交给页面提示。
       window.senzhiLocation = (v) => {
         clearTimeout(timer);
         window.senzhiLocation = null;
         v.error ? reject(Error(v.error)) : resolve(v);
       };
+      // 调用 WebView 注册的 SenzhiDevice，由 MainActivity.Device.locate 请求手机定位。
+      // 网页端使用下方的浏览器定位接口。
       window.SenzhiDevice.locate();
     });
   return new Promise((resolve, reject) => {

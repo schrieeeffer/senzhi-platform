@@ -1,5 +1,9 @@
 <!-- 图鉴档案 #item/{id}。GET /api/item/{id} → RecordController.detail → SpeciesProfileQuery；profiles 和 introduction 供档案展示，资料摘录从 /api/species/{id}/references 分页读取。 -->
 
+<!--
+  资料搜索表单把 q 与当前物种 id 交给 species-profile.js。
+  AtlasController.references 返回该物种匹配的出处、摘录和分页信息。
+-->
 <template id="profile">
   <article class="detail" data-source="/api/item/{{speciesId}}">
     <div class="crumb">{{taxonomyPath}}</div>
@@ -58,6 +62,10 @@
   </section>
 </template>
 
+<!--
+  assetId 在这里是文件编号。浏览器将它交给 MediaController.file，
+  MediaService.open 返回的文件内容用于物种封面和查看大图的链接。
+-->
 <template id="cover">
   <figure class="speciesCover">
     <a href="/api/file/{{assetId}}" target="_blank" rel="noopener">
@@ -87,6 +95,10 @@
   <a href="#item/{{id}}">{{category}}{{title}}</a>
 </template>
 
+<!--
+  assetId 在这里是文件编号。浏览器将它交给 MediaController.file，
+  MediaService.open 返回的文件内容用于样本照片。
+-->
 <template id="sample-photo">
   <img src="/api/file/{{assetId}}" alt="{{title}}">
 </template>

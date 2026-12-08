@@ -12,6 +12,8 @@ export async function areaLayers(host, areas, initial) {
   async function load() {
     const request = ++serial;
     panel.textContent = "正在读取区域任务和样本…";
+    // 把选中的作业区 id 交给 SurveyQueryController.areaMap → Reports.areaMap。
+    // area、zones、tasks 和 layers 分别用于边界、分区、任务和地图要素。
     const { area, zones, tasks, layers } = await apiGet(
       "/api/areas/" + Number(picker.value) + "/map",
     );

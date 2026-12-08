@@ -7,6 +7,8 @@ async function checkVersion() {
   if (checking || editing || document.hidden || !navigator.onLine) return;
   checking = true;
   try {
+    // WebRelease.current 返回正在运行的页面版本路径。checkVersion 与当前脚本地址比较，
+    // 在适合切换时重新加载入口。
     const response = await fetch("/ui/version", { cache: "no-store" });
     if (!response.ok) return;
     const latest = await response.text();
@@ -38,6 +40,7 @@ document.addEventListener("visibilitychange", checkVersion);
 setInterval(checkVersion, 30_000);
 
 if (window.isSecureContext && "serviceWorker" in navigator) {
+  // 浏览器用 /sw.js 注册离线脚本，WebRelease.worker 在其中写入本次打包的版本和静态文件清单。
   navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).catch(() => {});
 }
 

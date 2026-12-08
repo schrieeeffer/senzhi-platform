@@ -28,6 +28,10 @@ class NatureQuestions {
     this.db = db;
   }
 
+  /**
+   * chat.js 打开自然问答时读取推荐题。这里按公开物种检索图鉴并组装 Suggestion。title 用于题卡，
+   * 游客选择后可读 body 及它关联的 speciesId。
+   */
   @GetMapping("/api/chat/suggestions")
   public List<Suggestion> suggestions() {
     Map<Long, Suggestion> selected = new LinkedHashMap<>();

@@ -1,5 +1,9 @@
 <!-- 服务设置表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
 
+<!--
+  title、body、identifyEnabled、chatEnabled 随设置表单提交。
+  RecordController.create 或 edit 交 Workflows 保存记录并应用识别和问答开关。
+-->
 <template id="fields">
   <label class="field">
     <span>服务配置名称</span>

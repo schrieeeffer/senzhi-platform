@@ -185,6 +185,8 @@ public class Directory {
     return Values.of("rows", rows, "total", total, "page", page, "size", size);
   }
 
+  // AtlasController.searchSpecies 传来的筛选交给下面的 SQL。taxonId 用来限定分类分支，
+  // q 用来筛名称。返回的 rows 与 total 分别供图鉴列表显示当前页和计算页数。
   Values search(Values in) {
     StringBuilder filter = new StringBuilder(" where d.tax_rank='种' and not i.deleted");
     List<Object> p = new ArrayList<>();

@@ -7,6 +7,8 @@ import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 @RestControllerAdvice
 public class ErrorHandling {
+  // 分区重叠时把冲突区域及 confirmation 随 HTTP 409 交回 api.js。
+  // zone-overlap.js 读取异常的 details 供用户确认后重新提交。
   @ExceptionHandler(ZoneOverlap.class)
   ResponseEntity<?> overlap(ZoneOverlap e) {
     return ResponseEntity.status(409)
@@ -27,6 +29,7 @@ public class ErrorHandling {
     return ResponseEntity.status(503).body(Values.of("error", error.getMessage()));
   }
 
+  // 业务拒绝用 HTTP 状态和 error 文本传回。frontend/api.js 读取它们，页面的失败处理显示具体原因。
   @ExceptionHandler(Problem.class)
   ResponseEntity<?> problem(Problem e) {
     return ResponseEntity.status(e.status).body(Values.of("error", e.getMessage()));

@@ -9,6 +9,8 @@ export async function composePost(id, routeParams, renderId) {
     U.login();
     return;
   }
+  // 编辑时把帖子 id 交给 CommunityController.post。
+  // 返回的标题、正文、分类、media 和 observationId 回填到发帖表单。
   const p = id ? await apiGet("/api/community/posts/" + id) : null;
   if (renderId !== U.epoch) return;
   if (p && !p.canEdit) {
@@ -72,6 +74,9 @@ export async function composePost(id, routeParams, renderId) {
         draft: event.submitter?.hasAttribute("data-draft") || false,
       };
       if (p) body.version = p.version;
+      // title、body、category 是帖子内容。files 是附件编号，observationId 关联观察，
+      // draft 区分保存草稿和提交审核。
+      // RecordController.create 或 edit 把数据交给 Workflows 的 post 分支，返回的 id 用于打开这次保存的帖子。
       const result = await apiPost(id ? "/api/edit/" + id : "/api/create/post", body);
       if (renderId !== U.epoch) return;
       U.toast(result.state === "草稿" ? "草稿已保存" : "已提交审核");

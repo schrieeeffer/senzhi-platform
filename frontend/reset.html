@@ -21,6 +21,10 @@
                 <h1>找回密码</h1>
                 <p>使用注册时保存的恢复码设置新密码</p>
               </header>
+              <!--
+                login 标识账号，recovery 是恢复码，password 是新密码。auth-form.js 拦截提交，
+                将这些字段作为 JSON 发给 AuthController.reset → Accounts.reset。保存成功后打开登录页。
+              -->
               <form class="auth-form" action="/api/auth/reset" method="post" novalidate>
                 <div class="field">
                   <span><label for="reset-login">账号</label></span>

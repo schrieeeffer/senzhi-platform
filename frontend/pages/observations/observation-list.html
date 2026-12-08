@@ -4,6 +4,10 @@
   <a href="/#item/{{id}}">{{title}}</a>
 </template>
 
+<!--
+  链接把草稿 id 放到 edit 查询参数。
+  ObservationServlet.doGet 读取记录并把 record 交 observation-edit.jsp 回填。
+-->
 <template id="edit-observation">
   <a href="/practice/observations?edit={{id}}">编辑</a>
 </template>

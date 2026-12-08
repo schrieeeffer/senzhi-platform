@@ -84,6 +84,10 @@ public class Workflows {
             "parentId", observationId, "assigneeId", input.id("assigneeId"), "body", background));
   }
 
+  /**
+   * RecordController.create 将路径里的 kind 与表单字段交到这里。项目和分区交 Fieldwork.saveArea，
+   * 任务交 Fieldwork.draft，观察交 Fieldwork.observation，其他记录在下面按类型保存。
+   */
   @Transactional
   @Tracked
   public Item create(Actor a, String kind, Values v) {
@@ -236,6 +240,10 @@ public class Workflows {
     return r;
   }
 
+  /**
+   * RecordController.edit 传来的 id 用于读取原记录，version 用于发现并发编辑。
+   * 原记录的 kind 决定把字段交给哪个分支。
+   */
   @Transactional
   @Tracked
   public Item edit(Actor a, long id, Values v) {
@@ -341,6 +349,10 @@ public class Workflows {
     return r;
   }
 
+  /**
+   * RecordController.act 从 URL 取得 id、cmd，从请求体取得 v。先查询记录本身的 kind，
+   * 再决定同名的 approve、return 等按钮应该修改哪一种业务状态。
+   */
   @Transactional
   @Tracked
   public Item act(Actor a, long id, String cmd, Values v) {
@@ -370,6 +382,7 @@ public class Workflows {
       return r;
     }
     if (r.kind.equals("task")) {
+      // 任务按钮的 reason 等字段交 Fieldwork.transition。该方法维护任务、当前计划以及验收状态。
       field.transition(a, r, cmd, v);
       return r;
     }
@@ -469,6 +482,7 @@ public class Workflows {
       return r;
     }
     if (r.kind.equals("observation") && cmd.equals("return")) {
+      // 此处的 id 是单条观察记录。Fieldwork.returnObservation 保存退回理由并将该条观察转为需补正。
       field.returnObservation(a, r, v);
       return r;
     }
@@ -486,6 +500,7 @@ public class Workflows {
       st.state(a, r, r.state, why);
       return r;
     }
+    // 问题或复核单的 id、操作、理由及附件交 ExpertCases.transition，返回更新后的工单给详情页。
     return expertCases.transition(a, r, cmd, v, reason, file);
   }
 }

@@ -21,6 +21,11 @@
                 <h1>登录</h1>
                 <p>使用森知账号继续</p>
               </header>
+              <!--
+                login 是账号，password 是密码。auth-form.js 拦截提交，
+                将这些字段作为 JSON 发给 AuthController.login → Accounts.login。返回的用户交给 U.user，
+                再打开原页面或工作台。
+              -->
               <form class="auth-form" action="/api/auth/login" method="post" novalidate>
                 <div class="field">
                   <span><label for="login-login">账号</label></span>

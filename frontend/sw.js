@@ -34,6 +34,7 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
   const entry = entries.get(url.pathname);
   if (entry && request.mode === "navigate") {
+    // 页面导航先向 WebRelease.page 读取入口 HTML。断网时才从当前版本的缓存返回该入口。
     event.respondWith(fetch(request, { cache: "no-store" }).catch(async () =>
       (await caches.match(base + entry, { cacheName })) || Response.error()
     ));
@@ -42,6 +43,7 @@ self.addEventListener("fetch", event => {
   const match = /^\/ui\/([a-f0-9]{64})\//.exec(url.pathname);
   if (match) {
     event.respondWith((async () =>
+      // 带版本的 JS、CSS 和模板走对应版本的缓存。未命中时向 WebRelease.asset 请求路径中的文件。
       (await caches.match(request, { cacheName: "senzhi-ui-" + match[1] })) || fetch(request)
     )());
   }

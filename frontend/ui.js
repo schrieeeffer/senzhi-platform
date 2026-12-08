@@ -122,6 +122,8 @@ window.addEventListener("senzhi:session-expired", () => {
   }
 });
 export async function choices() {
+  // WorkspaceController.choices 按当前身份返回下拉选项。缓存复用 units、workers、experts 等数组，
+  // 切换用户时由 user 清空。
   if (!choicesCache) choicesCache = await apiGet("/api/choices");
   return choicesCache;
 }
@@ -168,6 +170,7 @@ export function refresh() {
   window.dispatchEvent(new Event("senzhi:refresh"));
 }
 export async function signOut() {
+  // AuthController.logout 注销当前会话。请求成功后清掉本机作业身份，再把页面切回游客首页。
   await apiPost("/api/auth/logout", {});
   localStorage.removeItem("senzhi-field-owner");
   user({ id: 0, role: "GUEST" });
@@ -427,6 +430,8 @@ export async function removeRows(kind, ids, after, verb = "移出") {
       const b = d.querySelector("#confirmDelete");
       b.disabled = true;
       try {
+        // 把勾选的记录编号 ids 和路径里的 kind 交给 RecordController.remove。success 是成功条数，
+        // failed 中每项的 id、reason 用于显示失败原因。
         const r = await apiPost("/api/remove/" + kind, { ids });
         closeModal();
         toast(

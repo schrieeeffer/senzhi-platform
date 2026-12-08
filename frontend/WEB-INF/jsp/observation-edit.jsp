@@ -10,9 +10,14 @@
     </head>
     <body>
         <main data-view="frontend/WEB-INF/jsp/observation-edit.jsp" class="paper">
+            <%-- 返回链接发起 GET，ObservationServlet.doGet 读取当前用户的记录并转给 observations.jsp。 --%>
             <a href="/practice/observations">返回观察手记</a>
             <h1>编辑观察草稿</h1>
 
+            <%--
+              ObservationServlet.doGet 放入的 record 提供 id、title、body 的初值。
+              保存时浏览器直接 POST 给同一 Servlet 的 doPost，保存成功后回到列表。
+            --%>
             <form method="post" action="/practice/observations">
                 <input type="hidden" name="id" value="${record.id}">
 

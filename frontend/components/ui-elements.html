@@ -78,6 +78,10 @@
     <span>{{label}}</span>{{control}}</label>
 </template>
 
+<!--
+  ui.js 的 submit 读取本弹窗的具名控件，再交给打开弹窗的回调。
+  记录动作由 action-button.js 发给 RecordController.act。其他弹窗的去向写在各自的回调旁。
+-->
 <template id="dialog-form">
   <form>
     <div class="formgrid">{{fields}}</div>

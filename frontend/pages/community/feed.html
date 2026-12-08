@@ -1,5 +1,9 @@
 <!-- 社区 #community。GET /api/community/posts → CommunityController.feed；rows 是帖子，total 是符合筛选条件的篇数。 -->
 
+<!--
+  feed.js 将栏目、分类、搜索、排序和页码交 CommunityController.feed。返回的 rows 填帖子卡片，
+  total 用于分页。
+-->
 <template id="feed">
   <div class="forum" data-source="{{sourceUrl}}">
     <header class="forum-header">

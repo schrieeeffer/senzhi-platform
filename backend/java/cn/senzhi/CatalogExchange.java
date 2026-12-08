@@ -27,6 +27,10 @@ public class CatalogExchange {
     this.db = db;
   }
 
+  /**
+   * scripts/import_catalog.py 逐行发送分类资料。这里用 rank、latin、parentRank、parentLatin 查找本库编号，
+   * 再交 Directory.maintain 保存，返回本库 id 和 created，脚本按 created 区分新增与更新。
+   */
   @PostMapping("/catalog/import")
   @Transactional
   public Values importRow(HttpServletRequest req, @RequestBody Values row) {
@@ -58,6 +62,10 @@ public class CatalogExchange {
         + " and d.group_name=? and d.tax_rank=? and lower(d.latin)=lower(?)", Long.class, group, rank, latin);
   }
 
+  /**
+   * 图鉴下载按钮直接请求此处。公开分类先写入 catalog.jsonl，再由 CatalogTables.write 加入配套数据。
+   * 浏览器或安卓下载器把整个响应保存为 .zip。
+   */
   @GetMapping("/catalog.zip")
   public ResponseEntity<StreamingResponseBody> download() {
     StreamingResponseBody body = stream -> {

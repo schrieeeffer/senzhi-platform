@@ -18,6 +18,7 @@
   </section>
 </template>
 
+<!-- account.js 读取 name 与 email，交 AuthController.profile 保存。返回的 Actor 用来更新个人资料。 -->
 <template id="profile-settings">
   {{head}}
   <div class="settings">
@@ -108,6 +109,10 @@
   </div>
 </template>
 
+<!--
+  email 和 sms 是是否开启投递的开关，phone 是短信号码。account.js 交 Delivery.save 保存，
+  随后由 Delivery.preferences 重新读取。
+-->
 <template id="delivery-form">
   <form id="deliveryform">
     <div class="channel-state">{{emailChannel}}{{smsChannel}}</div>

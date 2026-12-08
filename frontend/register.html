@@ -21,6 +21,11 @@
                 <h1>注册账号</h1>
                 <p>注册后可保存识别、观察、收藏与提问记录</p>
               </header>
+              <!--
+                login、name、email、password 分别是账号、姓名、邮箱和密码。auth-form.js 拦截提交，
+                将这些字段作为 JSON 发给 AuthController.register → Accounts.register。
+                成功回包里的 recovery 由注册结果页显示。
+              -->
               <form class="auth-form" action="/api/auth/register" method="post" novalidate>
                 <div class="field">
                   <span><label for="register-login">账号</label></span>

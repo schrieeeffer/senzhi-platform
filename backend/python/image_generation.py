@@ -13,6 +13,8 @@ class Drawing(BaseModel):
     size: str | None = Field(default=None, pattern=r"^[1-9]\d{1,4}x[1-9]\d{1,4}$")
 
 
+# 这是供 API 客户端调用的文生图入口。prompt 和可选 size 交 model_provider.call_provider，
+# 客户端从 data 中读取 url 或 b64_json。
 @router.post("/v1/images/generations", summary="根据文字描述生成图片")
 async def generate_image(drawing: Drawing):
     provider = settings("IMAGE")

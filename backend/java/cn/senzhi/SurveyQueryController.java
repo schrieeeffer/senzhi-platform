@@ -21,6 +21,10 @@ public class SurveyQueryController {
     this.reports = reports;
   }
 
+  /**
+   * basemap.js 请求地图底图。这里读取配置的地图文件或 database/basemaps/course.json，
+   * 返回的 features 和 attribution 供地图组件使用。
+   */
   @GetMapping("/map/basemap")
   ResponseEntity<?> basemap(
       @org.springframework.beans.factory.annotation.Value("${SENZHI_BASEMAP_FILE:}") String file) {
@@ -34,6 +38,10 @@ public class SurveyQueryController {
     return ResponseEntity.ok().contentType(MediaType.APPLICATION_JSON).body(map);
   }
 
+  /**
+   * 公开地图请求地区分布。Store.all 取游客可见的观察，筛选已通过的个人公开观察后按地区计数。
+   * 前端用 label、count 和可用的 xy 绘制分布。
+   */
   @GetMapping("/map/regions")
   Object publicRegions() {
     Map<String, Integer> groups = new TreeMap<>();
@@ -56,16 +64,28 @@ public class SurveyQueryController {
         .toList();
   }
 
+  /**
+   * 作业区地图把 area 的 id 交给 Reports.areaMap。
+   * area、zones、tasks、layers 分别给地图边界、样区、任务和叠加图层使用。
+   */
   @GetMapping("/areas/{id}/map")
   Object areaMap(@PathVariable long id, HttpServletRequest request) {
     return reports.areaMap(accounts.current(request), id);
   }
 
+  /**
+   * 成果页面把作业区、人员、方法、物种、日期等筛选条件连同页码交给 Reports.fieldSummary。
+   * 前端用返回的统计和明细更新成果页。
+   */
   @GetMapping("/field-results")
   Object results(HttpServletRequest request, @RequestParam Map<String, String> q) {
     return reports.fieldSummary(accounts.current(request), new Values(q));
   }
 
+  /**
+   * 导出链接把当前筛选条件交给 Reports.export。响应直接包含 CSV 文件，
+   * 浏览器将其作为 senzhi-survey.csv 下载。
+   */
   @GetMapping("/export.csv")
   ResponseEntity<String> export(HttpServletRequest request, @RequestParam Map<String, String> q) {
     return ResponseEntity.ok()

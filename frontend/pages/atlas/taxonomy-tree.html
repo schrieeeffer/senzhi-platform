@@ -1,5 +1,9 @@
 <!-- 图鉴分类目录。GET /api/directory、/api/directory/{id}/path → AtlasController → Directory；节点来自 directory_entry。 -->
 
+<!--
+  taxonomy-tree.js 将分类搜索词 q、上级 parent 与页码交 AtlasController.tree。
+  展开选中节点时还会向 AtlasController.path 读取祖先节点。
+-->
 <template id="taxonomy-sidebar">
   <div class="atlas">
     <aside class="taxonomy" id="taxonomy">

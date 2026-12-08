@@ -20,6 +20,10 @@ public class FieldExtensions {
     this.field = field;
   }
 
+  /**
+   * 航线编辑器提交 areaId、boundary、spacing、heading 和 optimize。核对范围后由 SurveyRoutes.design 计算，
+   * 前端用 route 画航线，用 heading、meters 等展示结果。
+   */
   @PostMapping("/transects")
   Values transects(@RequestBody Values v, HttpServletRequest req) {
     Actor a = users.current(req);
@@ -32,6 +36,10 @@ public class FieldExtensions {
     return SurveyRoutes.design(v);
   }
 
+  /**
+   * 离线采集队列每条都带 clientId、kind 和任务计划信息。observation 交 Fieldwork.observation，
+   * track 在此计算轨迹并保存。按用户和 clientId 查回执，返回 id、duplicate，由队列确认同步。
+   */
   @Transactional
   @PostMapping("/sync")
   public Values sync(@RequestBody Values v, HttpServletRequest req) {

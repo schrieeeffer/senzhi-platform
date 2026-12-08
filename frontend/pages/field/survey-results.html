@@ -1,5 +1,9 @@
 <!-- 调查成果 #export。GET /api/field-results → SurveyQueryController.results；/api/export.csv 导出当前筛选结果。 -->
 
+<!--
+  survey-results.js 将作业区、人员、日期等筛选交 SurveyQueryController.results，
+  统计与明细分别更新当前页面。导出时这些条件交 SurveyQueryController.export。
+-->
 <template id="results">
   {{heading}}
   <section class="panel" data-source="{{sourceUrl}}">

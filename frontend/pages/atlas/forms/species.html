@@ -1,5 +1,10 @@
 <!-- 物种档案表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
 
+<!--
+  title、latin、parentId、category 决定物种的名称和分类。habitat、traits、source、body 是档案内容。
+  新建由 AtlasController.createSpecies 接收，编辑由 RecordController.edit 接收，
+  两者都交 Directory.maintain。
+-->
 <template id="fields">
   <label class="field">
     <span>中文名</span>

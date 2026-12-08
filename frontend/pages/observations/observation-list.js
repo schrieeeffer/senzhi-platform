@@ -41,9 +41,13 @@ function render(section) {
       const url = new URL(location.href);
       url.searchParams.set("page", page);
       url.searchParams.set("size", size);
+      // 把当前关键词、排序以及新的 page、size 交给 ObservationServlet.doGet。Servlet 查出这一页，
+      // 再由 observations.jsp 输出 HTML。
       location.assign(url);
     },
     async () => {
+      // 删除后向 ObservationServlet.doGet 重取当前列表页。响应是 observations.jsp 生成的 HTML，
+      // render 只取 #practice-list 中的新记录和分页数据。
       const response = await fetch(location.href);
       const doc = new DOMParser().parseFromString(await response.text(), "text/html");
       const fresh = doc.querySelector("#practice-list");

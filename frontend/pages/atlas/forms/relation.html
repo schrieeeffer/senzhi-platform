@@ -1,5 +1,9 @@
 <!-- 物种关系表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
 
+<!--
+  speciesId 连接物种，title 是关联对象，category 是关系类别，source、body 说明依据。
+  经 RecordController.create 或 edit 交 Workflows 保存，关系图再按物种查询。
+-->
 <template id="fields">
   <label class="field">
     <span>物种编号</span>

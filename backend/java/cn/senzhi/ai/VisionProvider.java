@@ -44,6 +44,8 @@ final class VisionProvider {
     var body = payload(messages, schema, budget);
     profile.config().path("options").fields().forEachRemaining(e -> body.set(e.getKey(), e.getValue()));
     long start = System.nanoTime();
+    // 识图服务的目标地址与协议来自 vision 配置。这里发送含图片的供应商请求，解析出的回复交回 OllamaClient，
+    // 再由识别或问答流程使用。
     var res = http.send(request.POST(HttpRequest.BodyPublishers.ofString(json.writeValueAsString(body))).build(),
         HttpResponse.BodyHandlers.ofString());
     if (res.statusCode() / 100 != 2) throw new OllamaClient.Failure("识图供应商返回 HTTP " + res.statusCode());

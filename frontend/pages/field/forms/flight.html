@@ -1,5 +1,9 @@
 <!-- 无人机架次表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
 
+<!--
+  taskId 关联任务，title、start、end、body、reason 记录架次和说明。
+  提交新架次时 RecordController.create 将数据交 Fieldwork.flight 校验任务并登记。
+-->
 <template id="fields">
   <label class="field">
     <span>架次编号</span>

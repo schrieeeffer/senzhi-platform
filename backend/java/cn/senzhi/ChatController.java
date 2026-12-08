@@ -15,11 +15,19 @@ public class ChatController {
     this.knowledge = knowledge;
   }
 
+  /**
+   * chat.js 提交 question、已有会话的 sessionId 和检索/生成选项，有图时还带 assetId。
+   * Knowledge.ask 转交 ConversationService.ask，回复的 body 供渲染，parentId 是会话编号。
+   */
   @PostMapping("/create/message")
   Object ask(@RequestBody Values fields, HttpServletRequest request) {
     return knowledge.ask(accounts.current(request), fields);
   }
 
+  /**
+   * 聊天侧栏把搜索词 q 和页码交给 Knowledge.history。
+   * 返回的 rows 和 total 用来显示用户自己的会话和翻页按钮。
+   */
   @GetMapping("/chat/history")
   Object chatHistory(
       @RequestParam(defaultValue = "") String q,

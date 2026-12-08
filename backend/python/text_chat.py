@@ -33,17 +33,21 @@ class Question(BaseModel):
     format: dict | None = None
 
 
+# OllamaClient 查询模型列表时读取 models[].name，并用它决定前端是否能选择文字模型。
 @router.get("/api/tags", summary="Java 查询已配置的文字模型")
 async def models():
     provider = settings("CHAT")
     return {"models": [{"name": provider.model}] if provider.configured else []}
 
 
+# OllamaClient 查询设备状态时读取 models。本适配器连接云服务，返回空列表。
 @router.get("/api/ps", summary="云服务不报告本机显卡占用")
 async def devices():
     return {"models": []}
 
 
+# Java 的 OllamaClient 把 model、messages 和 options 交到这里。
+# 按文字供应商协议转换后交 model_provider.call_provider，回答封装在 message.content 返回给 Java。
 @router.post("/api/chat", summary="文字问答")
 async def chat(question: Question):
     provider = settings("CHAT")

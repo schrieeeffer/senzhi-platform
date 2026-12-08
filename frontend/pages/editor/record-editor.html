@@ -1,5 +1,9 @@
 <!-- 新建与编辑共用外框。具体字段在各业务的 forms/ 目录，record-editor.js 按记录类型选表单，向 /api/create/{kind} 或 /api/edit/{id} 提交。 -->
 
+<!--
+  record-editor.js 根据 kind 装入各模块的 fields 模板，合并附件编号及地图等数据。
+  新建提交到对应的 create 接口，编辑提交给 RecordController.edit，保存后读取返回的 id。
+-->
 <template id="record-form">
   {{heading}}
   <section class="formbox">

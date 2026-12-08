@@ -23,6 +23,8 @@ import {
 } from "../../ui.js";
 
 export async function showDetail(id, routeParams, renderId) {
+  // 网址的 id 交给 RecordController.detail → RecordDetails.read。row.kind 决定走社区、物种档案或通用详情。
+  // files、children、history 等供各区域渲染。
   const detail = await apiGet("/api/item/" + id);
   if (renderId !== U.epoch) return;
   const record = detail.row,
@@ -235,6 +237,7 @@ export async function showDetail(id, routeParams, renderId) {
                   ownerName: h(c.ownerName),
                   title: h(c.title),
                   body: h(c.body),
+                  // 交流记录若有 assetId，点击时由 MediaController.file 返回该条消息或回复的附件。
                   assetId: c.assetId ? ref("/api/file/" + c.assetId, "打开附件") : "",
                   createdAt: h(U.date(c.createdAt)),
                 }),

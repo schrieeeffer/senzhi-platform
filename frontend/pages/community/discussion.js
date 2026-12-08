@@ -16,6 +16,8 @@ function paging(data) {
       });
 }
 export async function discussion(host, post) {
+  // 帖子 id 组成评论接口的地址。读楼层用 GET 交 CommunityController.comments，
+  // 发表或回复用 POST 交 CommunityController.addComment。
   const endpoint = "/api/community/posts/" + post.id + "/comments";
   let page = 1,
     request = 0;
@@ -46,6 +48,8 @@ export async function discussion(host, post) {
       };
     }
     U.submit(form, async (v) => {
+      // 路径传帖子 id，body 是评论内容，replyTo 是被回复的评论编号。
+      // CommunityController.addComment 交给 Workflows.create，前端按返回的 id 定位新评论。
       const result = await apiPost(endpoint, { body: v.body.trim(), replyTo });
       if (!host.isConnected) return;
       form.reset();
@@ -94,6 +98,8 @@ export async function discussion(host, post) {
     });
   }
   async function loadReplies(box, root, p = 1) {
+    // 把楼层编号 root 及页码传给 CommunityController.comments → CommentThreads.page，
+    // 仅用返回的 rows 和分页信息更新这个楼层的回复。
     const d = await apiGet(endpoint + "?root=" + root + "&size=4&page=" + p);
     if (!box.isConnected) return;
     box.innerHTML = d.rows.map((c) => message(c, root)).join("") + paging(d);
@@ -105,6 +111,8 @@ export async function discussion(host, post) {
   }
   async function load(p, focusedRoot) {
     const generation = ++request;
+    // 只提交帖子编号和页码时，CommunityController.comments 返回顶层楼层。load 用 rows 画楼层，
+    // 用 total 显示页数。
     const d = await apiGet(endpoint + "?size=6&page=" + p);
     if (!host.isConnected || generation !== request) return;
     page = d.page;
@@ -149,6 +157,8 @@ export async function discussion(host, post) {
         reply.dataset.author,
       );
     }
+    // 按钮的 data-remove 是评论编号。removeRows 交给 RecordController.remove 按 comment 删除，
+    // 成功后刷新讨论。
     if (remove) U.removeRows("comment", [+remove.dataset.remove], U.refresh, "删除评论");
   };
   compose(host.querySelector("[data-composer]"));

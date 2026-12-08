@@ -25,6 +25,8 @@ export async function refreshNoticeBadge() {
   if (!owner || !bell) return;
   paint(bell, lastCount);
   try {
+    // 把当前会话交给 WorkspaceController.unreadNotices → Store.unreadNotices。
+    // 取响应里的 count 更新通知角标。
     const result = await apiGet("/api/notices/unread", { cache: "no-store" });
     if (ticket === request && owner === who.id && bell.isConnected) {
       lastCount = result.count;

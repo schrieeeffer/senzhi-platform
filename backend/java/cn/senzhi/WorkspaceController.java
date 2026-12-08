@@ -18,11 +18,20 @@ public class WorkspaceController {
     this.reports = reports;
   }
 
+  /**
+   * 首页向 Reports.home 取公开数据。home.js 将 counts 填入数字栏，
+   * 把 species、articles、posts、questions 分别交给对应卡片或列表。
+   */
   @GetMapping("/home")
   Object home() {
     return reports.home();
   }
 
+  /**
+   * 多个表单在打开时请求候选项。
+   * 这里从 app_user、Store.all 和馆藏样本查询组成 experts、workers、units、areas、projects、featured、examples 等清单。
+   * 页面显示名称，提交时使用相应编号。
+   */
   @GetMapping("/choices")
   Object choices(HttpServletRequest request) {
     Actor viewer = accounts.current(request);
@@ -91,6 +100,7 @@ public class WorkspaceController {
                     + " i.category,i.id"));
   }
 
+  /** notice-badge.js 请求当前会话的消息数。Store.unreadNotices 按身份统计，前端取 count 更新角标。 */
   @GetMapping("/notices/unread")
   Object unreadNotices(HttpServletRequest request) {
     Actor viewer = accounts.current(request);

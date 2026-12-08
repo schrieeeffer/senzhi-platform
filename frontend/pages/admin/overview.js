@@ -8,8 +8,11 @@ import * as U from "../../ui.js";
 import { html as h, ref, nfmt as n, setRoot, go, url, roles, role } from "../../ui.js";
 
 export async function showOverview(filters, renderId) {
+  // 筛选条件随 URL 交给 AdminController.overview → Reports.overview。totals 填统计卡，states 填任务分布，
+  // 样本明细交给 overview-samples.js。
   const sourceUrl = "/api/overview?" + new URLSearchParams(filters);
   const overview = await apiGet(sourceUrl);
+  // WorkspaceController.choices 提供可选单位和作业区。下拉框显示名称，查询概览时传 unitId 和 areaId。
   const choices = await U.choices();
   if (renderId !== U.epoch) return;
   const filterOptions = (rows, v) =>
@@ -126,6 +129,8 @@ export async function showOverview(filters, renderId) {
         "待鉴定样本 " + n(overview.unknown),
       ),
       surveyExportLink: ref(
+        // 点击链接时，浏览器把当前筛选交给 SurveyQueryController.export → Reports.export，
+        // 直接下载返回的调查 CSV。
         "/api/export.csv?" + new URLSearchParams(filters),
         "导出调查成果 CSV",
       ),

@@ -1,5 +1,9 @@
 <!-- 与 list-filters.js 配合使用。 -->
 
+<!--
+  record-list.js 将 q、state、sort 和本页业务筛选随 kind 提交。普通记录交 RecordController.list。
+  账号和日志分别交 AdminController.accountList、logList。
+-->
 <template id="list-filters">
   <form class="filters" id="query">
     <input name="q" placeholder="关键词查询" aria-label="关键词" value="{{keyword}}">{{statusFilter}}{{domainFilters}}{{sortFilter}}<button class="primary">查询</button>

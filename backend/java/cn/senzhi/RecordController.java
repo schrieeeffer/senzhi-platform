@@ -27,6 +27,10 @@ public class RecordController {
     this.details = details;
   }
 
+  /**
+   * 列表用 kind 选择记录类型，再传过滤条件和页码。Store.list 通过 ItemMapper 查询可见记录，
+   * 普通列表读取 rows 与 total。收藏地图另取含物种的列表，作业区列表还补上任务数。
+   */
   @GetMapping("/list/{kind}")
   Object list(
       @PathVariable String kind, @RequestParam Map<String, String> q, HttpServletRequest request) {
@@ -53,17 +57,29 @@ public class RecordController {
     return page;
   }
 
+  /**
+   * 各详情页把记录 id 交给 RecordDetails.read。它检查可见性，返回 row 并按类型附加媒体、计划或关联数据。
+   * record-detail.js 和各业务详情读取对应字段。
+   */
   @GetMapping("/item/{id}")
   Object detail(@PathVariable long id, HttpServletRequest request) {
     return details.read(accounts.current(request), id);
   }
 
+  /**
+   * 表单把类型放在 kind，把字段放在 JSON 请求体。Workflows.create 据类型分派，
+   * 例如 task 交给 Fieldwork.draft，observation 交给 Fieldwork.observation。前端从返回的记录取得 id。
+   */
   @PostMapping("/create/{kind}")
   Object create(@PathVariable String kind, @RequestBody Values fields, HttpServletRequest request) {
     Actor viewer = accounts.current(request);
     return workflows.create(viewer, kind, fields);
   }
 
+  /**
+   * 编辑表单在路径里给出 id。物种和分类字段交 Directory.maintain，其余类型交 Workflows.edit。
+   * record-editor.js 用保存后的记录回到详情。
+   */
   @PostMapping("/edit/{id}")
   Object edit(@PathVariable long id, @RequestBody Values fields, HttpServletRequest request) {
     Actor viewer = accounts.current(request);
@@ -74,6 +90,10 @@ public class RecordController {
     return workflows.edit(viewer, id, fields);
   }
 
+  /**
+   * 按钮用 id 指定记录、cmd 指定动作，说明或附件放在 fields。Workflows.act 按记录类型分派，
+   * 例如任务验收、单条观察退回和专家补充分别进入不同分支。调用页面据结果刷新记录。
+   */
   @PostMapping("/action/{id}/{cmd}")
   Object act(
       @PathVariable long id,
@@ -83,6 +103,10 @@ public class RecordController {
     return workflows.act(accounts.current(request), id, cmd, fields);
   }
 
+  /**
+   * 批量操作把勾选的编号放在 ids，把种类放在路径中。账号交 Accounts.authorize 停用，日志和出处做归档，
+   * 一般记录交 Store.remove。ui.js 读取 success 和每个 failed 的 id、reason。
+   */
   @PostMapping("/remove/{kind}")
   Object remove(@PathVariable String kind, @RequestBody Values fields, HttpServletRequest request) {
     Actor viewer = accounts.current(request);

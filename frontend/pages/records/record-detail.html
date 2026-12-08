@@ -35,6 +35,10 @@
   <p class="mediaNote">{{filename}} · {{bytes}} 字节 · {{ext}}</p>
 </template>
 
+<!--
+  attachmentId 在这里是文件编号。浏览器将它交给 MediaController.file，
+  MediaService.open 返回的文件内容用于详情中的附件链接。
+-->
 <template id="attachment-link">
   <a class="btn" href="/api/file/{{attachmentId}}" target="_blank" rel="noopener">查看附件 #{{attachmentId}}</a>
 </template>
@@ -87,11 +91,19 @@
   </div>
 </template>
 
+<!--
+  asset 在这里是文件编号。浏览器将它交给 MediaController.file，
+  MediaService.open 返回的文件内容用于详情中的音频播放器。
+-->
 <template id="audio-preview">
   <audio controls src="/api/file/{{asset}}">
   </audio>
 </template>
 
+<!--
+  asset 在这里是文件编号。浏览器将它交给 MediaController.file，
+  MediaService.open 返回的文件内容用于详情中的照片预览。
+-->
 <template id="image-preview">
   <img class="cover-preview" src="/api/file/{{asset}}" alt="记录附件">
 </template>

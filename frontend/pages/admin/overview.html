@@ -1,5 +1,9 @@
 <!-- 系统概览。GET /api/overview → AdminController.overview → Reports；统计卡片和筛选条件在 overview.js 绑定。 -->
 
+<!--
+  overview.js 用 unitId、areaId、groupName、since、until 重新请求 AdminController.overview，
+  返回的统计值填入概览图表。
+-->
 <template id="overview">
   <div class="overview-desk" data-source="{{sourceUrl}}">
     <header class="service-title">

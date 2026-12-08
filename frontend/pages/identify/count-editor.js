@@ -70,6 +70,8 @@ export function countEditor(row, host) {
       };
       el.querySelector("[data-save]").onclick = () =>
         U.safe(async () => {
+          // 把校正后的 boxes、原记录 version 和 reason 交给 RecordController.act → Workflows.act 的 correct 分支。
+          // 每个框是相对照片宽高的坐标，保存后刷新详情。
           await apiPost("/api/action/" + row.id + "/correct", {
             boxes,
             reason: el.querySelector("[data-reason]").value,

@@ -320,6 +320,8 @@ public class Fieldwork {
     }
   }
 
+  // 从退回按钮传来的 reason 连同该观察当时的内容写入 observation_revision。
+  // 观察进入“需补正”。如果所属任务正待验收，任务也进入“需补正”。
   void returnObservation(Actor actor, Item observation, Values input) {
     Problem.check(observation.taskId != null, "请选择任务内的观察记录");
     Item task = st.locked(observation.taskId);

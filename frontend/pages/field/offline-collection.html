@@ -56,6 +56,10 @@
   {{category}}
 </template>
 
+<!--
+  offline-collection.js 先在设备的 IndexedDB 保存点位、时间、所见和附件。同步时先上传附件，
+  再把文件编号、任务编号及本条 clientId 交 FieldExtensions.sync。
+-->
 <template id="observation-draft">
   <form>
     <h3>现场观察草稿</h3>

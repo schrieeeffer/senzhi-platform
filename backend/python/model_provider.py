@@ -105,6 +105,8 @@ async def call_provider(provider: Provider, payload: dict) -> dict:
     headers = provider.request_headers()
     try:
         async with httpx.AsyncClient(timeout=httpx.Timeout(105, connect=5)) as client:
+            # 文字问答或文生图的处理函数交来业务请求体。目标地址、请求头和可选参数取自该任务配置，
+            # 返回的供应商 JSON 交还原调用函数解析。
             response = await client.post(provider.url, headers=headers, json={**payload, **provider.options})
     except httpx.TimeoutException:
         raise HTTPException(504, "模型响应超时") from None

@@ -9,6 +9,10 @@
   </div>
 </template>
 
+<!--
+  id 在这里是文件编号。浏览器将它交给 MediaController.file，
+  MediaService.open 返回的文件内容用于帖子照片。
+-->
 <template id="photo">
   <figure>
     <a href="{{link}}" {{linkAttributes}}>
@@ -19,6 +23,10 @@
   <span class="more-photos">+{{length}}</span>
 </template>
 
+<!--
+  id 在这里是文件编号。浏览器将它交给 MediaController.file，
+  MediaService.open 返回的文件内容用于帖子录音。
+-->
 <template id="audio">
   <label class="forum-audio">{{filename}}<audio controls preload="none" src="/api/file/{{id}}">
     </audio>

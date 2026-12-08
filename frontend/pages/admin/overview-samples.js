@@ -72,6 +72,8 @@ export function updateOverviewPage(query) {
     view.table.isConnected && version === view.version && route().path === "overview";
   view.table.setAttribute("aria-busy", "true");
   view.feedback.textContent = "正在读取样本明细…";
+  // 把概览筛选条件及页码交给 AdminController.overviewSamples → Reports.overviewSamples。
+  // draw 用 rows 更新样本条形图和明细，用 total 更新分页。
   apiGet("/api/overview/samples?" + new URLSearchParams(query))
     .then((data) => {
       if (!stillCurrent()) return;

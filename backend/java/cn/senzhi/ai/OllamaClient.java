@@ -116,6 +116,8 @@ public class OllamaClient {
     try {
       acquired = slots.tryAcquire(2, TimeUnit.SECONDS);
       if (!acquired) throw new Failure("模型正忙，请稍后重试");
+      // 配置视觉供应商时，带图消息交 VisionProvider.complete 按 vision 配置发送。
+      // 其余请求继续走下方的兼容接口。
       if (photoProvider != null) return photoProvider.complete(http, timeout, messages, format, budget);
       ObjectNode body = json.createObjectNode().put("model", model).put("stream", false);
       body.set("messages", messages);
@@ -191,6 +193,8 @@ public class OllamaClient {
   private HttpResponse<String> infer(URI endpoint, ObjectNode body)
       throws IOException, InterruptedException {
     var request =
+        // 把模型名、messages、格式和生成选项交给所配的推理端。
+        // 文字端指向项目 FastAPI 时由 text_chat.py 的 chat 接收。返回的内容解析成 Reply。
         HttpRequest.newBuilder(endpoint.resolve("/api/chat"))
             .timeout(timeout)
             .header("Content-Type", "application/json")
@@ -209,6 +213,7 @@ public class OllamaClient {
 
   private String device(URI endpoint, String model) {
     try {
+      // 兼容推理端返回各模型的显存与大小。文字 FastAPI 对应 text_chat.py 的 devices，云端配置返回空模型列表。
       for (JsonNode item : inspect(endpoint, "/api/ps"))
         if (model.equals(item.path("name").asText()) && item.has("size_vram")) {
           long vram = item.path("size_vram").asLong(), size = item.path("size").asLong();
@@ -225,6 +230,8 @@ public class OllamaClient {
   private Set<String> modelNames(URI endpoint) {
     var names = new HashSet<String>();
     try {
+      // 从推理端取可用模型名。文字 FastAPI 对应 text_chat.py 的 models。
+      // status 据此提供网页选择框所需的可用状态。
       if (endpoint != null) for (JsonNode item : inspect(endpoint, "/api/tags")) {
         String name = item.path("name").asText();
         if (!name.isBlank()) names.add(name);

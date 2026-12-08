@@ -1,5 +1,10 @@
 <!-- 识图 #identify/image 与知音 #identify/audio。GET /api/demo/identify 提供游客示例；POST /api/create/identify → RecognitionController.identify → Knowledge.identify。 -->
 
+<!--
+  identify.js 先上传自选文件或取馆藏样本的 asset_id，
+  再用 assetId、category、engine 请求 RecognitionController.identify，
+  返回的 details 用于显示候选或目标框。
+-->
 <template id="recognition">
   <div class="service-page">
     <header class="service-title">
@@ -93,6 +98,10 @@
   </div>
 </template>
 
+<!--
+  active 在这里是文件编号。浏览器将它交给 MediaController.file，
+  MediaService.open 返回的文件内容用于当前识别照片。
+-->
 <template id="image-preview">
   <figure class="specimen-stage">
     <div>

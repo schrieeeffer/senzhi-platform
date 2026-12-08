@@ -13,12 +13,18 @@
             <a href="/#workspace">返回工作台</a>
             <h1>个人观察手记</h1>
             <p><c:out value="${applicationScope.platformName}"/> · <c:out value="${requestScope.name}"/></p>
+            <%-- ObservationServlet.doPost 保存成功后把草稿标题写入会话的 savedDraft。此处显示一次后移除。 --%>
             <c:if test="${not empty sessionScope.savedDraft}">
                 <p role="status">已保存草稿“<c:out value="${sessionScope.savedDraft}"/>”</p>
                 <c:remove var="savedDraft" scope="session"/>
             </c:if>
+            <%--
+              edit=new 交给 ObservationServlet.doGet。
+              它创建空的 ObservationBean 并交给 observation-edit.jsp 显示新增表单。
+            --%>
             <a class="btn primary" href="/practice/observations?edit=new">新增观察草稿</a>
 
+            <%-- 普通 GET 表单把 q、sort 和 size 等查询条件交给 ObservationServlet.doGet，由 JDBC 查询当前用户的记录。 --%>
             <form class="filters" method="get" action="/practice/observations">
                 <label>
                     标题关键词
@@ -43,6 +49,10 @@
             >
                 <p>共 ${total} 条，第 ${pageNumber} 页</p>
                 <ul>
+                    <%--
+                      ObservationServlet 将查询结果放入 request 的 records。循环一次取一条 ObservationBean，
+                      读取 id、title、state 生成这一行。
+                    --%>
                     <c:forEach items="${records}" var="r">
                         <li data-id="${r.id}">
                             <a href="/#item/${r.id}"><c:out value="${r.title}"/></a>

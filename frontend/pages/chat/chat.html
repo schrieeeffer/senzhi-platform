@@ -1,5 +1,9 @@
 <!-- 自然问答 #chat。POST /api/create/message → ChatController.ask → Knowledge.ask；GET /api/chat/history 读取会话列表。 -->
 
+<!--
+  chat.js 读取输入的问题及检索、模型选项，附图时再带 assetId，交 ChatController.ask。
+  当前对话取回复的 body 渲染文本，parentId 标记所属会话。
+-->
 <template id="conversation">
   <div class="chat-studio">
     <aside class="chat-history" aria-label="我的对话">
@@ -88,6 +92,10 @@
   </article>
 </template>
 
+<!--
+  assetId 在这里是文件编号。浏览器将它交给 MediaController.file，
+  MediaService.open 返回的文件内容用于会话附图。
+-->
 <template id="attached-photo">
   <img alt="随问题提交的照片" src="/api/file/{{assetId}}">
 </template>

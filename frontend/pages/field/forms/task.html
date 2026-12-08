@@ -1,5 +1,10 @@
 <!-- 调查任务表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
 
+<!--
+  projectId、areaId、zoneId 指定归属，assigneeId 指定作业人。
+  任务类别、物种、时间、优先级、精度和录音要求与设计器生成的点位或航线一起提交。
+  RecordController.create 或 edit 交 Fieldwork.draft 保存任务计划。
+-->
 <template id="fields">
   <label class="field">
     <span>任务名称</span>

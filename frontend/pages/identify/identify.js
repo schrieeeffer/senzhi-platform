@@ -26,8 +26,14 @@ export async function identify(type, routeParams, renderId) {
         ? routeParams.category
         : "植物识别";
   const [choices, models, previewData] = await Promise.all([
+    // WorkspaceController.choices 的 examples 提供样本文件和物种，experts 用于后续专家复核。
+    // 示例下拉框的值是 asset_id。
     signed ? U.choices() : null,
+    // ModelStatusController.models 把视觉模型名称和可用状态交给 recognitionEngines，用于组织识别方式选项。
     signed ? apiGet("/api/ai/models") : {},
+    // type 区分音频与图片，category 区分具体识别任务。
+    // RecognitionController.guestExample → Knowledge.guestExample 返回 sample 和预览 result，
+    // 供进入页面时展示。
     apiGet(
       "/api/demo/identify?type=" +
         (audio ? "audio" : "image") +
@@ -245,6 +251,10 @@ export async function identify(type, routeParams, renderId) {
     try {
       for (const assetId of files) {
         rows.push(
+          // 每个文件单独提交。assetId 指向素材，category 选任务，engine 选识别方式，
+          // testFailure 供演示模式测试失败处理。
+          // RecognitionController.identify → Knowledge.identify 返回识别记录。display 取 details 展示候选或计数，
+          // 多文件结果再交给 batchResults。
           await apiPost(form.getAttribute("action"), {
             category: mode,
             engine: engine.value,

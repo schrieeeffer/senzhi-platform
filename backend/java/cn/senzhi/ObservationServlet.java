@@ -22,6 +22,10 @@ public class ObservationServlet extends HttpServlet {
     getServletContext().setAttribute("platformName", "森知");
   }
 
+  /**
+   * 浏览器直接访问 /practice/observations。edit 参数选择编辑表单，q、sort、page、size 选择列表。
+   * 这里用 JDBC 读取数据，再把 request 属性交给相应 JSP 生成 HTML。
+   */
   protected void doGet(HttpServletRequest req, HttpServletResponse res)
       throws ServletException, IOException {
     Actor a = accounts.current(req);
@@ -49,6 +53,7 @@ public class ObservationServlet extends HttpServlet {
               bean = bean(r);
             }
           }
+        // 把一条 ObservationBean 命名为 record，下一行转给 observation-edit.jsp，其输入框按属性名取值。
         req.setAttribute("record", bean);
         req.getRequestDispatcher("/WEB-INF/jsp/observation-edit.jsp").forward(req, res);
       } else {
@@ -109,6 +114,8 @@ public class ObservationServlet extends HttpServlet {
         while (rs.next()) rows.add(bean(rs));
       }
     }
+    // 列表 JSP 用 records 逐行生成 HTML，
+    // 同时取下面的 total、pageNumber、pageSize、query、sortOrder 渲染翻页与筛选。
     req.setAttribute("records", rows);
     req.setAttribute("total", count);
     req.setAttribute("pageNumber", page);
@@ -126,6 +133,10 @@ public class ObservationServlet extends HttpServlet {
     return b;
   }
 
+  /**
+   * observation-edit.jsp 的普通 HTML 表单提交 id、title、body。这里通过 JDBC 新增或更新当前用户的草稿，
+   * 把 savedDraft 写入会话，再重定向到列表。
+   */
   protected void doPost(HttpServletRequest req, HttpServletResponse res)
       throws IOException, ServletException {
     Actor a = accounts.current(req);
@@ -166,6 +177,7 @@ public class ObservationServlet extends HttpServlet {
         res.sendError(403);
         return;
       }
+      // 提交后跳转会产生新请求，因此用 session 传一次成功提示，由 observations.jsp 读取并移除。
       req.getSession().setAttribute("savedDraft", title);
       res.sendRedirect("/practice/observations");
     } catch (SQLException e) {

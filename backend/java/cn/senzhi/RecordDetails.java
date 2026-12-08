@@ -35,6 +35,8 @@ class RecordDetails {
             store.removable(viewer, record),
             "files",
             store.attachments(id));
+    // row、canDelete 和 files 是共用字段。下列方法把该类型独有的数据放入同一响应，
+    // 例如物种档案、任务计划点和观察的补正历史。
     switch (record.kind) {
       case "species" -> speciesProfile.addTo(viewer, record, result);
       case "sample" -> addSampleFile(viewer, record, result);
@@ -88,6 +90,8 @@ class RecordDetails {
     }
   }
 
+  // 读回观察时，revisions 交 record-detail.js 显示历次补正。
+  // canReturnObservation 交 record-actions.js 决定是否显示“退回这条观察”。
   private void addObservationRevisions(Actor viewer, Item record, Values result) {
     if (record.taskId != null
         && (viewer.is("SUPER")

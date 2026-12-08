@@ -71,8 +71,10 @@ function bind(parent, kind, result, onPage, after, action) {
       update();
     };
   for (const b of parent.querySelectorAll("[data-del]:not(:disabled)"))
+    // 单行按钮把该行 id 交给 ui.js 的 removeRows，再由 RecordController.remove 按 kind 处理。
     b.onclick = () => removeRows(kind, [Number(b.dataset.del)], after, action.verb);
   batch.onclick = () => {
+    // 批量按钮从勾选框取 ids，走同一删除接口。结束后 after 重新读取当前页。
     if (!batch.disabled) removeRows(kind, selected(), after, action.verb);
   };
   update();

@@ -21,6 +21,7 @@ function message(row) {
     senderClass: user ? "from-user" : "from-desk",
     senderLabel: user ? "我" : U.icon("leaf") + " 知道",
     createdAt: h(U.date(row.createdAt)),
+    // row 来自按会话读取的 message。用户原文由 h 转义，助手的 body 交 markdown.render 排成段落和列表。
     body: user ? h(row.body) : markdown.render(row.body || ""),
     attachment: row.assetId
       ? renderTemplate("pages/chat/chat.html#attached-photo", {
@@ -51,9 +52,16 @@ export async function chat(routeParams, renderId) {
   const signed = Boolean(U.who.id),
     sessionId = Number(routeParams.session) || 0;
   const [prompts, thread, initialHistory, models] = await Promise.all([
+    // 新对话从 NatureQuestions.suggestions 取推荐问题。title 放进按钮，
+    // 游客选择时用 body 和 speciesId 显示图鉴摘录和出处。
     signed && sessionId ? [] : apiGet("/api/chat/suggestions"),
+    // 恢复已有会话时，把 sessionId 交给 RecordController.detail。用 row.kind 和 row.ownerId 核对会话及归属，
+    // 消息正文稍后按 parentId 分页读取。
     signed && sessionId ? apiGet("/api/item/" + sessionId) : null,
+    // 把当前登录身份交给 ChatController.chatHistory → Knowledge.history。返回的 rows 组成左栏会话，
+    // total 表示会话总数。
     signed ? apiGet("/api/chat/history") : null,
+    // ModelStatusController.models 返回文字模型的名称及 textAvailable，问答页据此显示模型选项。
     signed ? apiGet("/api/ai/models") : null,
   ]);
   if (renderId !== U.epoch) return;
@@ -161,6 +169,7 @@ export async function chat(routeParams, renderId) {
   async function loadHistory(page = 1) {
     const generation = ++historyRequest,
       term = studio.querySelector(".history-search input").value.trim();
+    // 把左栏的搜索词 q 和页码 page 交给 ChatController.chatHistory。history 用结果替换当前会话列表。
     const data = await apiGet(
       "/api/chat/history?" + new URLSearchParams({ q: term, page }),
     );
@@ -239,6 +248,8 @@ export async function chat(routeParams, renderId) {
         }),
     );
   };
+  // 游客点推荐题时，这里直接显示 NatureQuestions.suggestions 返回的图鉴摘录。
+  // 登录用户在提交框发送问题才会进入 ChatController.ask。
   function guestAnswer(prompt) {
     log.innerHTML =
       message({ category: "用户", body: prompt.title }) +
@@ -259,6 +270,8 @@ export async function chat(routeParams, renderId) {
     stream.scrollTop = stream.scrollHeight;
   }
   if (thread) {
+    // parentId 传会话编号，size 限制条数。RecordController.list 返回该会话的 message，
+    // 页面按时间顺序显示最近消息。
     const recent = await apiGet("/api/list/message?parentId=" + sessionId + "&size=24");
     if (!studio.isConnected) return;
     let page = 1;
@@ -273,6 +286,7 @@ export async function chat(routeParams, renderId) {
       U.safe(async () => {
         more.disabled = true;
         try {
+          // 向 RecordController.list 提交相同 parentId 和下一页页码。更早的消息插入当前对话顶部。
           const data = await apiGet(
             "/api/list/message?parentId=" + sessionId + "&size=24&page=" + (page + 1),
           );
@@ -341,6 +355,10 @@ export async function chat(routeParams, renderId) {
     log.append(typing);
     stream.scrollTop = stream.scrollHeight;
     try {
+      // question 是问题，sessionId 关联会话，assetId 和 imageGroup 描述附图。generate 选择模型生成，
+      // retrieve 控制资料检索。
+      // ChatController.ask 把这些字段交给 Knowledge.ask → ConversationService.ask。
+      // 回复的 parentId 用于重开会话并加载已保存的消息。
       const reply = await apiPost(form.getAttribute("action"), {
         question,
         sessionId: sessionId || null,

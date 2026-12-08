@@ -14,6 +14,10 @@
   <div data-floors aria-live="polite"></div>
 </template>
 
+<!--
+  discussion.js 把 body 和被回复楼层 replyTo 交 CommunityController.addComment。
+  保存后再向 CommunityController.comments 读取本层回复。
+-->
 <template id="reply-form">
   <form class="forum-comment-form">
     <label>{{label}}<textarea name="body" required maxlength="2000" rows="{{rows}}" placeholder="写下你的观察或问题">

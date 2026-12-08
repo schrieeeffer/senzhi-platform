@@ -17,8 +17,11 @@ import {
 
 export async function showFieldResults(filters, renderId) {
   const filter = { kindFilter: "task", ...filters };
+  // areaId、zoneId、method、workerId、speciesId、日期和 kindFilter 交给 SurveyQueryController.results → Reports.fieldSummary。
+  // rows 填成果表，counts 显示分类数量。
   const sourceUrl = "/api/field-results?" + new URLSearchParams(filter);
   const results = await apiGet(sourceUrl);
+  // WorkspaceController.choices 返回 areas、zones 和 workers。fillForm 显示名称，筛选请求使用对应的 id。
   const choices = await U.choices();
   if (renderId !== U.epoch) return;
   setRoot(
@@ -29,11 +32,13 @@ export async function showFieldResults(filters, renderId) {
         "按地域、执行方式、日期、作业人员和物种汇总任务成果。",
       ),
       csvDownload: ref(
+        // 把当前筛选连同 kindFilter 交给 SurveyQueryController.export → Reports.export，浏览器把响应保存为 CSV。
         "/api/export.csv?" + new URLSearchParams(filter),
         "导出当前类型 CSV",
         "btn",
       ),
       allResultsCsvDownload: ref(
+        // 沿用当前地域、人员和日期，清空 kindFilter 后交给同一导出接口，下载各关联类型的成果。
         "/api/export.csv?" + new URLSearchParams({ ...filter, kindFilter: "" }),
         "导出全部关联类型 CSV",
         "btn",

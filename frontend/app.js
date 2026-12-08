@@ -161,6 +161,8 @@ async function render(event) {
         else await editor(arg, q, mark);
         break;
       case "edit": {
+        // 编辑地址里的编号交给 RecordController.detail。返回的 row.kind 决定打开社区编辑页还是通用表单，
+        // row 和权限字段用于回填与权限判断。
         const d = await apiGet("/api/item/" + Number(arg));
         if (mark !== U.epoch) return;
         if (!canEdit(d.row, d)) {
@@ -207,6 +209,8 @@ window.addEventListener("identitychange", () => {
   toast("会话已过期，请重新登录", true);
   render();
 });
+// 浏览器带会话 Cookie 查询 AuthController.me。返回的用户先交给 U.user，
+// 再由 render 按身份和当前网址打开页面。
 apiGet("/api/me")
   .then((a) => {
     U.user(a);

@@ -7,10 +7,18 @@
   </div>
 </template>
 
+<!--
+  下载按钮直接由浏览器请求 CatalogExchange.download，接收包含目录和配套表的 ZIP。
+  在安卓 WebView 中由 MainActivity 的下载监听器保存。
+-->
 <template id="catalog-downloads">
   <a class="btn" href="/api/catalog.zip" title="物种名录、分类与关联资料（ZIP）">{{downloadIcon}}下载数据</a>{{birdCoverageLink}}{{addSpeciesLink}}
 </template>
 
+<!--
+  浏览器直接请求 RecognitionController.birdCoverage。
+  BirdRecordings.coverageCsv 生成的字节作为鸟声覆盖清单 CSV 下载。
+-->
 <template id="bird-coverage-download">
   <a class="btn" href="/api/bird-audio/coverage.csv">鸟声覆盖清单</a>
 </template>

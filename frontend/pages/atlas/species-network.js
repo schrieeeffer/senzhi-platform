@@ -82,6 +82,9 @@ export function speciesNetwork(host, detail, relations, observations) {
   async function edgeDetail(edge, box, versionAtClick) {
     box.textContent = "正在读取知识实体…";
     try {
+      // edge.id 是选中关系的编号。
+      // AtlasController.neighbors → DomainLinks.neighbors 返回 entity、terms、species，
+      // 分别用于实体说明、相关词和物种链接。
       const d = await apiGet("/api/relations/" + edge.id + "/neighbors");
       if (version !== versionAtClick || !host.isConnected) return;
       const entity = d.entity,

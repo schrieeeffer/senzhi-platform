@@ -21,6 +21,8 @@ export async function tree(selectedTaxonId, scope) {
   } catch (e) {}
   const open = new Set(stored.slice(-95));
   const path = selectedTaxonId
+    // 把选中的节点编号交给 AtlasController.path。Directory.path 返回祖先节点，
+    // 本页据此展开通往所选位置的树枝。
     ? await apiGet("/api/directory/" + selectedTaxonId + "/path")
     : [];
   path.slice(0, -1).forEach((n) => open.add(n.id));
@@ -68,6 +70,8 @@ export async function tree(selectedTaxonId, scope) {
         ? path.find((v) => (v.parent || null) === (parent || null))
         : null;
     const key = String(parent || 0);
+    // parent 指定要展开的父节点，q 用于搜名称，page 和 size 指定页。
+    // AtlasController.tree → Directory.tree 返回 rows 和 total，用于绘制下级节点及翻页。
     const response = await apiGet(
       "/api/directory?" +
         new URLSearchParams({

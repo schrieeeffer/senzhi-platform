@@ -6,6 +6,8 @@ const portal = { space: "portal" };
 
 function sample(row) {
   const detail = url("item/" + row.id, portal);
+  // 图像和声音样本取 row.assetId 作为文件编号。MediaController.file 返回媒体字节，
+  // 交给样本卡的 img 或 audio 展示。
   const file = "/api/file/" + Number(row.assetId);
   let media = "";
   if (row.assetId && row.category === "图像")

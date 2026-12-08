@@ -55,6 +55,7 @@ def main():
         lines = stack.enter_context(io.TextIOWrapper(raw, encoding="utf-8-sig"))
         if not args.check:
             password = os.getenv("SENZHI_IMPORT_PASSWORD") or getpass.getpass("Password: ")
+            # 把命令行指定的账号和密码交 AuthController.login，保存服务器返回的会话 Cookie 供后续逐行导入。
             post("auth/login", {"login": args.login, "password": password})
         created = updated = checked = 0
         for number, line in enumerate(lines, 1):
@@ -73,6 +74,8 @@ def main():
                     raise ValueError("unknown rank or category")
                 checked += 1
                 if not args.check:
+                    # 一行目录数据交 CatalogExchange.importRow，以学名和分类级别匹配本库记录。
+                    # 响应的 created 决定本次计入新增或更新。
                     if post("catalog/import", row)["created"]:
                         created += 1
                     else:

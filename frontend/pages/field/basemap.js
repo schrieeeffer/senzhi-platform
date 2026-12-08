@@ -2,6 +2,8 @@ let current;
 let pending;
 export function basemap() {
   if (!pending) {
+    // SurveyQueryController.basemap 返回底图 JSON。features 中的几何数据交给 drawGeography，
+    // 来源信息供地图署名使用。
     pending = fetch("/api/map/basemap")
       .then(async (response) => {
         if (!response.ok) throw Error("无法读取底图");

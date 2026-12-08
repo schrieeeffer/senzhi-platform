@@ -68,6 +68,8 @@ function feed(label, kind, items) {
 }
 
 export async function home(renderId) {
+  // WorkspaceController.home → Reports.home 汇总公开数据。counts 填首页数字，species 生成物种卡，
+  // articles、posts、questions 用于各自的动态栏目。
   const homeData = await apiGet("/api/home");
   if (renderId !== U.epoch) return;
   setRoot(

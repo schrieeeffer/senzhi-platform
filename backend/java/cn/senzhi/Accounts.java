@@ -144,6 +144,8 @@ public class Accounts {
     return Values.of("user", get(id), "recovery", recovery);
   }
 
+  // AuthController.login 把表单字段传到这里。login 用来查 app_user，password 用来核对保存的哈希。
+  // 成功后 uid 写进会话，返回的 Actor 交回浏览器。后续请求由 Accounts.current 识别身份。
   Actor login(Values in, HttpServletRequest request) {
     var list =
         db.queryForList(

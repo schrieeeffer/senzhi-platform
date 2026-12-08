@@ -36,6 +36,8 @@ export function observationPicker(details, initialId) {
       q: search.value.trim(),
     });
     try {
+      // 用当前用户、关键词与页码筛自己的观察。RecordController.list 返回的 rows 生成候选，
+      // 选中的 id 随帖子作为 observationId 提交。
       const data = await apiGet("/api/list/observation?" + query);
       if (!details.isConnected || request !== revision) return;
       draw(data.rows);

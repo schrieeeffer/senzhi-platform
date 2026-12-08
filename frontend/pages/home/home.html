@@ -1,5 +1,9 @@
 <!-- 首页 #home。GET /api/home → WorkspaceController.home → Reports.home；首页搜索框把关键词传给 #atlas。 -->
 
+<!--
+  两个下载入口直接请求文件。安卓安装包由 MediaController.apk 返回，
+  图鉴 ZIP 由 CatalogExchange.download 生成。
+-->
 <template id="page">
   {{searchPanel}}
   <div class="metrics" data-source="/api/home">{{metrics}}</div>
@@ -48,6 +52,10 @@
   <p class="muted">暂无物种照片</p>
 </template>
 
+<!--
+  assetId 在这里是文件编号。浏览器将它交给 MediaController.file，
+  MediaService.open 返回的文件内容用于首页物种卡片。
+-->
 <template id="species-card">
   <a class="species-card" href="#item/{{id}}">
     <img loading="lazy" alt="{{title}}" src="/api/file/{{assetId}}">
@@ -58,6 +66,10 @@
   </a>
 </template>
 
+<!--
+  home.js 将 q 写入 #atlas 的查询条件，species-list.js 再交 AtlasController.searchSpecies 搜索。
+  命中的物种显示在图鉴列表。
+-->
 <template id="search-panel">
   <section class="hero">
     <div class="hero-text">
@@ -73,6 +85,10 @@
   </section>
 </template>
 
+<!--
+  assetId 在这里是文件编号。浏览器将它交给 MediaController.file，
+  MediaService.open 返回的文件内容用于首页主图。
+-->
 <template id="featured-photo">
   <figure>
     <img src="/api/file/{{assetId}}" alt="{{title}}">

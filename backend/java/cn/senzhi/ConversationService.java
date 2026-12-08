@@ -62,6 +62,8 @@ class ConversationService {
       } else questionMeta.put("mode", "图文问答");
     }
     var plan =
+        // 把问题、图像线索、会话上下文和检索/生成选项交给问答代理。得到的回答与来源随后写入 message，
+        // chat.js 按会话编号读取。
         agent.run(actor, question, visual, sessionId, context, retrieve, generate, assetId == null);
     if (retrieve
         && generate

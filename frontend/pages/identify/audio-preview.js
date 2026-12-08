@@ -21,6 +21,8 @@ export function audioPreview(host, asset) {
     seek = host.querySelector("[data-seek]"),
     canvas = host.querySelector("canvas"),
     status = host.querySelector("[data-wave-status]");
+  // 这里的 asset 是录音附件编号。
+  // 播放控件和下方波形共用 MediaController.file → MediaService.open 返回的音频。
   const url = "/api/file/" + Number(asset);
   let bars = [],
     progress = 0;
@@ -75,6 +77,7 @@ export function audioPreview(host, asset) {
   (async () => {
     const ctx = new AudioContext();
     try {
+      // 读取上面文件地址的二进制响应，交给 AudioContext.decodeAudioData，再取采样值绘制波形。
       const r = await fetch(url);
       if (!r.ok) throw Error("音频暂时不可读");
       const decoded = await ctx.decodeAudioData(await r.arrayBuffer());

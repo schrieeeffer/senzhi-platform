@@ -77,6 +77,7 @@ export function workspace() {
           renderTemplate("pages/account/account.html#workspace-group", {
             name: h(name),
             links: links.map(([p, t]) => tile("#" + scopedLink(p), t, iconFor(p))).join(""),
+            // 此链接让浏览器直接请求 ObservationServlet.doGet，由观察手记 JSP 输出当前用户的列表。
             i: i === 0 ? tile("/practice/observations", "观察手记", "note") : "",
           }),
         )
@@ -120,6 +121,7 @@ function deliveryPanel(box, d) {
   });
   U.fillForm(box.querySelector("form"), { phone: d.pref.phone });
   submit(box.querySelector("form"), async (v) => {
+    // 把 email、sms 两个通知开关和 phone 交给 Delivery.save 写入 delivery_pref。保存成功后重新加载个人资料。
     await apiPost("/api/delivery", v);
     toast("通知设置已保存");
     U.refresh();
@@ -147,12 +149,16 @@ export function profile() {
   const form = document.querySelector("#profileform");
   U.fillForm(form, me);
   submit(form, async (v) => {
+    // 把姓名 name 和邮箱 email 交给 AuthController.profile → Accounts.profile。返回的用户交给 U.user，
+    // 顶栏和资料页都使用新姓名。
     U.user(await apiPost("/api/profile", v));
     toast("资料已保存");
     U.refresh();
   });
   document.querySelector("#logout").onclick = () => U.safe(U.signOut);
   const box = document.querySelector("#delivery");
+  // Delivery.preferences 返回 pref、emailLive、smsLive 和 events。
+  // deliveryPanel 用它们回填开关、通道状态和投递记录。
   apiGet("/api/delivery")
     .then((d) => box.isConnected && deliveryPanel(box, d))
     .catch(

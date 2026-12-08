@@ -48,6 +48,10 @@ public class Delivery {
         : !sid.isBlank() && !token.isBlank() && !number.isBlank();
   }
 
+  /**
+   * account.js 打开通知投递设置时读取当前用户偏好与投递记录。pref 用来回填开关，
+   * emailLive、smsLive 和 events 分别显示通道状态与记录。
+   */
   @GetMapping
   Values preferences(HttpServletRequest req) {
     Actor a = users.current(req);
@@ -68,6 +72,10 @@ public class Delivery {
             a.id()));
   }
 
+  /**
+   * account.js 提交 email、sms 开关和 phone。这里校验号码并写入 delivery_pref，
+   * 返回 ok 后前端刷新并重新读取偏好。
+   */
   @Transactional
   @PostMapping
   public Values save(@RequestBody Values v, HttpServletRequest req) {

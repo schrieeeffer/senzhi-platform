@@ -1,5 +1,9 @@
 <!-- 分类节点表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
 
+<!--
+  title、latin、rank、parentId、source 指定分类节点及上级。新增经 AtlasController.createTaxon，
+  编辑经 RecordController.edit，最终都由 Directory.maintain 保存。
+-->
 <template id="fields">
   <label class="field">
     <span>中文名或分类名称</span>

@@ -42,6 +42,9 @@ export function pointDesigner(host, areaSelect, zoneSelect, categorySelect, mode
       const boundary = valid ? chosen : fallback;
       if (!boundary) throw Error("请先选择作业区并划定普查范围");
       if (!valid) polygon.setBoundary(boundary);
+      // areaId 和 boundary 交给 FieldExtensions.transects 校验范围。
+      // SurveyRoutes.design 用 spacing、heading、optimize 生成样线。
+      // 返回的 route 画在地图上，heading、meters 显示方向和预计长度。保存任务时才随计划提交。
       const data = await apiPost("/api/field/transects", {
         areaId: areaSelect.value,
         boundary,

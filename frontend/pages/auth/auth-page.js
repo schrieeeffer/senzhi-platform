@@ -10,6 +10,8 @@ async function loadPage(kind) {
   if (!pages.has(kind)) {
     let page = initialPage?.dataset.authPage === kind ? initialPage : null;
     if (!page) {
+      // kind 决定读取哪个 HTML 文件。WebRelease.asset 返回当前版本的登录、注册或重置表单。
+      // loadPage 取出其中的页面节点。
       const response = await fetch(new URL(`../../${kind}.html`, import.meta.url));
       if (!response.ok) throw Error("无法加载账号表单");
       const doc = new DOMParser().parseFromString(await response.text(), "text/html");
@@ -23,6 +25,8 @@ async function loadPage(kind) {
 
 async function showPhoto(page) {
   try {
+    // WorkspaceController.home → Reports.home 返回首页数据，这里只取 species 数组，
+    // 为登录页挑选一张有照片的物种卡。
     featured ??= (await apiGet("/api/home")).species;
   } catch {
     return;
@@ -33,6 +37,7 @@ async function showPhoto(page) {
   const img = new Image();
   img.alt = species.title;
   img.onload = () => img.classList.add("ready");
+  // 把选中物种的 assetId 交给 MediaController.file → MediaService.open，浏览器把返回的图片显示在表单旁。
   img.src = "/api/file/" + species.assetId;
   box.prepend(img);
   const link = box.querySelector("[data-species]");

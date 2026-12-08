@@ -33,6 +33,8 @@ final class RecognitionGateway {
     try (var input = Objects.requireNonNull(file.getBody()).getInputStream()) {
       var data = Values.of("category", category, "mime", file.getHeaders().getContentType().toString(),
           "content", Base64.getEncoder().encodeToString(input.readAllBytes()));
+      // 把 category、mime 和 Base64 文件内容交给配置的识别服务。
+      // 返回的模型名和候选等结果经 Knowledge.identify 写入识别记录。
       var request = HttpRequest.newBuilder(endpoint).timeout(Duration.ofSeconds(120))
           .header("Content-Type", "application/json").POST(HttpRequest.BodyPublishers.ofString(data.json())).build();
       var response = client.send(request, HttpResponse.BodyHandlers.ofString());

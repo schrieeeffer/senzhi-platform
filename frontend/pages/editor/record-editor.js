@@ -32,13 +32,19 @@ export async function editor(kind, routeParams, renderId, existingRecord = null)
     U.login();
     return;
   }
+  // WorkspaceController.choices 按当前身份提供单位、项目、作业区、作业人员和物种等选项。
+  // 表单用这些数据生成选项，显示名称并保存选中的 id。
   const choices = await U.choices();
   let origin = null,
     task = null;
   if (routeParams.identifyId)
+    // 从识别结果新建观察时，identifyId 交给 RecordController.detail。取 row 作为来源，回填物种与附件。
     origin = (await apiGet("/api/item/" + Number(routeParams.identifyId))).row;
+  // 从任务页新建时，taskId 交给 RecordController.detail → RecordDetails.read，
+  // 表单用任务及计划点配置现场采集。
   if (routeParams.taskId) task = await apiGet("/api/item/" + Number(routeParams.taskId));
   if (existingRecord && existingRecord.taskId && !task)
+    // 编辑已有观察时用原记录的 taskId 读取同一份任务详情，供点位选择和位置核对。
     task = await apiGet("/api/item/" + existingRecord.taskId);
   if (renderId !== U.epoch) return;
   const key = existingRecord ? "编辑" : "新建",
@@ -272,6 +278,8 @@ export async function editor(kind, routeParams, renderId, existingRecord = null)
     draw();
   }
   submit(form, async (v) => {
+    // v 的键来自各业务 HTML 控件的 name。这里把字段和页面传入的关联编号合并，
+    // 再补充成员、边界、计划点、附件 id 或定位信息。
     const body = { ...routeParams, ...v };
     if (kind === "project")
       body.memberIds = Array.from(
@@ -293,11 +301,17 @@ export async function editor(kind, routeParams, renderId, existingRecord = null)
     }
     if (kind === "sample" && !body.assetId && existingRecord)
       body.assetId = existingRecord.assetId;
+    // 新增物种和分类节点分别进入 AtlasController.createSpecies、createTaxon。
+    // 其他新增记录进入 RecordController.create，已有记录按 id 进入 RecordController.edit。
     const path = existingRecord ? "/api/edit/" + existingRecord.id : "/api/create/" + kind;
     if (kind === "zone") {
       const { saveZone } = await import("../field/zone-overlap.js");
+      // 分区字段先交 zone-overlap.js 的 saveZone。它将同一份 body 发送给 Java，
+      // 并处理 Fieldwork.saveArea 返回的区域重叠信息。
       return saveZone(path, body);
     }
+    // body 是上面组好的业务字段。Java 保存后返回记录，res.id 用于打开详情。
+    // 分区通过 saveZone 单独处理边界重叠的确认。
     const res = await apiPost(path, body);
     toast("记录已保存");
     go("item/" + res.id);

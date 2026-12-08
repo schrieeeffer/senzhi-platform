@@ -6,7 +6,11 @@ export async function fieldMap(filters, renderId) {
   const allowed = U.role("WORKER", "MANAGER", "SUPER");
   const work = allowed && filters.space === "work";
   const [regions, choices] = await Promise.all([
+    // SurveyQueryController.publicRegions 汇总可公开的观察，
+    // 返回的 label、count、xy 用于显示区域名称、条数和地图位置。
     apiGet("/api/map/regions"),
+    // 授权作业视图还从 WorkspaceController.choices 取 areas。
+    // 选择某区后由 area-layers.js 继续读取该区的地图数据。
     work ? U.choices() : null,
   ]);
   if (renderId !== U.epoch) return;
@@ -25,6 +29,7 @@ export async function fieldMap(filters, renderId) {
           : !U.who.id
             ? U.ref("#login?next=fieldmap%3Fspace%3Dwork", "登录野外工作台", "btn")
             : "",
+      // 下载链接交给 MediaController.apk。浏览器或安卓下载管理器保存返回的安装包。
       androidDownload: U.ref("/api/android.apk", "安卓定位 App", "btn"),
       locationLink: window.isSecureContext
         ? ""
@@ -32,6 +37,7 @@ export async function fieldMap(filters, renderId) {
       desktopHelp: window.isSecureContext
         ? ""
         : renderTemplate("pages/field/survey-map.html#desktop-location-help", {
+            // MediaController.desktopLocation 返回 PortalGateway.java 源文件，供电脑定位入口下载。
             ref: U.ref("/api/desktop-location.java", "下载本机入口源码"),
           }),
     }),

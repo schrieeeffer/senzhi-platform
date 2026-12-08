@@ -1,5 +1,9 @@
 <!-- 专家提问表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
 
+<!--
+  title、category、body 描述问题。preferredExpert 和 observationId 可关联专家与观察。
+  RecordController.create 把字段交 Workflows.create 的 question 分支，返回的问题 id 用于打开工单。
+-->
 <template id="fields">
   <label class="field">
     <span>问题标题</span>

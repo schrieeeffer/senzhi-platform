@@ -18,27 +18,47 @@ public class AdminController {
     this.reports = reports;
   }
 
+  /**
+   * 概览页把单位、作业区、分组和日期范围交给 Reports.overview。
+   * 返回的汇总数据供 overview.js 绘制统计卡片和图表。
+   */
   @GetMapping("/overview")
   Object overview(HttpServletRequest request, @RequestParam Map<String, String> q) {
     return reports.overview(accounts.current(request), new Values(q));
   }
 
+  /**
+   * 从概览打开样本明细时，Reports.overviewSamples 沿用筛选条件并按页查询。
+   * overview-samples.js 用 rows 绘制当前页，用 total 计算页数。
+   */
   @GetMapping("/overview/samples")
   Object overviewSamples(HttpServletRequest request, @RequestParam Map<String, String> q) {
     return reports.overviewSamples(accounts.current(request), new Values(q));
   }
 
+  /**
+   * 授权页在路径中指定账号 id，在请求体中提交角色、单位或启用状态及原值。
+   * Accounts.authorize 核对操作者权限并保存。account-audit.js 收到 ok 后刷新账号。
+   */
   @PostMapping("/account/{id}")
   Object account(@PathVariable long id, @RequestBody Values fields, HttpServletRequest request) {
     accounts.authorize(accounts.current(request), id, fields);
     return Map.of("ok", true);
   }
 
+  /**
+   * 账号列表把搜索、单位等筛选条件交给 systemList 的 account 分支。返回 rows、total、page、size，
+   * 供授权下拉框或管理列表使用。
+   */
   @GetMapping({"/list/account", "/list/user"})
   Object accountList(@RequestParam Map<String, String> filters, HttpServletRequest request) {
     return systemList(accounts.current(request), "account", new Values(filters));
   }
 
+  /**
+   * 审计页把关键字、日期和账号筛选条件交给 systemList 的 log 分支。它查询 audit_log，
+   * 分页结果交回日志表格。
+   */
   @GetMapping("/list/log")
   Object logList(@RequestParam Map<String, String> filters, HttpServletRequest request) {
     return systemList(accounts.current(request), "log", new Values(filters));

@@ -4,6 +4,8 @@ import * as U from "../../ui.js";
 import { authorLine, mediaGallery, reactionBar, bindReactions } from "./cards.js";
 import { discussion } from "./discussion.js";
 export async function thread(id, routeParams, renderId) {
+  // 帖子 id 交给 CommunityController.post → CommunityFeed.post。正文及 media 用于详情，
+  // canEdit、canRemove 控制操作入口。
   const post = await apiGet("/api/community/posts/" + id);
   if (renderId !== U.epoch) return;
   const published = post.state === "已发布";
@@ -57,6 +59,8 @@ export async function thread(id, routeParams, renderId) {
     report.onclick = () => {
       if (!U.who.id) return U.login();
       U.dialogForm("举报此帖", [["body", "举报原因", "textarea", [], true]], (v) =>
+        // 把帖子 id 放在 parentId，举报理由放在 body。
+        // RecordController.create → Workflows.create 的 report 分支生成待处理举报。
         apiPost("/api/create/report", { parentId: id, body: v.body }),
       );
     };
@@ -64,6 +68,7 @@ export async function thread(id, routeParams, renderId) {
   if (share)
     share.onclick = () =>
       U.safe(async () => {
+        // 分享地址交给 CommunityPages.permalink，Java 把帖子编号转入 #thread 路由，再由本页读取详情。
         const link = new URL("/community/posts/" + id, location.origin).href;
         try {
           await navigator.clipboard.writeText(link);
@@ -79,6 +84,7 @@ export async function thread(id, routeParams, renderId) {
   const remove = host.querySelector("[data-remove-post]");
   if (remove)
     remove.onclick = () =>
+      // 只把这篇帖子的 id 交给 RecordController.remove。删除成功后返回“我的发布”重新查列表。
       U.removeRows("post", [id], () => U.go("community", { scope: "mine" }), "删除帖子");
   if (published) {
     const box = host.querySelector("#discussion");

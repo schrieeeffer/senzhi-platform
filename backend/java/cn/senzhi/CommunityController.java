@@ -28,6 +28,10 @@ public class CommunityController {
     this.threads = threads;
   }
 
+  /**
+   * 信息流把栏目 scope、搜索 q、分类、排序与分页交给 CommunityFeed.page。feed.js 读取帖子行、主题和总数，
+   * 显示公共、我的或已收藏栏目。
+   */
   @GetMapping("/posts")
   Object feed(@RequestParam Map<String, String> params, HttpServletRequest req) {
     var q = new Values(params);
@@ -45,6 +49,10 @@ public class CommunityController {
         q.integer("size", 6, 1, 30));
   }
 
+  /**
+   * 帖子详情传帖子 id。Store.visible 检查权限，CommunityFeed.post 读取内容，
+   * 再补可用操作、关联观察和退回原因。前端据此显示正文及操作按钮。
+   */
   @GetMapping("/posts/{id}")
   @Transactional(readOnly = true)
   Object post(@PathVariable long id, HttpServletRequest req) {
@@ -75,6 +83,10 @@ public class CommunityController {
     return post;
   }
 
+  /**
+   * 评论区传帖子 id。展开某层时还带 root、page、size。CommentThreads.page 返回这一级的评论及总数，
+   * 帖子页把回复挂在对应楼层。
+   */
   @GetMapping("/posts/{id}/comments")
   Object comments(
       @PathVariable long id, @RequestParam Map<String, String> params, HttpServletRequest req) {
@@ -87,12 +99,20 @@ public class CommunityController {
         id, q.id("root"), q.integer("page", 1, 1, 1000000), q.integer("size", 6, 1, 40));
   }
 
+  /**
+   * 评论框提交 body，回复某楼时还带 replyTo。
+   * 这里把路径中的帖子 id 写入 parentId 后交 Workflows.create 保存，评论区成功后重新读取楼层。
+   */
   @PostMapping("/posts/{id}/comments")
   Object addComment(@PathVariable long id, @RequestBody Values body, HttpServletRequest req) {
     body.put("parentId", id);
     return workflows.create(accounts.current(req), "comment", body);
   }
 
+  /**
+   * 点赞或收藏时，路径给出帖子 id 和 kind，请求体的 active 指定目标状态。
+   * 这里更新互动记录并返回 active 和 count，前端用它们更新按钮与数字。
+   */
   @PostMapping("/posts/{id}/reactions/{kind}")
   @Transactional
   Object react(

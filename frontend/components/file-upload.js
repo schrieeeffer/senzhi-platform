@@ -56,6 +56,8 @@ export function uploader(
     try {
       let id = await new Promise((resolve, reject) => {
         const x = new XMLHttpRequest();
+        // 以 multipart 的 file 字段把文件传给 MediaController.upload → MediaService.upload。
+        // 返回的 id 存进上传控件，业务表单随后把它作为 assetId 或 files 提交。
         x.open("POST", "/api/upload");
         x.setRequestHeader("X-Senzhi", "1");
         x.upload.onprogress = (e) => {

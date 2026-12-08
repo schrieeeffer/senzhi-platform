@@ -1,5 +1,9 @@
 <!-- 知识文章表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
 
+<!--
+  title、category、body、source、keywords 描述文章。
+  record-editor.js 将字段交给 RecordController.create 或 edit，再由 Workflows 保存文章。
+-->
 <template id="fields">
   <label class="field">
     <span>标题</span>

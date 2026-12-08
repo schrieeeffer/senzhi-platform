@@ -56,6 +56,10 @@ public class WebRelease {
     context.setAttribute("uiBase", base);
   }
 
+  /**
+   * 浏览器直接打开首页或账号页时读取对应 HTML。HTML 中已带有 WebRelease 准备好的版本化静态资源地址，
+   * 浏览器再加载该版本的样式和脚本。
+   */
   @GetMapping({"/", "/index.html", "/login.html", "/register.html", "/reset.html"})
   ResponseEntity<byte[]> page(HttpServletRequest request) {
     String path = request.getServletPath();
@@ -64,16 +68,22 @@ public class WebRelease {
         .contentType(MediaType.TEXT_HTML).body(files.get(name));
   }
 
+  /** start.js 读取这里返回的版本化资源的地址前缀，用于判断已打开的页面是否需要重新加载。 */
   @GetMapping(value = "/ui/version", produces = "text/plain")
   ResponseEntity<String> current() {
     return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(base);
   }
 
+  /** 浏览器注册 /sw.js 时从这里取得当前版本的 Service Worker 脚本，由浏览器安装后接管静态资源缓存。 */
   @GetMapping(value = "/sw.js", produces = "text/javascript;charset=UTF-8")
   ResponseEntity<String> worker() {
     return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(worker);
   }
 
+  /**
+   * 版本化地址把版本号及资源路径交给这里查找文件。
+   * 浏览器收到相应的 HTML 模板、JavaScript、样式或其他静态文件。
+   */
   @GetMapping("/ui/{version}/{*path}")
   ResponseEntity<byte[]> asset(@PathVariable String version, @PathVariable String path) {
     byte[] bytes = base.equals("/ui/" + version + "/") && path.length() > 1

@@ -47,6 +47,9 @@ export async function showList(kind, filters, renderId) {
     params.publicOnly = true;
     delete params.state;
   }
+  // 把 kind、分页和筛选条件放进请求。普通记录走 RecordController.list，
+  // account、log 有独立的 AdminController.accountList、logList。
+  // page.rows 填表，page.total 用于分页。species 在本函数开头转入专门的图鉴检索页。
   const sourceUrl = "/api/list/" + kind + "?" + new URLSearchParams(params);
   const page = await apiGet(sourceUrl);
   if (renderId !== U.epoch) return;
@@ -206,6 +209,7 @@ export async function showList(kind, filters, renderId) {
       (b.onclick = () =>
         U.safe(async () => {
           const r = page.rows.find((x) => x.id === +b.dataset.account),
+            // WorkspaceController.choices 返回可选单位。授权弹窗使用单位名称作为标签，以单位 id 保存。
             ch = await U.choices(),
             allowed = role("SUPER")
               ? Object.keys(roles).filter((k) => k !== "GUEST")
@@ -235,12 +239,15 @@ export async function showList(kind, filters, renderId) {
                 : []),
             ],
             async (v) => {
+              // 路径传账号 id，弹窗把 role、unitId、active 交给 AdminController.account → Accounts.authorize。
+              // 提交后再读取行状态。
               await apiPost("/api/account/" + r.id, {
                 ...v,
                 expectedRole: r.role,
                 expectedUnit: r.unit_id,
                 expectedActive: r.active,
               });
+              // 如果被修改的正是当前用户，AuthController.me 重新返回生效的身份交给 U.user。
               if (r.id === U.who.id) U.user(await apiGet("/api/me"));
             },
             { role: r.role, active: r.active, unitId: r.unit_id },

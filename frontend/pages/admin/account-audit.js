@@ -32,13 +32,16 @@ export async function auditDesk(q, renderId) {
   }
   if (!U.role("SUPER", "ADMIN")) throw Error("角色授权与平台日志仅向系统管理员开放");
   const [users, choices] = await Promise.all([
+    // AdminController.accountList 返回当前可管理的账号。rows 中的账号用于选择授权对象。
     apiGet("/api/list/account?size=30"),
+    // WorkspaceController.choices 返回 units，单位下拉框显示单位名称，保存时提交所选单位的 id。
     U.choices(),
   ]);
   let initial = q.account
     ? users.rows.find((u) => u.id === +q.account)
     : users.rows.find((u) => u.login === "expert01");
   if (!initial && q.account)
+    // 从网址取得 account 编号，交给 AdminController.accountList 按 id 查询。rows[0] 用于回填授权表单。
     initial = (await apiGet("/api/list/account?id=" + Number(q.account))).rows[0];
   if (renderId !== U.epoch) return;
   U.setRoot(
@@ -132,6 +135,8 @@ export async function auditDesk(q, renderId) {
       root.querySelector("#audit-log").textContent = "请先选择一个账号";
       return;
     }
+    // 把日志关键词、日期和操作人或目标账号等筛选交给 AdminController.logList → systemList。
+    // 返回的 rows 显示在日志表，total 用于翻页。
     const data = await apiGet("/api/list/log?" + params);
     if (request !== logRequest || !root.isConnected) return;
     page = data.page;
@@ -189,6 +194,7 @@ export async function auditDesk(q, renderId) {
     searchTimer = setTimeout(
       () =>
         U.safe(async () => {
+          // 把搜索框文字作为 q 交给 AdminController.accountList。候选项显示登录名和姓名，选中时保留账号 id。
           const d = await apiGet(
             "/api/list/account?size=30&q=" + encodeURIComponent(search.value.trim()),
           );
@@ -206,6 +212,9 @@ export async function auditDesk(q, renderId) {
   U.submit(auth, async (v) => {
     const target = current;
     if (!target?.canAuthorize) return;
+    // 路径里的 target.id 指定要改的账号。
+    // role、unitId、active 交给 AdminController.account → Accounts.authorize，
+    // 分别更新角色、所属单位和启停状态。
     await apiPost("/api/account/" + target.id, {
       ...(target.protectedSuper ? {} : { role: v.role, active: v.active === "1" }),
       unitId: v.unitId || null,
@@ -213,6 +222,7 @@ export async function auditDesk(q, renderId) {
       expectedUnit: target.unit_id,
       expectedActive: target.active,
     });
+    // 保存后按同一 id 重读 AdminController.accountList，使用数据库返回的账号重新填表。
     const fresh = (await apiGet("/api/list/account?id=" + target.id)).rows[0];
     if (!root.isConnected) return;
     if (current?.id === target.id && fresh) {
@@ -224,6 +234,7 @@ export async function auditDesk(q, renderId) {
     page = 1;
     await loadLog();
     if (target.id === U.who.id) {
+      // 调整到当前账号时，向 AuthController.me 重新取身份交给 U.user，使菜单和按钮按新权限显示。
       U.user(await apiGet("/api/me"));
       U.refresh();
     }

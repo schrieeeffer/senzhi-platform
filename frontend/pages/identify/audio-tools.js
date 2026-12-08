@@ -5,6 +5,7 @@ import * as U from "../../ui.js";
 async function spectrogram(url, node) {
   const audio = new AudioContext();
   try {
+    // url 指向 MediaController.file。解码音频字节得到各时间段的采样值，spectrogram 用它们绘制频谱。
     const decoded = await audio.decodeAudioData(await (await fetch(url)).arrayBuffer());
     const pcm = decoded.getChannelData(0),
       duration = Math.min(decoded.duration, 30),
@@ -93,6 +94,8 @@ export function recognitionTools(form, audio, up) {
   panel.className = "section";
   form.querySelector("[data-comparison]").append(panel);
   panel.innerHTML = renderTemplate("pages/identify/audio-tools.html#history-comparison");
+  // 把 mine=true 和数量上限交给 RecordController.list。
+  // 用返回的识别记录 id、title、state 填两组历史记录选项。
   apiGet("/api/list/identify?mine=true&size=100")
     .then((d) => {
       const opts = d.rows
@@ -113,6 +116,8 @@ export function recognitionTools(form, audio, up) {
         U.safe(async () => {
           if (!l.value || l.value === r.value) throw Error("请选择两条不同记录");
           const rows = await Promise.all(
+            // 把选中的两个识别记录 id 分别交给 RecordController.detail。从各自 row.details 取候选、模式和校正数，
+            // 显示对比。
             [l.value, r.value].map((id) => apiGet("/api/item/" + id)),
           );
           panel.querySelector("[data-diff]").innerHTML = rows
@@ -154,6 +159,7 @@ export function recognitionTools(form, audio, up) {
     U.btn("分析声谱", async () => {
       const id = up.get()[0];
       if (!id) throw Error("请先选择或上传音频");
+      // 把所选录音的附件 id 拼成文件地址交给 spectrogram，由它向 MediaController.file 读取音频。
       await spectrogram("/api/file/" + id, out);
     }),
   );

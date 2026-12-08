@@ -1,5 +1,9 @@
 <!-- 发帖与编辑。表单填写标题、分类和正文，compose.js 处理上传并向 /api/create/post 或 /api/edit/{id} 提交。 -->
 
+<!--
+  compose.js 收集标题、正文、分类、附件编号及关联观察。新帖交 RecordController.create，
+  编辑交 RecordController.edit。保存后用返回的帖子 id 打开详情。
+-->
 <template id="post-form">
   <div class="forum forum-compose">
     <nav class="forum-crumb">{{communityLink}} / {{actionLabel}}</nav>
@@ -39,6 +43,10 @@
   <option>{{category}}</option>
 </template>
 
+<!--
+  a 在这里是文件编号。浏览器将它交给 MediaController.file，
+  MediaService.open 返回的文件内容用于已选附件的预览链接。
+-->
 <template id="attachment">
   <img alt="待发布照片" src="/api/file/{{a}}">
 </template>

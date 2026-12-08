@@ -20,22 +20,32 @@ public class MediaController {
     this.media = media;
   }
 
+  /**
+   * file-upload.js 用 multipart 表单的 file 字段交来文件。
+   * MediaService.upload 保存文件并返回 id、filename、mime、bytes，后续业务表单把该编号作为 assetId 使用。
+   */
   @PostMapping("/upload")
   Object upload(@RequestParam("file") MultipartFile f, HttpServletRequest request)
       throws IOException {
     return media.upload(accounts.current(request), f);
   }
 
+  /** 原件下载链接在路径中传文件 id。MediaService.original 校验访问权限并读取原件，浏览器收到文件字节。 */
   @GetMapping("/file/{id}/original")
   ResponseEntity<Resource> original(@PathVariable long id, HttpServletRequest request) {
     return media.original(accounts.current(request), id);
   }
 
+  /**
+   * 图片、音频和附件链接在路径中给出文件 id。MediaService.open 核对可见性并返回内容与媒体类型，
+   * 浏览器据此展示、播放或下载。
+   */
   @GetMapping("/file/{id}")
   ResponseEntity<Resource> file(@PathVariable long id, HttpServletRequest request) {
     return media.open(accounts.current(request), id);
   }
 
+  /** 网页的安卓下载链接请求这个地址。这里定位 APK 并以附件返回，由浏览器保存供安装。 */
   @GetMapping("/android.apk")
   ResponseEntity<Resource> apk() {
     var packaged = java.nio.file.Path.of("android/senzhi-field.apk").toFile();
@@ -50,6 +60,7 @@ public class MediaController {
         .body(f);
   }
 
+  /** 桌面定位工具的下载链接请求这个地址。这里返回 PortalGateway.java 源文件供用户保存。 */
   @GetMapping("/desktop-location.java")
   ResponseEntity<Resource> desktopLocation() {
     Resource source =

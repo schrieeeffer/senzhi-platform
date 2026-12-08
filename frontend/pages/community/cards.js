@@ -20,6 +20,8 @@ export function mediaGallery(post, full = false) {
     shown = full ? photos : photos.slice(0, 3);
   const gallery = shown
     .map((f, i) => {
+      // 详情里的原图链接使用附件 id，请求 MediaController.file → MediaService.open。
+      // 列表里的照片链接打开对应的帖子。
       const link = full ? "/api/file/" + f.id : postLink(post.id);
       const caption = full ? photoCredit(f) : "";
       return renderTemplate("pages/community/cards.html#photo", {
@@ -47,6 +49,7 @@ export function mediaGallery(post, full = false) {
                 filename: h(f.filename),
                 id: Number(f.id),
               })
+            // 普通附件把 f.id 交给 MediaController.file，浏览器按响应的文件类型打开或下载。
             : U.ref("/api/file/" + f.id, f.filename),
         )
         .join("")
@@ -114,6 +117,8 @@ export function bindReactions(host, after) {
         const kind = button.dataset.reaction,
           id = button.dataset.post,
           active = button.getAttribute("aria-pressed") !== "true";
+        // 路径里的 id 指向帖子，kind 区分 like 和 bookmark，active 是按钮要切换到的状态。
+        // CommunityController.react 返回 active 和 count，用于更新按钮与数字。
         const answer = await apiPost("/api/community/posts/" + id + "/reactions/" + kind, {
           active,
         });
