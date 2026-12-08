@@ -3,7 +3,7 @@ import { renderTemplate } from "../../templates.js";
 // 我的工作台与个人资料。
 import * as U from "../../ui.js";
 import { workspaceGroups, scopedLink } from "../../layout/navigation.js";
-const { html: h, ref, icon, head, setRoot, submit, toast, roles } = U;
+const { html: h, icon, head, setRoot, submit, toast, roles } = U;
 
 // 工作台入口图标，按路由（不含查询参数）匹配
 const ICONS = {
@@ -56,15 +56,13 @@ export function workspace() {
       renderTemplate("pages/account/account.html#guest-workspace", {
         head: head("我的工作台"),
         lockIcon: icon("lock"),
-        loginLink: ref(U.url("login", { next: "workspace" }), "登录", "primary"),
-        registerLink: ref("#register", "注册账号", "btn"),
       }),
     );
     return;
   }
   const actions =
-    (U.role("SUPER") ? ref("#overview", "系统数据概览", "btn") : "") +
-    (U.role("SUPER", "ADMIN") ? ref("#audit", "角色授权与日志", "primary") : "");
+    (U.role("SUPER") ? renderTemplate("pages/account/account.html#open-overview") : "") +
+    (U.role("SUPER", "ADMIN") ? renderTemplate("pages/account/account.html#open-audit") : "");
   const groups = workspaceGroups();
   setRoot(
     head(
@@ -143,7 +141,6 @@ export function profile() {
       ),
       login: h(me.login),
       roles: h(roles[me.role]),
-      ref: ref("#reset", "去重置", "btn"),
     }),
   );
   const form = document.querySelector("#profileform");

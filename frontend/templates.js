@@ -38,7 +38,6 @@ const templateFiles = {
     "pages/field/survey-map.html",
     "pages/field/survey-results.html",
   ],
-  home: ["pages/home/home.html"],
   identify: [
     "pages/expert/request-review.html",
     "pages/identify/audio-preview.html",
@@ -50,13 +49,16 @@ const templateFiles = {
     "pages/identify/result-card.html",
   ],
   records: [
+    "pages/admin/account-permissions.html",
     "pages/expert/review-decision.html",
     "pages/records/list-filters.html",
     "pages/records/public-resources.html",
+    "pages/records/record-actions.html",
     "pages/records/record-detail.html",
     "pages/records/record-list.html",
   ],
   shared: [
+    "components/icons.html",
     "components/file-upload.html",
     "components/model-options.html",
     "components/pagination.html",
@@ -158,4 +160,11 @@ export function renderTemplate(key, values = {}) {
         throw Error(key + " 缺少字段 " + field);
       return String(values[field]);
     });
+}
+
+// 从 HTML 模板取一个真实节点，供调用方填写数据或绑定事件。
+export function templateElement(key, values = {}) {
+  const template = document.createElement("template");
+  template.innerHTML = renderTemplate(key, values);
+  return template.content.firstElementChild;
 }

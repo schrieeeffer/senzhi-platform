@@ -18,18 +18,27 @@
   discussion.js 把 body 和被回复楼层 replyTo 交 CommunityController.addComment。
   保存后再向 CommunityController.comments 读取本层回复。
 -->
-<template id="reply-form">
+<template id="comment-form">
   <form class="forum-comment-form">
-    <label>{{label}}<textarea name="body" required maxlength="2000" rows="{{rows}}" placeholder="写下你的观察或问题">
-      </textarea>
+    <label>发表评论<textarea name="body" required maxlength="2000" rows="3"
+        placeholder="写下你的观察或问题"></textarea>
     </label>
-    <div class="actions">{{cancelButton}}<button class="primary" type="submit">{{submitLabel}}</button>
+    <div class="actions">
+      <button class="primary" type="submit">发表评论</button>
     </div>
   </form>
 </template>
 
-<template id="cancel-reply">
-  <button type="button" data-cancel>取消</button>
+<template id="reply-form">
+  <form class="forum-comment-form">
+    <label>回复 {{author}}<textarea name="body" required maxlength="2000" rows="2"
+        placeholder="写下你的观察或问题"></textarea>
+    </label>
+    <div class="actions">
+      <button type="button" data-cancel>取消</button>
+      <button class="primary" type="submit">发表回复</button>
+    </div>
+  </form>
 </template>
 
 <template id="comment">
@@ -68,4 +77,8 @@
 
 <template id="empty-discussion">
   <p class="forum-empty-line">还没有讨论，来写下第一条观察吧。</p>
+</template>
+
+<template id="sign-in-to-discuss">
+  <a class="btn" href="{{href}}">登录后参与讨论</a>
 </template>

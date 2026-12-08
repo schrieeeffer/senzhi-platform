@@ -1,16 +1,18 @@
 <!-- 与 audio-tools.js 配合使用。 -->
 
 <template id="history-comparison">
-  <div class="filters">
-    <label>第一次识别<select data-left>
-      </select>
-    </label>
-    <label>第二次识别<select data-right>
-      </select>
-    </label>
-    <button data-compare>对比</button>
-  </div>
-  <div data-diff aria-live="polite"></div>
+  <section class="section">
+    <div class="filters">
+      <label>第一次识别<select data-left>
+        </select>
+      </label>
+      <label>第二次识别<select data-right>
+        </select>
+      </label>
+      <button data-compare>对比</button>
+    </div>
+    <div data-diff aria-live="polite"></div>
+  </section>
 </template>
 
 <template id="record-option">
@@ -19,4 +21,8 @@
 
 <template id="comparison-row">
   <div class="line">{{item}} · {{mode}} · {{state}} · {{candidates}} · {{correctedCount}}</div>
+</template>
+
+<template id="spectrogram">
+  <canvas class="spectrogram" width="360" height="80" aria-label="实测短时傅里叶声谱"></canvas>
 </template>

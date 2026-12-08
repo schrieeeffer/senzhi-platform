@@ -1,6 +1,6 @@
-import { renderTemplate } from "../../templates.js";
+import { renderTemplate, templateElement } from "../../templates.js";
 import { basemap, drawGeography } from "./basemap.js";
-import { btn, toast } from "../../ui.js";
+import { toast } from "../../ui.js";
 const NS = "http://www.w3.org/2000/svg";
 // Same WGS84 great-circle distance and earth radius as Geo.distance on the server.
 export function pointDistance(points, id, fix) {
@@ -160,7 +160,7 @@ export function mapView(host, options = {}) {
       tt.textContent = a.name || a.title || "作业区";
       g.append(tt);
       if (a.pick) {
-        g.style.cursor = "pointer";
+        g.classList.add("editable-point");
         g.onpointerdown = (e) => e.stopPropagation();
         g.onclick = (e) => {
           e.stopPropagation();
@@ -244,17 +244,10 @@ export function mapView(host, options = {}) {
     view.h *= k;
     draw();
   }
-  bar.append(
-    btn("放大", () => zoom(0.65)),
-    btn("缩小", () => zoom(1.5)),
-    btn("全域", fit),
-  );
-  const lab = document.createElement("small");
-  lab.textContent = "WGS84 · 可拖动平移";
-  bar.append(lab);
-  const credit = document.createElement("div");
-  credit.className = "map-credits";
-  bar.after(credit);
+  bar.querySelector("[data-zoom-in]").onclick = () => zoom(0.65);
+  bar.querySelector("[data-zoom-out]").onclick = () => zoom(1.5);
+  bar.querySelector("[data-fit]").onclick = fit;
+  const credit = host.querySelector(".map-credits");
   measure();
   fit();
   if (window.ResizeObserver) {
@@ -271,11 +264,9 @@ export function mapView(host, options = {}) {
         for (const [name, url] of map.sources) {
           if (credit.hasChildNodes()) credit.append(" · ");
           if (/^https?:\/\//i.test(url)) {
-            const link = document.createElement("a");
+            const link = templateElement("pages/field/map-controls.html#map-credit-link");
             link.textContent = name;
             link.href = url;
-            link.rel = "noreferrer";
-            link.target = "_blank";
             credit.append(link);
           } else {
             credit.append(String(name));

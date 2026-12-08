@@ -8,7 +8,7 @@
   <div class="forum" data-source="{{sourceUrl}}">
     <header class="forum-header">
       <h1>观察社区</h1>
-      {{publishLink}}
+      <a class="primary" href="#new/post">＋ 发布分享</a>
     </header>
     <nav class="forum-tabs" aria-label="社区栏目">{{tabs}}</nav>
     <div class="forum-grid">
@@ -47,7 +47,8 @@
 </template>
 
 <template id="search-summary">
-  <p class="forum-summary">“{{q}}” · {{total}} 篇 {{ref}}</p>
+  <p class="forum-summary">“{{q}}” · {{total}} 篇 <a href="{{clearSearchUrl}}">清除搜索</a>
+</p>
 </template>
 
 <template id="topic-link">
@@ -74,5 +75,6 @@
 <template id="moderation-links">
   <section>
     <h2>内容管理</h2>
-    {{postManagement}} · {{commentManagement}}</section>
+    <a href="#list/post?space=work">帖子管理</a> · <a href="#list/comment?space=work">评论管理</a>
+  </section>
 </template>

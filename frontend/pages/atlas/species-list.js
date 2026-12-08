@@ -21,34 +21,7 @@ export async function showAtlas(filters, renderId) {
   if (renderId !== U.epoch) return;
   const manage = atlasManagement(filters);
   const scope = manage ? { space: "work" } : {};
-  const filter = renderTemplate("pages/atlas/species-list.html#search-filters", {
-    categoryOptions: ["动物", "植物"]
-      .map((g) =>
-        renderTemplate("pages/atlas/species-list.html#category-option", {
-          selected: filters.category === g ? "selected" : "",
-          categoryName: g,
-        }),
-      )
-      .join(""),
-    coverageOptions: [
-      ["", "全部资料"],
-      ["full", "四项齐全"],
-      ["intro", "有中文介绍"],
-      ["habitat", "有生境"],
-      ["morphology", "有形态特征"],
-      ["photo", "有本地照片"],
-      ["audio", "有野外鸟声"],
-      ["pending", "四项待补录"],
-    ]
-      .map(([v, l]) =>
-        renderTemplate("pages/atlas/species-list.html#coverage-option", {
-          value: v,
-          selected: filters.coverage === v ? "selected" : "",
-          label: l,
-        }),
-      )
-      .join(""),
-  });
+  const filter = renderTemplate("pages/atlas/species-list.html#search-filters");
   setRoot(
     treeShell(
       renderTemplate("pages/atlas/species-list.html#search-results", {

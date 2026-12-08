@@ -3,7 +3,7 @@ import { uploader } from "../../components/file-upload.js";
 import { bindSpeciesSearch } from "../atlas/species-search.js";
 import { mapView, boundaryEditor, locate, pointDistance } from "../field/map-controls.js";
 import { pointDesigner } from "../field/point-designer.js";
-import { loadTemplateFile, renderTemplate } from "../../templates.js";
+import { loadTemplateFile, renderTemplate, templateElement } from "../../templates.js";
 import * as U from "../../ui.js";
 import { html as h, go, head, setRoot, submit, toast } from "../../ui.js";
 
@@ -103,11 +103,11 @@ export async function editor(kind, routeParams, renderId, existingRecord = null)
         : source === "animals"
           ? choices.featured.filter((row) => row.category === "动物")
           : choices[source];
-    for (const row of rows) select.add(new Option(row.title || row.name, row.id));
+    for (const row of rows) select.add(U.option(row.title || row.name, row.id));
   }
   U.fillForm(form, defaults);
   if (kind === "project") {
-    const host = document.createElement("fieldset"),
+    const host = templateElement("pages/field/forms/project.html#member-selection"),
       unit = form.elements.unitId,
       leader = form.elements.leaderId;
     const members = () => {
@@ -116,7 +116,7 @@ export async function editor(kind, routeParams, renderId, existingRecord = null)
       const preferred = Number(defaults.assigneeId || U.who.id);
       leader.textContent = "";
       leader.append(
-        ...leaders.map((w) => new Option(w.name, String(w.id), false, w.id === preferred)),
+        ...leaders.map((w) => U.option(w.name, String(w.id), false, w.id === preferred)),
       );
       host.innerHTML = renderTemplate("pages/editor/record-editor.html#project-members", {
         workers: choices.workers
@@ -154,7 +154,7 @@ export async function editor(kind, routeParams, renderId, existingRecord = null)
       ![...opt.options].some((o) => +o.value === +defaults.speciesId)
     )
       opt.add(
-        new Option(
+        U.option(
           existingRecord?.speciesName || "物种 #" + defaults.speciesId,
           defaults.speciesId,
           true,

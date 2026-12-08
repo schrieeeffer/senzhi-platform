@@ -1,108 +1,4 @@
-/* 管理端：统计与日志见 account-audit.html，系统概览见 overview.html。 */
-.audit-desk {
-  display: grid;
-  gap: 16px;
-  max-width: 1260px;
-  margin: 0 auto;
-}
-.audit-desk .service-title {
-  margin-bottom: 4px;
-}
-.audit-card {
-  min-width: 0;
-  padding: 20px 24px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-}
-.audit-card h2 {
-  margin: 0;
-  color: var(--ink);
-  font-size: 16px;
-}
-
-/* 账号查找、授权、日志筛选 */
-.account-finder,
-.authorization-form,
-.audit-filters {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 12px;
-}
-.account-finder label,
-.authorization-form label,
-.audit-filters label {
-  display: grid;
-  gap: 6px;
-  min-width: 0;
-  color: var(--ink-2);
-  font-size: 13px;
-  font-weight: 500;
-}
-.account-finder select,
-.authorization-form select,
-.audit-filters select,
-.audit-filters input,
-.account-finder input,
-.graph-info select {
-  max-width: 100%;
-}
-.account-finder label:first-child,
-.audit-filters label:first-child {
-  flex: 1 1 205px;
-}
-.account-finder label:nth-child(2) {
-  flex: 2 1 260px;
-}
-.authorization-form label {
-  flex: 1 1 135px;
-}
-.authorization-form[hidden] {
-  display: none;
-}
-.authorization-form button {
-  min-width: 120px;
-}
-.account-summary {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin: 16px 0;
-  padding: 10px 14px;
-  border-radius: var(--radius);
-  background: var(--surface-2);
-  color: var(--ink-2);
-}
-.account-summary b {
-  color: var(--ink);
-}
-[data-authorized]:not(:empty) {
-  display: block;
-  margin-top: 12px;
-  color: var(--ok);
-}
-.audit-filters {
-  padding: 12px 0 16px;
-  border-bottom: 1px solid var(--line);
-}
-.audit-note {
-  margin: 14px 0 0;
-  color: var(--muted);
-  font-size: 13px;
-}
-#audit-log td {
-  vertical-align: top;
-}
-#audit-log td small {
-  display: block;
-  margin-top: 3px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.4;
-}
-
+/* 系统概览、指标和状态图表。 */
 /* 系统数据概览 */
 .overview-audit {
   margin: 0 0 16px;
@@ -234,25 +130,9 @@
 .overview-more summary {
   cursor: pointer;
 }
-
 @media (max-width: 940px) {
   .overview-panels {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-@media (max-width: 760px) {
-  .audit-card {
-    padding: 16px;
-  }
-  .audit-filters label,
-  .authorization-form label {
-    flex: 1 1 120px;
-  }
-  .audit-desk .service-title {
-    align-items: center;
-  }
-  .audit-desk .card-title a {
-    font-size: 13px;
   }
 }
 @media (max-width: 640px) {

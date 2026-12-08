@@ -1,6 +1,6 @@
 import { apiPost } from "../../api.js";
 import { mapView, boundaryEditor } from "./map-controls.js";
-import { renderTemplate } from "../../templates.js";
+import { renderTemplate, templateElement } from "../../templates.js";
 import * as U from "../../ui.js";
 import { html as h } from "../../ui.js";
 
@@ -28,9 +28,7 @@ export function pointDesigner(host, areaSelect, zoneSelect, categorySelect, mode
   toggleSurvey();
   let polygon = boundaryEditor(surveyHost, { boundary: model.survey });
   host.querySelector("[data-survey] h2").textContent = "无人机普查范围";
-  const auto = document.createElement("div");
-  auto.className = "panel";
-  auto.innerHTML = renderTemplate("pages/field/point-designer.html#transect-controls");
+  const auto = templateElement("pages/field/point-designer.html#transect-controls");
   surveyHost.append(auto);
   auto.querySelector("button").onclick = () =>
     U.safe(async () => {

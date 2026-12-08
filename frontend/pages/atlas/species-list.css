@@ -1,0 +1,27 @@
+/* 知识图鉴列表及打开分类树的入口。 */
+.atlas {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 20px;
+}
+@media (max-width: 1120px) {
+  .atlas {
+    grid-template-columns: 216px minmax(0, 1fr);
+  }
+}
+@media (max-width: 800px) {
+  .atlas {
+    display: block;
+  }
+  .atlas #opentree {
+    margin-bottom: 12px;
+  }
+}
+@media (max-width: 540px) {
+  .atlas .pagehead {
+    flex-wrap: wrap;
+  }
+}
+.atlas-results {
+  min-width: 0;
+}

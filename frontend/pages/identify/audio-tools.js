@@ -1,5 +1,5 @@
 import { apiGet } from "../../api.js";
-import { renderTemplate } from "../../templates.js";
+import { renderTemplate, templateElement } from "../../templates.js";
 import * as U from "../../ui.js";
 
 async function spectrogram(url, node) {
@@ -10,9 +10,7 @@ async function spectrogram(url, node) {
     const pcm = decoded.getChannelData(0),
       duration = Math.min(decoded.duration, 30),
       rate = decoded.sampleRate,
-      canvas = document.createElement("canvas");
-    canvas.width = 360;
-    canvas.height = 80;
+      canvas = templateElement("pages/identify/audio-tools.html#spectrogram");
     const ctx = canvas.getContext("2d");
     const pixels = ctx.createImageData(360, 80);
     const cos = [],
@@ -47,8 +45,6 @@ async function spectrogram(url, node) {
       }
     }
     ctx.putImageData(pixels, 0, 0);
-    canvas.style.width = "100%";
-    canvas.setAttribute("aria-label", "实测短时傅里叶声谱");
     node.textContent = "";
     node.append(
       canvas,
@@ -90,10 +86,8 @@ function wav(samples, rate) {
 }
 
 export function recognitionTools(form, audio, up) {
-  const panel = document.createElement("section");
-  panel.className = "section";
+  const panel = templateElement("pages/identify/audio-tools.html#history-comparison");
   form.querySelector("[data-comparison]").append(panel);
-  panel.innerHTML = renderTemplate("pages/identify/audio-tools.html#history-comparison");
   // 把 mine=true 和数量上限交给 RecordController.list。
   // 用返回的识别记录 id、title、state 填两组历史记录选项。
   apiGet("/api/list/identify?mine=true&size=100")
@@ -144,27 +138,21 @@ export function recognitionTools(form, audio, up) {
   if (!audio) {
     panel.insertAdjacentHTML(
       "beforeend",
-      renderTemplate("pages/identify/individuals.html#individual-actions", {
-        ref: U.ref("#individuals", "维护个体样本库", "btn"),
-      }),
+      renderTemplate("pages/identify/individuals.html#open-individual-library"),
     );
     return;
   }
-  const audioTools = document.createElement("div");
-  audioTools.className = "maptools";
-  form.querySelector("[data-audio-tools]").append(audioTools);
-  const out = document.createElement("div");
-  audioTools.after(out);
-  audioTools.append(
-    U.btn("分析声谱", async () => {
-      const id = up.get()[0];
-      if (!id) throw Error("请先选择或上传音频");
-      // 把所选录音的附件 id 拼成文件地址交给 spectrogram，由它向 MediaController.file 读取音频。
-      await spectrogram("/api/file/" + id, out);
-    }),
-  );
+  const audioTools = form.querySelector("[data-audio-tools]");
+  const out = audioTools.querySelector("[data-spectrum]");
+  audioTools.querySelector("[data-analyze]").onclick = () => U.safe(async () => {
+    const id = up.get()[0];
+    if (!id) throw Error("请先选择或上传音频");
+    // 附件 id 交给 MediaController.file。对录音采样后把实测频谱绘在 HTML 定义的画布上。
+    await spectrogram("/api/file/" + id, out);
+  });
   let recorder, stream;
-  const mic = U.btn("开始录音", async () => {
+  const mic = audioTools.querySelector("[data-record]");
+  mic.onclick = () => U.safe(async () => {
     if (recorder?.state === "recording") {
       recorder.stop();
       return;
@@ -208,5 +196,4 @@ export function recognitionTools(form, audio, up) {
       { once: true },
     );
   });
-  audioTools.append(mic);
 }

@@ -49,6 +49,8 @@ public class WebRelease {
         .replace("/* UI_FILES */ []", json.writeValueAsString(files.keySet()));
     for (String name : PAGES) {
       String html = new String(files.get(name), StandardCharsets.UTF_8)
+          // 本地预览直接读取照片文件。通过 Tomcat 访问同一份 HTML 时使用公开的图片地址。
+          .replace("src=\"../assets/images/species-photos/", "src=\"/guide/")
           .replace("src=\"./start.js\"", "src=\"" + base + "start.js\"")
           .replace("href=\"./css/main.css\"", "href=\"" + base + "css/main.css\"");
       files.put(name, html.getBytes(StandardCharsets.UTF_8));

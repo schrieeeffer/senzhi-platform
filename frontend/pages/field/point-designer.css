@@ -1,0 +1,11 @@
+/* 任务表单中的计划点位编辑行。 */
+.pointRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0;
+}
+.pointRow input:not([type="checkbox"]) {
+  width: 108px;
+}

@@ -20,10 +20,11 @@
   <option {{state}}>{{s}}</option>
 </template>
 
-<template id="field-filter">
-  <select name="sort" aria-label="排序">{{items}}</select>
-</template>
-
-<template id="field-option">
-  <option value="{{k}}" {{sort}}>{{t}}</option>
+<template id="sort-filter">
+  <select name="sort" aria-label="排序">
+    <option value="">默认排序</option>
+    <option value="name">名称顺序</option>
+    <option value="old">较早记录</option>
+    <option value="updated">最近更新</option>
+  </select>
 </template>

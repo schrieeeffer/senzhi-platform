@@ -1,4 +1,4 @@
-/* 卡片类组件：功能入口、物种卡片、统计数字。首页、工作台和概览共用。 */
+/* 首页和工作台共用功能入口卡片，首页和系统概览共用统计数字的排版。 */
 
 /* 功能入口：<a class="entry"><i>图标</i><span><b>标题</b><small>说明</small></span></a> */
 .entrygrid,
@@ -52,57 +52,6 @@
   line-height: 1.5;
 }
 
-/* 紧凑入口（工作台） */
-.entrygrid.compact {
-  grid-template-columns: repeat(auto-fill, minmax(184px, 1fr));
-  gap: 10px;
-}
-.entrygrid.compact .entry {
-  gap: 10px;
-  padding: 12px 14px;
-}
-.entrygrid.compact .entry i {
-  width: 32px;
-  height: 32px;
-}
-.entrygrid.compact .entry .icon {
-  width: 17px;
-  height: 17px;
-}
-.entrygrid.compact .entry b {
-  font-size: 14px;
-  font-weight: 500;
-}
-
-/* 物种卡片 */
-.species-card {
-  display: block;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  color: var(--ink);
-  transition: border-color 0.12s;
-}
-.species-card:hover {
-  border-color: var(--pine);
-  text-decoration: none;
-}
-.species-card img {
-  display: block;
-  width: 100%;
-  height: clamp(120px, 12.5vw, 180px);
-  object-fit: cover;
-  background: var(--surface-2);
-}
-.species-card div {
-  padding: 10px 14px 12px;
-}
-.species-card strong {
-  display: block;
-  font-size: 15px;
-}
-
 /* 统计数字条 */
 .metrics {
   display: grid;
@@ -142,9 +91,6 @@
   .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .entrygrid.compact {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .metric {
     padding: 12px;
   }
@@ -172,12 +118,6 @@
   }
   .entry small {
     font-size: 12px;
-  }
-  .species-card img {
-    height: 112px;
-  }
-  .species-card div {
-    padding: 8px 10px;
   }
   .metrics {
     grid-template-columns: 1fr 1fr;

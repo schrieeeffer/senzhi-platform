@@ -1,5 +1,5 @@
 import { apiGet } from "../../api.js";
-import { renderTemplate } from "../../templates.js";
+import { renderTemplate, templateElement } from "../../templates.js";
 import * as U from "../../ui.js";
 
 export function speciesNetwork(host, detail, relations, observations) {
@@ -71,8 +71,7 @@ export function speciesNetwork(host, detail, relations, observations) {
     }))
       line.setAttribute(attr, value);
     lines.append(line);
-    const button = document.createElement("button");
-    button.type = "button";
+    const button = templateElement("pages/atlas/species-network.html#relation-node");
     button.style.left = x + "%";
     button.style.top = y + "%";
     button.textContent = group.label;

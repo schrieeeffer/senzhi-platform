@@ -1,45 +1,42 @@
-/* 森知 · 样式入口
- *
- * 目录约定（按加载顺序）：
- *   base/        设计变量、元素基础样式、按钮与输入控件
- *   layout/      顶栏、侧边导航、页面骨架
- *   components/  跨页面复用的组件：表格、反馈、表单、地图图表
- *   ../pages/       单个页面或业务模块独有的样式
- *
- * 设计约定：
- *   颜色  松绿单主色 + 中性灰阶；琥珀、红只用于警示与错误
- *   层次  1px 描边区分区块，不用投影（弹窗、提示条除外）
- *   圆角  控件 6px，卡片 8px
- *   字号  12 / 13 / 14（正文）/ 16（区块标题）/ 22（页面标题）；字重 400 / 500 / 600
- *   状态  圆点 + 文字（.status）；类别用浅灰标签（.tag）
- *
- * 新增样式时放进对应目录的文件；单个文件只负责一个模块，窄屏规则写在该文件末尾。
- */
-@import url("base/tokens.css");
-@import url("base/reset.css");
+/* 全站样式加载顺序。基础字体、主题与布局在 css/；每个业务界面的规则在 pages/。 */
+@import url("base/shared-theme.css");
+@import url("base/shared-typography.css");
 @import url("base/controls.css");
 
 @import url("layout/header.css");
 @import url("layout/rail.css");
-@import url("layout/page.css");
+@import url("layout/shared-page-layout.css");
 
 @import url("components/cards.css");
 @import url("components/table.css");
 @import url("components/feedback.css");
 @import url("components/form.css");
 @import url("components/map.css");
+@import url("components/charts.css");
+@import url("../pages/field/point-designer.css");
 
 @import url("../pages/home/home.css");
 @import url("../pages/auth/auth.css");
 @import url("../pages/account/workspace.css");
-@import url("../pages/atlas/atlas.css");
+@import url("../pages/account/profile.css");
+@import url("../pages/atlas/species-list.css");
+@import url("../pages/atlas/taxonomy-tree.css");
+@import url("../pages/atlas/species-network.css");
 @import url("../pages/records/record-detail.css");
+@import url("../pages/atlas/species-profile.css");
+@import url("../pages/atlas/bird-recordings.css");
 @import url("../pages/identify/identify.css");
+@import url("../pages/identify/audio-preview.css");
+@import url("../pages/identify/count-editor.css");
+@import url("../pages/identify/result-card.css");
 @import url("../pages/chat/chat.css");
-@import url("../pages/admin/admin.css");
-@import url("../pages/field/field.css");
-@import url("../pages/community/community.css");
+@import url("../pages/admin/account-audit.css");
+@import url("../pages/admin/overview.css");
+@import url("../pages/field/survey-map.css");
+@import url("../pages/community/feed.css");
 @import url("../pages/records/public-resources.css");
+@import url("../pages/community/thread.css");
 @import url("../pages/community/discussion.css");
+@import url("../pages/community/compose.css");
 
 @import url("base/compat.css");

@@ -18,7 +18,14 @@
       </div>
       {{coverPhoto}}
     </div>
-    <div class="actions" id="speciesactions"></div>
+    <div class="actions" id="speciesactions">
+      <button type="button" data-favorite><span>收藏物种</span><span hidden>取消收藏</span></button>
+      <a class="btn" href="#identify/image">识图</a>
+      <a class="btn" data-chat>智能问答</a>
+      <a class="btn" data-question>专家求证</a>
+      <a class="btn" data-suggest hidden>提出修订</a>
+      <a class="btn" data-edit-species hidden>编辑档案</a>
+    </div>
     {{birdRecordings}}
     {{seasonalEvidence}}
 

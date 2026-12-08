@@ -39,7 +39,6 @@ export async function community(routeParams, renderId) {
   U.setRoot(
     renderTemplate("pages/community/feed.html#feed", {
       sourceUrl: h(sourceUrl),
-      publishLink: U.ref("#new/post", "＋ 发布分享", "primary"),
       tabs: tabs
         .map(([s, l]) =>
           renderTemplate("pages/community/feed.html#scope-tab", {
@@ -62,7 +61,7 @@ export async function community(routeParams, renderId) {
         ? renderTemplate("pages/community/feed.html#search-summary", {
             q: h(filter.q),
             total: U.nfmt(postsPage.total),
-            ref: U.ref(link({ q: "" }), "清除搜索"),
+            clearSearchUrl: h(link({ q: "" })),
           })
         : "",
       searchIcon: U.icon("search"),
@@ -92,10 +91,7 @@ export async function community(routeParams, renderId) {
           })
         : "",
       moderationLinks: U.role("ADMIN", "SUPER")
-        ? renderTemplate("pages/community/feed.html#moderation-links", {
-            postManagement: U.ref("#list/post?space=work", "帖子管理"),
-            commentManagement: U.ref("#list/comment?space=work", "评论管理"),
-          })
+        ? renderTemplate("pages/community/feed.html#moderation-links")
         : "",
     }),
   );

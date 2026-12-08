@@ -1,4 +1,4 @@
-/* 首页：主视觉搜索区、统计条、功能入口、精选物种、内容栏。结构见 home.html。 */
+/* 首页：主视觉搜索区、统计条、功能入口、精选物种、内容栏。结构见 frontend/index.html。 */
 .hero {
   position: relative;
   display: grid;
@@ -108,6 +108,60 @@
   margin-top: 16px;
 }
 
+/* 站点页脚（首页） */
+.sitefoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 40px;
+  padding: 20px 0 4px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+.sitefoot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+.sitefoot a {
+  color: var(--ink-2);
+}
+.sitefoot a:hover {
+  color: var(--pine);
+}
+
+/* 物种卡片 */
+.species-card {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+  transition: border-color 0.12s;
+}
+.species-card:hover {
+  border-color: var(--pine);
+  text-decoration: none;
+}
+.species-card img {
+  display: block;
+  width: 100%;
+  height: clamp(120px, 12.5vw, 180px);
+  object-fit: cover;
+  background: var(--surface-2);
+}
+.species-card div {
+  padding: 10px 14px 12px;
+}
+.species-card strong {
+  display: block;
+  font-size: 15px;
+}
+
 @media (max-width: 1120px) {
   .hero {
     min-height: 280px;
@@ -117,6 +171,10 @@
   }
 }
 @media (max-width: 800px) {
+  .sitefoot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
   .hero {
     min-height: 250px;
     grid-template-columns: 1.25fr 0.75fr;
@@ -129,6 +187,12 @@
   }
 }
 @media (max-width: 540px) {
+  .species-card img {
+    height: 112px;
+  }
+  .species-card div {
+    padding: 8px 10px;
+  }
   .hero {
     display: block;
     min-height: 290px;

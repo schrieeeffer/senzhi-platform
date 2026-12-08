@@ -16,3 +16,33 @@
     <button class="primary">提交</button>
   </form>
 </template>
+
+<template id="count-caption">
+  <small></small>
+</template>
+
+<template id="review-fields">
+  <label class="field wide">
+    <span>意见或原因</span>
+    <textarea name="reason" required></textarea>
+  </label>
+  <label class="field">
+    <span>结论</span>
+    <select name="verdict"><option>确认</option><option>暂不能确定</option></select>
+  </label>
+  {{targetControl}}
+</template>
+
+<template id="count-field">
+  <label class="field">
+    <span>专家核定数量</span>
+    <input type="number" name="reviewedCount" min="0" max="100000" step="1">
+  </label>
+</template>
+
+<template id="species-field">
+  <label class="field">
+    <span>确认物种</span>
+    <select name="speciesId"><option value="">请选择物种</option></select>
+  </label>
+</template>

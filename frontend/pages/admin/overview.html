@@ -22,13 +22,18 @@
         <label>作业区<select name="areaId">{{areaOptions}}</select>
         </label>
         <label>物种类别<select name="groupName">
-            <option value="">全部物种</option>{{speciesCategories}}</select>
+            <option value="">全部物种</option>
+            <option>动物</option>
+            <option>植物</option>
+          </select>
         </label>
         <label>从<input type="date" name="since" value="{{since}}">
         </label>
         <label>至<input name="until" type="date" value="{{until}}">
         </label>
-        <button class="primary">应用筛选</button>{{resetLink}}</form>
+        <button class="primary">应用筛选</button>
+        <a href="#overview">重置</a>
+      </form>
     </section>
     <div class="overview-metrics">{{speciesMetric}}{{samplesMetric}}{{taskMetric}}{{areaMetric}}{{observationMetric}}{{accountMetric}}</div>
     <div class="overview-panels">
@@ -55,7 +60,8 @@
       </section>
       <section class="audit-card">
         <h2>样本统计明细</h2>
-        <p>{{unidentifiedSamplesLink}} · {{surveyExportLink}}</p>
+        <p>{{unidentifiedSamplesLink}} · <a href="{{surveyExportLinkUrl}}">导出调查成果 CSV</a>
+        </p>
         <div id="statdetail"></div>
         <div id="sample-page-status" class="mini" role="status"></div>
       </section>
@@ -65,10 +71,6 @@
       <p>巡查样线 {{routes}} · 社区分享 {{posts}} · 专家问题 {{questions}} · 待审核、分派或验收 {{pending}}</p>
     </details>
   </div>
-</template>
-
-<template id="species-category-option">
-  <option {{groupName}}>{{x}}</option>
 </template>
 
 <template id="state-legend">
@@ -92,4 +94,8 @@
     <b>{{value}}</b>
     <small>{{context}}</small>
   </div>
+</template>
+
+<template id="open-audit">
+  <a class="btn" href="#audit">统计与日志</a>
 </template>

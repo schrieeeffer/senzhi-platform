@@ -118,3 +118,11 @@ dialog .actions {
     bottom: 72px;
   }
 }
+
+/* 兼容缺少 showModal 的旧 WebView。 */
+#modal:not([open]) {
+  display: none;
+}
+#modal.dialog-open {
+  display: block;
+}

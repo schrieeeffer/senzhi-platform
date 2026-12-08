@@ -1,103 +1,88 @@
 import { apiGet } from "../../api.js";
-import { renderTemplate } from "../../templates.js";
-// 平台首页：图鉴搜索、统计、功能入口、精选物种、科普 / 社区 / 问答动态。
 import * as U from "../../ui.js";
-const { html: h, ref, icon, go, setRoot, submit, nfmt } = U;
 
-const ENTRIES = [
-  ["identify/image", "camera", "识图", "上传影像辨识物种"],
-  ["identify/audio", "sound", "知音", "试听与声音辨识"],
-  ["atlas", "book", "知识", "按分类查找物种"],
-  ["chat", "chat", "知道", "提问并查看出处"],
-  ["community", "users", "观察社区", "分享笔记与科普"],
-  ["list/question", "help", "专家问答", "提交问题与鉴定"],
-  ["fieldmap", "map", "野外作业", "地图、定位与采集"],
-  ["workspace", "grid", "我的工作台", "个人记录与角色业务"],
-];
-const METRICS = [
-  ["species", "收录物种"],
-  ["taxa", "分类节点"],
-  ["refs", "关联资料"],
-  ["samples", "公开媒体样本"],
-];
-const speciesCard = (x) =>
-  renderTemplate("pages/home/home.html#species-card", {
-    id: x.id,
-    title: h(x.title),
-    assetId: x.assetId,
-    caption: h(x.title),
-    latin: h(x.details.latin),
+// API 返回的 species 决定主图和热门词，照片文件由 MediaController.file 按 assetId 读取。
+function fillHero(main, species) {
+  const figure = main.querySelector(".hero figure");
+  const featured = species.find((row) => row.assetId);
+  figure.hidden = !featured;
+  if (featured) {
+    const photo = figure.querySelector("img");
+    photo.src = "/api/file/" + featured.assetId;
+    photo.alt = featured.title;
+    figure.querySelector("[data-photo-name]").textContent = featured.title;
+    figure.querySelector("em").textContent = featured.details.latin || "";
+    const credit = figure.querySelector("small");
+    credit.textContent = featured.details.photoCredit || "";
+    credit.hidden = !credit.textContent;
+  }
+  const popular = main.querySelector(".hotwords");
+  const prototype = popular.querySelector("a");
+  const links = species.slice(0, 5).map(({ title }) => {
+    const link = prototype.cloneNode(false);
+    link.href = U.url("atlas", { q: title });
+    link.textContent = title;
+    return link;
   });
-
-function hero(data) {
-  const photo = data.species.find((s) => s.assetId);
-  const hot = data.species
-    .slice(0, 5)
-    .map((s) => ref(U.url("atlas", { q: s.title }), s.title))
-    .join("");
-  return renderTemplate("pages/home/home.html#search-panel", {
-    searchIcon: icon("search"),
-    popularSearches: hot,
-    featuredPhoto: photo
-      ? renderTemplate("pages/home/home.html#featured-photo", {
-          assetId: photo.assetId,
-          title: h(photo.title),
-          caption: h(photo.title),
-          latin: h(photo.details.latin),
-          credit: photo.details.photoCredit
-            ? renderTemplate("pages/home/home.html#photo-credit", {
-                photoCredit: h(photo.details.photoCredit),
-              })
-            : "",
-        })
-      : "",
-  });
+  popular.replaceChildren(popular.querySelector("span"), ...links);
 }
 
-function feed(label, kind, items) {
-  return renderTemplate("pages/home/home.html#feed-panel", {
-    label,
-    allItemsLink: ref("#list/" + kind, "查看全部"),
-    items:
-      items
-        .map((x) =>
-          renderTemplate("pages/home/home.html#feed-line", { item: U.item(x.id, x.title) }),
-        )
-        .join("") || renderTemplate("pages/home/home.html#empty-feed"),
-  });
+function fillSpecies(main, species) {
+  const list = main.querySelector("#featured-species");
+  const card = document.getElementById("home-species-card");
+  list.querySelector("[data-empty]").hidden = species.length > 0;
+  for (const row of species.slice(0, 4)) {
+    const link = card.content.firstElementChild.cloneNode(true);
+    link.href = "#item/" + row.id;
+    const photo = link.querySelector("img");
+    photo.src = "/api/file/" + row.assetId;
+    photo.alt = row.title;
+    link.querySelector("strong").textContent = row.title;
+    link.querySelector("em").textContent = row.details.latin || "";
+    list.append(link);
+  }
+}
+
+function fillFeeds(main, data) {
+  const template = document.getElementById("home-feed-line");
+  for (const panel of main.querySelectorAll("[data-feed]")) {
+    const rows = data[panel.dataset.feed];
+    const empty = panel.querySelector("[data-empty]");
+    empty.hidden = rows.length > 0;
+    for (const row of rows) {
+      const line = template.content.firstElementChild.cloneNode(true);
+      const link = line.querySelector("a");
+      link.href = U.itemUrl(row.id);
+      link.textContent = row.title;
+      panel.insertBefore(line, empty);
+    }
+  }
 }
 
 export async function home(renderId) {
-  // WorkspaceController.home → Reports.home 汇总公开数据。counts 填首页数字，species 生成物种卡，
-  // articles、posts、questions 用于各自的动态栏目。
-  const homeData = await apiGet("/api/home");
+  const main = document.getElementById("content");
+  // 把输入框的 q 交给图鉴页。species-list.js 再请求 AtlasController.searchSpecies。
+  U.submit(main.querySelector("#homesearch"), ({ q }) => U.go("atlas", { q }));
+  main.querySelector("[data-year]").textContent = String(new Date().getFullYear());
+
+  // WorkspaceController.home → Reports.home 从数据库读取统计、物种和动态。
+  // 数字直接写入 index.html 的四个 data-count 位置，离开首页后丢弃迟到的响应。
+  let data;
+  try {
+    data = await apiGet("/api/home");
+  } catch {
+    if (renderId === U.epoch) {
+      const status = main.querySelector("#home-error");
+      status.hidden = false;
+      status.querySelector("button").onclick = U.refresh;
+    }
+    return;
+  }
   if (renderId !== U.epoch) return;
-  setRoot(
-    renderTemplate("pages/home/home.html#page", {
-      searchPanel: hero(homeData),
-      metrics: METRICS.map(([k, l]) =>
-        renderTemplate("pages/home/home.html#metric", {
-          count: nfmt(homeData.counts[k]),
-          label: l,
-        }),
-      ).join(""),
-      entries: ENTRIES.map(([p, i, t, d]) =>
-        renderTemplate("pages/home/home.html#entry", {
-          route: p,
-          icon: icon(i),
-          title: t,
-          description: d,
-        }),
-      ).join(""),
-      allSpeciesLink: ref("#atlas", "浏览全部物种"),
-      speciesCards:
-        homeData.species.slice(0, 4).map(speciesCard).join("") ||
-        renderTemplate("pages/home/home.html#no-species"),
-      articles: feed("科普与指南", "article", homeData.articles),
-      posts: feed("观察社区", "post", homeData.posts),
-      questions: feed("专家问答", "question", homeData.questions),
-      year: new Date().getFullYear(),
-    }),
-  );
-  submit(document.querySelector("#homesearch"), (v) => go("atlas", { q: v.q }));
+  for (const field of main.querySelectorAll("[data-count]")) {
+    field.textContent = U.nfmt(data.counts[field.dataset.count]);
+  }
+  fillHero(main, data.species);
+  fillSpecies(main, data.species);
+  fillFeeds(main, data);
 }

@@ -1,18 +1,4 @@
-<!-- 与 navigation.js 配合使用。 -->
-
-<template id="nav-entry">
-  <a href="{{href}}"{{active}}>{{label}}</a>
-</template>
-
-<template id="brand">
-  <a class="portal-brand" href="#home" aria-label="森知平台首页">
-    <span class="mark">{{leafIcon}}</span>
-    <span>
-      <strong>森知</strong>
-      <small>野生动植物识别与知识服务平台</small>
-    </span>
-  </a>
-</template>
+<!-- 公开顶栏和移动导航写在 index.html。这里列出登录后的菜单与各身份的业务入口。 -->
 
 <template id="account-menu">
   <a href="#workspace" class="desklink">{{gridIcon}}工作台</a>
@@ -27,16 +13,8 @@
   <button type="button" class="header-exit">退出</button>
 </template>
 
-<template id="main-nav">
-  <nav class="globalnav" aria-label="平台导航">
-    <div>{{front}}</div>
-  </nav>
-</template>
-
-<template id="header">
-  <div class="mast-inner">{{brand}}{{nav}}
-    <div class="account">{{user}}</div>
-  </div>
+<template id="nav-entry">
+  <a href="{{href}}"{{active}}>{{label}}</a>
 </template>
 
 <template id="side-nav">
@@ -50,21 +28,101 @@
     <b>{{label}}</b>{{links}}</div>
 </template>
 
-<template id="nav-link">
-  <a href="#{{p}}" class="{{selected}}">{{icon}}{{l}}</a>
+<template id="workspace-sections">
+  <div>
+    <section>
+      <h2>我的记录</h2>
+      <a href="#list/identify?mine=true">识别历史</a>
+      <a href="#individuals">个体样本库</a>
+      <a href="#list/observation?mine=true">个人观察</a>
+      <a href="#list/favorite?mine=true">我的收藏</a>
+      <a href="#list/sample?mine=true">我的样本</a>
+      <a href="#list/session?mine=true">问答会话</a>
+      <a href="#community?scope=mine">我的帖子</a>
+      <a href="#community?scope=saved">收藏的帖子</a>
+      <a href="#list/question?mine=true">我的专家问题</a>
+      <a href="#list/notice">站内通知</a>
+      <a href="#profile">个人资料</a>
+      <a href="#new/expertApplication">申请专家认证</a>
+      <a href="#list/expertApplication?mine=true">我的认证申请</a>
+    </section>
+    <section data-roles="EXPERT SUPER">
+      <h2>专家工作台</h2>
+      <a href="#list/review">鉴定复核</a>
+      <a href="#list/question">问题受理</a>
+      <a href="#list/suggestion">知识修订</a>
+    </section>
+    <section data-roles="MANAGER WORKER SUPER">
+      <h2>野外协作</h2>
+      <a href="#fieldmap">作业地图与定位</a>
+      <a href="#fieldkit">离线采集与轨迹</a>
+      <a href="#list/task">调查任务</a>
+      <a href="#list/project">调查项目</a>
+      <a href="#list/area">作业区</a>
+      <a href="#list/zone">作业分区</a>
+      <a href="#list/flight">巡查架次</a>
+      <a href="#export">成果统计与导出</a>
+      <a href="#list/observation">现场观察</a>
+      <a href="#list/sample">样本中心</a>
+      <a href="#overview" data-roles="MANAGER SUPER">调查统计</a>
+      <a href="#list/account" data-roles="MANAGER SUPER">成员管理</a>
+    </section>
+    <section data-roles="ADMIN SUPER">
+      <h2>系统管理</h2>
+      <a href="#list/account">账号与权限</a>
+      <a href="#list/unit">单位管理</a>
+      <a href="#list/taxon">分类维护</a>
+      <a href="#atlas">物种资料</a>
+      <a href="#list/relation">知识关系</a>
+      <a href="#list/article">科普与公告</a>
+      <a href="#list/post?state=待审核">帖子审核</a>
+      <a href="#list/comment">评论管理</a>
+      <a href="#list/report">举报处理</a>
+      <a href="#list/expertApplication">专家认证</a>
+      <a href="#list/question?state=待分配">专家分派</a>
+      <a href="#list/review">观察复核分派</a>
+      <a href="#list/suggestion">修订审核</a>
+      <a href="#list/setting">接口配置</a>
+    </section>
+  </div>
 </template>
 
-<template id="shell">
-  <div id="pageframe">
-    <header id="mast"></header>
-    <div class="portalframe">
-      <aside id="rail"></aside>
-      <div class="stage">
-        <main tabindex="-1" id="content" class="inside">
-          <div class="loading" role="status">正在读取数据…</div>
-        </main>
-      </div>
-    </div>
+<template id="work-shortcuts">
+  <div>
+    <section>
+      <h2>工作台</h2>
+      <a href="#overview" data-roles="SUPER MANAGER">数据概览</a>
+      <a href="#audit" data-roles="SUPER ADMIN">统计与日志</a>
+      <a href="#workspace">全部业务</a>
+    </section>
   </div>
-  <nav id="mobilelinks" class="bottomnav" aria-label="移动导航"></nav>
+</template>
+
+<template id="atlas-shortcuts">
+  <div>
+    <section>
+      <h2>知识服务</h2>
+      <a href="#atlas">物种与分类</a>
+      <a href="#list/sample">样本中心</a>
+      <a href="#list/article">科普与指南</a>
+      <a href="#chat">知道问答</a>
+    </section>
+  </div>
+</template>
+
+<template id="super-shortcuts">
+  <div>
+    <section>
+      <h2>超级管理员工作台</h2>
+      <a href="#overview">工作台概览</a>
+      <a href="#list/account">账号与单位</a>
+      <a href="#atlas">物种与知识</a>
+      <a href="#list/review">专家协作</a>
+      <a href="#list/task">调查任务</a>
+      <a href="#list/post?state=待审核">帖子审核</a>
+      <a href="#list/comment">评论管理</a>
+      <a href="#audit">统计与日志</a>
+      <a href="#workspace">全部业务</a>
+    </section>
+  </div>
 </template>

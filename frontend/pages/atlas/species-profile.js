@@ -5,7 +5,7 @@ import { birdRecordings } from "./bird-recordings.js";
 import { treeShell, tree } from "./taxonomy-tree.js";
 import { pageGo, listLink } from "../records/list-filters.js";
 import { renderTemplate } from "../../templates.js";
-import { html as h, ext, ref, setRoot, go, url, kv, btn, refresh, role } from "../../ui.js";
+import { html as h, ext, ref, setRoot, go, url, kv, refresh, role } from "../../ui.js";
 import * as U from "../../ui.js";
 
 // 从物种档案的“生境”“形态特征”反查数据，从同目录 species-profile.html 的 habitat、morphology 区块开始。
@@ -293,33 +293,28 @@ export async function speciesDetail(profile, filters, renderId) {
     observations.total,
   );
   if (renderId !== U.epoch) return;
-  let a = document.querySelector("#speciesactions");
-  a.append(
-    btn(profile.favorite.length ? "取消收藏" : "收藏物种", async () => {
-      if (!U.who.id) return U.login();
-      if (profile.favorite.length)
-        // favorite 里是收藏记录的编号。removeRows 把这些编号交给 RecordController.remove，完成后重新读取档案。
-        return U.removeRows("favorite", profile.favorite, refresh, "取消收藏");
-      // parentId 是物种编号。RecordController.create → Workflows.create 创建当前用户的 favorite，
-      // 刷新档案后显示“取消收藏”。
-      await apiPost("/api/create/favorite", { parentId: species.id });
-      refresh();
-    }),
-  );
-  a.insertAdjacentHTML(
-    "beforeend",
-    ref("#identify/image", "识图", "btn") +
-      ref(url("chat", { question: species.title + "的特征是什么？" }), "智能问答", "btn") +
-      ref(
-        url("new/question", { title: "请教" + species.title + "的特征" }),
-        "专家求证",
-        "btn",
-      ) +
-      (role("EXPERT", "SUPER")
-        ? ref(url("new/suggestion", { speciesId: species.id }), "提出修订", "btn")
-        : "") +
-      (manage ? ref(url("edit/" + species.id, scope), "编辑档案", "btn") : ""),
-  );
+  const actions = document.getElementById("speciesactions");
+  const favorite = actions.querySelector("[data-favorite]");
+  favorite.firstElementChild.hidden = Boolean(profile.favorite.length);
+  favorite.lastElementChild.hidden = !profile.favorite.length;
+  favorite.onclick = () => U.safe(async () => {
+    if (!U.who.id) return U.login();
+    if (profile.favorite.length)
+      // favorite 里是收藏记录的编号。removeRows 把这些编号交给 RecordController.remove，完成后重新读取档案。
+      return U.removeRows("favorite", profile.favorite, refresh, "取消收藏");
+    // parentId 是物种编号。RecordController.create → Workflows.create 创建当前用户的 favorite，
+    // 刷新档案后显示“取消收藏”。
+    await apiPost("/api/create/favorite", { parentId: species.id });
+    refresh();
+  });
+  actions.querySelector("[data-chat]").href = url("chat", { question: species.title + "的特征是什么？" });
+  actions.querySelector("[data-question]").href = url("new/question", { title: "请教" + species.title + "的特征" });
+  const suggestion = actions.querySelector("[data-suggest]");
+  suggestion.hidden = !role("EXPERT", "SUPER");
+  suggestion.href = url("new/suggestion", { speciesId: species.id });
+  const edit = actions.querySelector("[data-edit-species]");
+  edit.hidden = !manage;
+  edit.href = url("edit/" + species.id, scope);
   table(
     document.querySelector("#refs"),
     "reference",

@@ -4,6 +4,16 @@
   {{head}}
   <div class="panel">
     <p class="error">{{message}}</p>
-    <div class="actions">{{ref}}<button id="retry">重试</button>{{id}}</div>
+    <div class="actions">
+      <a class="btn" href="#home">返回首页</a>
+    <button id="retry">重试</button>{{id}}</div>
   </div>
+</template>
+
+<template id="return-home">
+  <a class="btn" href="#home">返回首页</a>
+</template>
+
+<template id="sign-in">
+  <a class="primary" href="{{href}}">登录</a>
 </template>

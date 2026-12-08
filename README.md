@@ -4,10 +4,13 @@
 
 ## 前端与后端
 
+- 双击 [frontend/index.html](frontend/index.html) 可预览首页。搜索表单、顶部导航和八个功能入口直接写在这个文件。启动后，[home.js](frontend/pages/home/home.js) 用 `GET /api/home` 返回的数据填入照片、计数和列表。首页外观看 [home.css](frontend/pages/home/home.css)。
 - [frontend/](frontend/) 存放浏览器前端。登录页分为 [login.html](frontend/login.html)（账号、密码、按钮）、[auth.css](frontend/pages/auth/auth.css)（布局和颜色）、[auth-form.js](frontend/pages/auth/auth-form.js)（校验和提交）。注册和找回密码分别在 [register.html](frontend/register.html) 和 [reset.html](frontend/reset.html)。
 - [backend/java/](backend/java/) 存放 Java 服务。登录请求先到 [AuthController.java](backend/java/cn/senzhi/AuthController.java)，再由 [Accounts.java](backend/java/cn/senzhi/Accounts.java) 验证账号。
 - [backend/resources/](backend/resources/) 存放应用配置、建表 SQL 和 MyBatis 映射。[android/](android/) 存放安卓客户端。
 - 在项目根目录执行 Maven 命令，根目录的 [pom.xml](pom.xml) 将前后端打包为同一个可运行的 WAR。
+
+界面控件写在对应的 HTML，JS 读取和提交数据、绑定事件。专用样式放在相应的页面目录。全站字体和基础排版看 [shared-typography.css](frontend/css/base/shared-typography.css)，颜色、字体族和尺寸变量看 [shared-theme.css](frontend/css/base/shared-theme.css)。
 
 ### 跟着登录读一次
 

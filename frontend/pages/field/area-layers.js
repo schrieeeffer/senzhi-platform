@@ -1,13 +1,13 @@
 import { apiGet } from "../../api.js";
 import { renderTemplate } from "../../templates.js";
-import { go, item, ref, safe, url } from "../../ui.js";
+import { go, html as h, item, option, safe, url } from "../../ui.js";
 import { mapView } from "./map-controls.js";
 
 export async function areaLayers(host, areas, initial) {
   host.innerHTML = renderTemplate("pages/field/area-layers.html#area-selector");
   const picker = host.querySelector("[data-area]"),
     panel = host.querySelector("[data-layers]");
-  areas.forEach((a) => picker.add(new Option(a.title, a.id, false, a.id === initial)));
+  areas.forEach((a) => picker.add(option(a.title, a.id, false, a.id === initial)));
   let serial = 0;
   async function load() {
     const request = ++serial;
@@ -20,7 +20,7 @@ export async function areaLayers(host, areas, initial) {
     if (request !== serial || !panel.isConnected) return;
     panel.innerHTML = renderTemplate("pages/field/area-layers.html#zone-selector");
     const zone = panel.querySelector("[data-zone]");
-    zones.forEach((z) => zone.add(new Option(z.title, z.id)));
+    zones.forEach((z) => zone.add(option(z.title, z.id)));
     function draw() {
       const selected = Number(zone.value);
       const records = layers.filter((r) => !selected || r.zoneId === selected);
@@ -68,11 +68,9 @@ export async function areaLayers(host, areas, initial) {
           "关联样本",
           samples.map((s) => item(s.id, s.title + " · 任务 #" + s.taskId)),
         ) +
-        ref(
-          url("list/task", { areaId: area.id, space: "work" }),
-          "查看本区任务列表",
-          "btn",
-        );
+        renderTemplate("pages/field/area-layers.html#area-tasks", {
+          href: h(url("list/task", { areaId: area.id, space: "work" })),
+        });
     }
     zone.onchange = draw;
     draw();

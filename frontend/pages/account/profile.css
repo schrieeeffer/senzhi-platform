@@ -1,0 +1,94 @@
+/* 个人资料的标题和表单共用一张卡片。 */
+.settings {
+  display: grid;
+  gap: 16px;
+  max-width: 800px;
+}
+.settings-block {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding: clamp(16px, 2vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.settings-block > .panel {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.settings-block > header h2 {
+  font-size: 15px;
+}
+.settings-block > header p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.settings-block .panel > form {
+  display: grid;
+  gap: 16px;
+}
+.settings-block .actions {
+  margin: 4px 0 0;
+}
+.settings-static {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.settings-static dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+.settings-static dd {
+  margin: 2px 0 0;
+  font-weight: 500;
+}
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.settings-row:first-child {
+  padding-top: 0;
+}
+.settings-row > span {
+  display: grid;
+}
+.settings-row small {
+  font-size: 12px;
+}
+.panel.settings-row {
+  padding: 16px 24px;
+}
+.channel-state {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.delivery-log {
+  margin-top: 20px;
+}
+.delivery-log h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+.delivery-log table td,
+.delivery-log table th {
+  padding: 8px 10px 8px 0;
+}
+.delivery-log tbody tr:hover td {
+  background: transparent;
+}

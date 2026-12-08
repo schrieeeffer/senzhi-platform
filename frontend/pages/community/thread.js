@@ -13,7 +13,6 @@ export async function thread(id, routeParams, renderId) {
   U.setRoot(
     renderTemplate("pages/community/thread.html#thread", {
       postId: id,
-      communityLink: U.ref("#community", "观察社区"),
       breadcrumbCategory: U.html(post.category),
       authorLine: authorLine(post),
       title: U.html(post.title),
@@ -39,13 +38,17 @@ export async function thread(id, routeParams, renderId) {
       shareActions: published
         ? renderTemplate("pages/community/thread.html#share-report-actions")
         : "",
-      editLink: own && post.canEdit ? U.ref("#edit/" + id, "编辑帖子") : "",
+      editLink: own && post.canEdit
+        ? renderTemplate("pages/community/thread.html#edit-post", { href: U.html("#edit/" + id) })
+        : "",
       deleteButton:
         own && post.canRemove
           ? renderTemplate("pages/community/thread.html#delete-post")
           : "",
       moderationActions: U.role("ADMIN", "SUPER")
-        ? U.ref("#item/" + id + "?space=work", "审核记录")
+        ? renderTemplate("pages/community/thread.html#moderation-record", {
+            href: U.html("#item/" + id + "?space=work"),
+          })
         : "",
       discussionPanel: published
         ? renderTemplate("pages/community/thread.html#discussion-panel")
@@ -58,7 +61,7 @@ export async function thread(id, routeParams, renderId) {
   if (report)
     report.onclick = () => {
       if (!U.who.id) return U.login();
-      U.dialogForm("举报此帖", [["body", "举报原因", "textarea", [], true]], (v) =>
+      U.dialogForm("举报此帖", renderTemplate("pages/community/thread.html#report-fields"), (v) =>
         // 把帖子 id 放在 parentId，举报理由放在 body。
         // RecordController.create → Workflows.create 的 report 分支生成待处理举报。
         apiPost("/api/create/report", { parentId: id, body: v.body }),

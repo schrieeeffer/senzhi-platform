@@ -1,0 +1,97 @@
+/* 社区帖子详情、正文和附件。 */
+.forum-thread {
+  max-width: 850px;
+}
+.forum-crumb {
+  gap: 9px;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 15px;
+}
+.thread-paper {
+  padding: clamp(18px, 3vw, 30px);
+  margin-bottom: 16px;
+  min-width: 0;
+}
+.thread-title {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 15px 0;
+}
+.thread-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 12px;
+}
+.thread-meta:empty {
+  display: none;
+}
+.thread-credit details {
+  margin-top: 3px;
+}
+.thread-credit summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.thread-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.85;
+}
+.thread-text {
+  margin: 15px 0 20px;
+}
+.thread-paper .forum-gallery.multi {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.thread-paper .forum-gallery img {
+  height: auto;
+  max-height: 560px;
+  object-fit: contain;
+}
+.thread-paper figcaption {
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  padding: 7px 0;
+  line-height: 1.5;
+}
+.forum-audio {
+  display: grid;
+  gap: 5px;
+  margin: 15px 0;
+}
+.forum-audio audio {
+  max-width: 100%;
+}
+.thread-paper > footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.thread-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+}
+.thread-paper h2 {
+  font-size: 17px;
+  margin: 0 0 15px;
+}
+@media (max-width: 600px) {
+  .thread-paper {
+    padding: 15px;
+  }
+  .thread-title {
+    flex-wrap: wrap;
+  }
+  .thread-paper .forum-gallery.multi {
+    grid-template-columns: 1fr;
+  }
+}

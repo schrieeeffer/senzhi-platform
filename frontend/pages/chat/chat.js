@@ -1,6 +1,6 @@
 import { apiGet, apiPost } from "../../api.js";
 import MarkdownIt from "../../vendor/markdown-it/markdown-it.js";
-import { renderTemplate } from "../../templates.js";
+import { renderTemplate, templateElement } from "../../templates.js";
 import * as U from "../../ui.js";
 import { modelLabel, runtimeSummary } from "../../components/model-options.js";
 import { citations, reasoningTools } from "./answer-sources.js";
@@ -35,13 +35,9 @@ function message(row) {
           model: meta.model ? " · " + h(runtimeSummary(meta)) : "",
           citations: citations(meta),
           expertLink: row.id
-            ? U.ref(
-                U.url("new/question", {
-                  messageId: row.id,
-                  title: meta.question,
-                }),
-                "继续请教专家 →",
-              )
+            ? renderTemplate("pages/chat/chat.html#ask-expert", {
+                href: h(U.url("new/question", { messageId: row.id, title: meta.question })),
+              })
             : "",
           reasoningTools: reasoningTools(meta),
         }),
@@ -80,8 +76,8 @@ export async function chat(routeParams, renderId) {
           })
         : "",
       manageHistoryLink: signed
-        ? U.ref("#list/session?mine=true", "管理全部会话 →", "history-manage")
-        : U.ref("#login?next=chat", "登录查看历史对话 →", "history-manage"),
+        ? renderTemplate("pages/chat/chat.html#manage-history")
+        : renderTemplate("pages/chat/chat.html#sign-in-for-history"),
       modelOptions: signed
         ? renderTemplate("pages/chat/chat.html#model-options", {
             modelLabel: h(modelLabel(models.text)),
@@ -159,11 +155,13 @@ export async function chat(routeParams, renderId) {
     pager.textContent = "";
     if (data.total > 20) {
       const total = Math.ceil(data.total / 20);
-      const prev = U.btn("上一页", () => loadHistory(data.page - 1)),
-        next = U.btn("下一页", () => loadHistory(data.page + 1));
+      pager.innerHTML = renderTemplate("pages/chat/chat.html#history-pager");
+      const prev = pager.querySelector("[data-prev]"), next = pager.querySelector("[data-next]");
       prev.disabled = data.page <= 1;
       next.disabled = data.page >= total;
-      pager.append(prev, document.createTextNode(data.page + " / " + total), next);
+      pager.querySelector("span").textContent = data.page + " / " + total;
+      prev.onclick = () => U.safe(() => loadHistory(data.page - 1));
+      next.onclick = () => U.safe(() => loadHistory(data.page + 1));
     }
   }
   async function loadHistory(page = 1) {
@@ -210,9 +208,6 @@ export async function chat(routeParams, renderId) {
   let photo;
   if (signed) {
     const panel = form.querySelector("[data-photo]");
-    const info = document.createElement("small");
-    info.dataset.photoEngine = "";
-    panel.prepend(info);
     photo = uploader(form.querySelector("#chatphoto"), {
       accept: "image/jpeg,image/png",
       compact: true,
@@ -263,9 +258,7 @@ export async function chat(routeParams, renderId) {
       });
     log.insertAdjacentHTML(
       "beforeend",
-      renderTemplate("pages/chat/chat.html#continue-after-login", {
-        ref: U.ref("#login?next=chat", "登录后继续问答", "btn"),
-      }),
+      renderTemplate("pages/chat/chat.html#continue-after-login"),
     );
     stream.scrollTop = stream.scrollHeight;
   }
@@ -277,10 +270,7 @@ export async function chat(routeParams, renderId) {
     let page = 1;
     const renderRows = (d) => d.rows.slice().reverse().map(message).join("");
     log.innerHTML = renderRows(recent);
-    const more = document.createElement("button");
-    more.type = "button";
-    more.className = "older-messages";
-    more.textContent = "查看更早的消息";
+    const more = templateElement("pages/chat/chat.html#older-messages");
     if (recent.total > 24) log.prepend(more);
     more.onclick = () =>
       U.safe(async () => {
@@ -342,10 +332,7 @@ export async function chat(routeParams, renderId) {
     sending = true;
     input.readOnly = true;
     controls();
-    const typing = document.createElement("div");
-    typing.className = "chat-pending";
-    typing.setAttribute("role", "status");
-    typing.innerHTML = renderTemplate("pages/chat/chat.html#pending-answer", {
+    const typing = templateElement("pages/chat/chat.html#pending-answer", {
       message: message({ category: "用户", body: question, assetId }),
       leafIcon: U.icon("leaf"),
       value: model.value === "model" ? "生成回答" : "查找资料",

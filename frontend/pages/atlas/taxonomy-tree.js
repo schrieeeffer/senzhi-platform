@@ -1,7 +1,7 @@
 import { apiGet } from "../../api.js";
-import { renderTemplate } from "../../templates.js";
+import { renderTemplate, templateElement } from "../../templates.js";
 import * as U from "../../ui.js";
-import { nfmt as n, go, btn } from "../../ui.js";
+import { nfmt as n, go } from "../../ui.js";
 
 export function treeShell(content) {
   return renderTemplate("pages/atlas/taxonomy-tree.html#taxonomy-sidebar", {
@@ -90,15 +90,15 @@ export async function tree(selectedTaxonId, scope) {
     }
     container.textContent = "";
     for (const x of response.rows) {
-      const group = document.createElement("div"),
-        row = document.createElement("div");
-      row.className = "treeRow" + (selectedTaxonId === x.id ? " selected" : "");
-      const kids = document.createElement("div");
-      kids.className = "treeKids";
-      group.append(row, kids);
+      const group = templateElement("pages/atlas/taxonomy-tree.html#branch");
+      const row = group.querySelector(".treeRow");
+      const kids = group.querySelector(".treeKids");
+      row.classList.toggle("selected", selectedTaxonId === x.id);
       container.append(group);
       const isSpecies = x.rank === "种";
-      const toggle = btn(isSpecies ? "·" : open.has(x.id) ? "−" : "+", async () => {
+      const toggle = row.querySelector("[data-toggle]");
+      toggle.textContent = isSpecies ? "·" : open.has(x.id) ? "−" : "+";
+      toggle.onclick = () => U.safe(async () => {
         if (isSpecies) {
           rememberLeaf(x.id);
           return go("item/" + x.id, scope);
@@ -122,36 +122,26 @@ export async function tree(selectedTaxonId, scope) {
       );
       if (!isSpecies) toggle.setAttribute("aria-expanded", String(open.has(x.id)));
       if (selectedTaxonId === x.id) row.setAttribute("aria-current", "true");
-      row.append(toggle);
-      const label = btn(
-        (x.label === x.latin ? "学名 " : "") +
-          x.label +
-          (isSpecies ? "" : " · " + n(x.amount)),
-        () => {
-          save();
-          if (isSpecies) rememberLeaf(x.id);
-          go(
-            isSpecies ? "item/" + x.id : "atlas",
-            isSpecies ? scope : { ...scope, taxonId: x.id },
-          );
-        },
-        "nodeName",
-      );
+      const label = row.querySelector(".nodeName");
+      label.textContent = (x.label === x.latin ? "学名 " : "") + x.label + (isSpecies ? "" : " · " + n(x.amount));
+      label.onclick = () => U.safe(() => {
+        save();
+        if (isSpecies) rememberLeaf(x.id);
+        go(isSpecies ? "item/" + x.id : "atlas", isSpecies ? scope : { ...scope, taxonId: x.id });
+      });
       label.title = x.rank + " · " + x.latin;
-      row.append(label);
       if (!isSpecies && open.has(x.id) && !query) await load(x.id, kids);
     }
     if (response.total === 0)
       container.innerHTML = renderTemplate("pages/atlas/taxonomy-tree.html#empty-branch");
     if (response.total > response.size) {
-      const pg = document.createElement("div");
-      pg.className = "maptools";
-      if (p > 1) pg.append(btn("上页", () => load(parent, container, p - 1, query)));
-      pg.append(
-        document.createTextNode(p + "/" + Math.ceil(response.total / response.size)),
-      );
-      if (p * response.size < response.total)
-        pg.append(btn("下页", () => load(parent, container, p + 1, query)));
+      const pg = templateElement("pages/atlas/taxonomy-tree.html#branch-pages");
+      const prev = pg.querySelector("[data-prev]"), next = pg.querySelector("[data-next]");
+      prev.hidden = p <= 1;
+      next.hidden = p * response.size >= response.total;
+      pg.querySelector("span").textContent = p + "/" + Math.ceil(response.total / response.size);
+      prev.onclick = () => U.safe(() => load(parent, container, p - 1, query));
+      next.onclick = () => U.safe(() => load(parent, container, p + 1, query));
       container.append(pg);
     }
   }

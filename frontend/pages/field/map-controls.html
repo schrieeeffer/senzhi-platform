@@ -3,7 +3,13 @@
 <template id="map-canvas">
   <svg class="map" viewBox="0 0 760 320" preserveAspectRatio="none" role="img" aria-label="WGS84 交互点位与作业边界">
   </svg>
-  <div class="maptools"></div>
+  <div class="maptools">
+    <button type="button" data-zoom-in>放大</button>
+    <button type="button" data-zoom-out>缩小</button>
+    <button type="button" data-fit>全域</button>
+    <small>WGS84 · 可拖动平移</small>
+  </div>
+  <div class="map-credits"></div>
 </template>
 
 <template id="boundary-editor">
@@ -45,4 +51,8 @@
 
 <template id="add-vertex">
   <button type="button" data-add>添加顶点坐标</button>
+</template>
+
+<template id="map-credit-link">
+  <a rel="noreferrer" target="_blank"></a>
 </template>

@@ -8,8 +8,6 @@ export async function individuals(renderId) {
   if (renderId !== U.epoch) return;
   document.querySelector(".pagehead")?.insertAdjacentHTML(
     "afterend",
-    renderTemplate("pages/identify/individuals.html#individual-actions", {
-      ref: U.ref("#new/individual", "登记个体与照片", "primary"),
-    }),
+    renderTemplate("pages/identify/individuals.html#register-individual"),
   );
 }

@@ -67,6 +67,7 @@
             </section>
         </main>
 
+        <template id="toast-notice" data-dom-template><div class="toast"></div></template>
         <div id="toasts" aria-live="polite"></div>
         <dialog id="modal"></dialog>
         <script type="module" src="${applicationScope.uiBase}pages/observations/observation-list.js"></script>

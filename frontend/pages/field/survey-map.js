@@ -22,24 +22,19 @@ export async function fieldMap(filters, renderId) {
       ),
       mapTitle: work ? "授权作业区" : "公开观察分布",
       areaControls: work
-        ? U.ref("#list/task?space=work", "我的调查任务", "btn") +
-          U.ref("#fieldkit?space=work", "离线采集与轨迹", "btn")
+        ? renderTemplate("pages/field/survey-map.html#fieldwork-links")
         : allowed
-          ? U.ref("#fieldmap?space=work", "进入授权作业地图", "btn")
+          ? renderTemplate("pages/field/survey-map.html#enter-work-map")
           : !U.who.id
-            ? U.ref("#login?next=fieldmap%3Fspace%3Dwork", "登录野外工作台", "btn")
+            ? renderTemplate("pages/field/survey-map.html#sign-in-for-fieldwork")
             : "",
       // 下载链接交给 MediaController.apk。浏览器或安卓下载管理器保存返回的安装包。
-      androidDownload: U.ref("/api/android.apk", "安卓定位 App", "btn"),
       locationLink: window.isSecureContext
         ? ""
-        : U.ref("http://127.0.0.1:18691/#fieldmap", "电脑定位入口", "btn"),
+        : renderTemplate("pages/field/survey-map.html#desktop-location"),
       desktopHelp: window.isSecureContext
         ? ""
-        : renderTemplate("pages/field/survey-map.html#desktop-location-help", {
-            // MediaController.desktopLocation 返回 PortalGateway.java 源文件，供电脑定位入口下载。
-            ref: U.ref("/api/desktop-location.java", "下载本机入口源码"),
-          }),
+        : renderTemplate("pages/field/survey-map.html#desktop-location-help"),
     }),
   );
   const host = document.querySelector("#fieldcanvas"),

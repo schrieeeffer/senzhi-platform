@@ -19,7 +19,6 @@ export async function composePost(id, routeParams, renderId) {
   }
   U.setRoot(
     renderTemplate("pages/community/compose.html#post-form", {
-      communityLink: U.ref("#community", "观察社区"),
       actionLabel: id ? "编辑" : "发布",
       heading: id ? "编辑帖子" : "发布社区分享",
       categoryOptions: categories
@@ -30,7 +29,6 @@ export async function composePost(id, routeParams, renderId) {
         )
         .join(""),
       openAttribute: p?.observationId || routeParams.observationId ? "open" : "",
-      backLink: U.ref("#community", "返回社区"),
     }),
   );
   const f = document.querySelector("#forum-compose");

@@ -2,7 +2,7 @@ import { apiGet } from "./api.js";
 import { loadTemplates, renderTemplate } from "./templates.js";
 // 地址栏 # 后面的第一段决定页面。下面的路由直接调用 pages/ 中对应的业务模块。
 import { updateOverviewPage } from "./pages/admin/overview-samples.js";
-import { shell } from "./layout/navigation.js";
+import { loadLayout, shell } from "./layout/navigation.js";
 import { canEdit, redirectFor } from "./layout/access.js";
 import { fieldMap } from "./pages/field/survey-map.js";
 import * as U from "./ui.js";
@@ -18,9 +18,8 @@ import { auditDesk } from "./pages/admin/account-audit.js";
 import { home } from "./pages/home/home.js";
 import { auth } from "./pages/auth/auth-page.js";
 import { workspace, profile } from "./pages/account/account.js";
-const { html: h, ref, head, setRoot, go, url, toast, names } = U;
+const { html: h, head, setRoot, go, url, toast, names } = U;
 const routeTemplates = {
-  home: ["home"],
   workspace: ["account"],
   profile: ["account"],
   chat: ["chat"],
@@ -60,7 +59,7 @@ async function render(event) {
   if (event?.type === "hashchange" && path === "overview" && updateOverviewPage(q)) return;
   const mark = U.tick(),
     [part, arg] = path.split("/");
-  let titles = {
+  const titles = {
     home: "平台首页",
     atlas: "物种图鉴",
     workspace: "我的工作台",
@@ -82,7 +81,7 @@ async function render(event) {
     edit: "编辑记录",
   };
   try {
-    await loadTemplates("shared", ...(routeTemplates[part] || []));
+    await Promise.all([loadLayout(), loadTemplates("shared", ...(routeTemplates[part] || []))]);
   } catch (error) {
     if (mark !== U.epoch) return;
     const host = document.querySelector("#content") || document.querySelector("#shell");
@@ -90,7 +89,7 @@ async function render(event) {
     return;
   }
   if (mark !== U.epoch) return;
-  shell(path, titles[part] || names[arg] || "森知");
+  shell(path);
   document.title = (titles[part] || names[arg] || "森知") + " · 森知";
   window.scrollTo(0, 0);
   try {
@@ -109,7 +108,7 @@ async function render(event) {
       case "individuals":
         await (await import("./pages/identify/individuals.js")).individuals(mark);
         break;
-      // 首页“查图鉴”搜索框 → pages/home/home.html 的 search-panel。home.js 把输入的 q 带到 #atlas。
+      // 首页的搜索框和八个功能入口直接写在 index.html。home.js 将关键词 q 带到 #atlas。
       case "home":
         await home(mark);
         break;
@@ -145,7 +144,7 @@ async function render(event) {
           !Object.prototype.hasOwnProperty.call(names, arg) &&
           !["like", "bookmark"].includes(arg)
         ) {
-          setRoot(head("列表不存在") + ref("#home", "返回首页", "btn"));
+          setRoot(head("列表不存在") + renderTemplate("layout/route-error.html#return-home"));
           break;
         }
         if (arg === "post" && (q.mine || q.space !== "work")) {
@@ -213,8 +212,7 @@ async function render(event) {
       renderTemplate("layout/route-error.html#route-error", {
         head: head("页面暂时无法打开"),
         message: h(e.message),
-        ref: ref("#home", "返回首页", "btn"),
-        id: !U.who.id ? ref(url("login", { next: path }), "登录", "primary") : "",
+        id: !U.who.id ? renderTemplate("layout/route-error.html#sign-in", { href: h(url("login", { next: path })) }) : "",
       }),
     );
     document.querySelector("#retry").onclick = render;

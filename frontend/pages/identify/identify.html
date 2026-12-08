@@ -40,6 +40,7 @@
         </section>
       </div>
       {{recognitionSettings}}
+      <section data-batch hidden></section>
     </form>
   </div>
 </template>
@@ -71,7 +72,13 @@
 </template>
 
 <template id="audio-tools">
-  <div data-audio-tools></div>
+  <div data-audio-tools>
+    <div class="maptools">
+      <button type="button" data-analyze>分析声谱</button>
+      <button type="button" data-record>开始录音</button>
+    </div>
+    <div data-spectrum></div>
+  </div>
 </template>
 
 <template id="recognition-settings">
@@ -119,4 +126,38 @@
 
 <template id="file-attribution">
   <small class="media-credit">{{credit}} {{ext}}</small>
+</template>
+
+<template id="audio-result-actions">
+  <button type="button" class="primary" data-result-action="save">保存声音观察</button>
+  <button type="button" data-result-action="review">请专家复核</button>
+</template>
+
+<template id="image-result-actions">
+  <button type="button" class="primary" data-result-action="save">保存观察</button>
+  <button type="button" data-result-action="review">专家求证</button>
+</template>
+
+<template id="bird-atlas">
+  <a class="btn quiet" href="#atlas?coverage=audio">浏览鸟声图鉴</a>
+</template>
+
+<template id="recognition-history">
+  <a class="btn quiet" href="#list/identify?mine=true">我的识别历史</a>
+</template>
+
+<template id="sign-in-to-save">
+  <a class="btn quiet" href="{{href}}">登录并保存记录</a>
+</template>
+
+<template id="species-profile-link">
+  <a class="btn" href="{{href}}">物种档案</a>
+</template>
+
+<template id="open-count-result">
+  <a class="result-link" href="{{href}}">查看记录与校正计数</a>
+</template>
+
+<template id="open-task-result">
+  <a class="result-link" href="{{href}}">任务详情</a>
 </template>

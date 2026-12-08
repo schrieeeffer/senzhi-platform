@@ -1,0 +1,120 @@
+/* 物种关系图、节点和右侧关系详情。 */
+/* 物种关系图谱 */
+.graph {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+}
+.graph a,
+.graph button {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--moss);
+}
+.graph i {
+  width: 30px;
+  border-top: 1px solid var(--line-strong);
+}
+.graph-panel {
+  display: grid;
+  grid-template-columns: minmax(240px, 1.05fr) minmax(200px, 1fr);
+  margin: 12px 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.graph-field {
+  position: relative;
+  min-height: 230px;
+  background-color: var(--surface-2);
+  background-image: radial-gradient(#dfe4e0 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.graph-field svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.graph-field line {
+  stroke: #9fb3a6;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.graph-field button,
+.graph-center {
+  position: absolute;
+  max-width: 46%;
+  overflow: hidden;
+  padding: 5px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--ink-2);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+.graph-center {
+  top: 50%;
+  left: 50%;
+  padding: 7px 12px;
+  border: 0;
+  background: var(--pine);
+  color: #fff;
+}
+.graph-field button[aria-pressed="true"] {
+  border-color: var(--pine);
+  background: var(--moss);
+  color: var(--pine);
+}
+.graph-info {
+  min-width: 0;
+  padding: 16px;
+}
+.graph-info h3,
+.graph-info h4 {
+  margin: 0 0 6px;
+}
+.graph-info h4 {
+  margin: 12px 0 4px;
+}
+.graph-info small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.graph-info label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 500;
+}
+.graph-info p {
+  font-size: 13px;
+}
+.graph-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 8px 0;
+}
+.graph-links a {
+  font-size: 13px;
+}
+@media (max-width: 800px) {
+  .graph-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .graph-field {
+    min-height: 200px;
+  }
+}
+
+.graph-info select {
+  max-width: 100%;
+}

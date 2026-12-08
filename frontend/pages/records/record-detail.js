@@ -9,7 +9,6 @@ import { renderTemplate } from "../../templates.js";
 import * as U from "../../ui.js";
 import {
   html as h,
-  ref,
   ext,
   nfmt as n,
   item,
@@ -238,7 +237,11 @@ export async function showDetail(id, routeParams, renderId) {
                   title: h(c.title),
                   body: h(c.body),
                   // 交流记录若有 assetId，点击时由 MediaController.file 返回该条消息或回复的附件。
-                  assetId: c.assetId ? ref("/api/file/" + c.assetId, "打开附件") : "",
+                  assetId: c.assetId
+                    ? renderTemplate("pages/records/record-detail.html#comment-attachment", {
+                        href: h("/api/file/" + c.assetId),
+                      })
+                    : "",
                   createdAt: h(U.date(c.createdAt)),
                 }),
               )
@@ -332,22 +335,21 @@ export async function showDetail(id, routeParams, renderId) {
       .querySelector("#detailactions")
       .insertAdjacentHTML(
         "beforeend",
-        ref(
-          url("fieldkit", { taskId: record.id, space: "work" }),
-          "离线采集与轨迹",
-          "btn",
-        ) +
-          ref(
-            url("list/track", { taskId: record.id, space: "work" }),
-            "计划与实际轨迹",
-            "btn",
-          ),
+        renderTemplate("pages/records/record-detail.html#task-related-links", {
+          fieldkitUrl: h(url("fieldkit", { taskId: record.id, space: "work" })),
+          tracksUrl: h(url("list/track", { taskId: record.id, space: "work" })),
+        }),
       );
 
   if (record.kind === "individual" && (U.who.id === record.ownerId || role("SUPER")))
     document
       .querySelector("#detailactions")
-      .insertAdjacentHTML("beforeend", ref("#edit/" + record.id, "编辑个体资料", "btn"));
+      .insertAdjacentHTML(
+        "beforeend",
+        renderTemplate("pages/records/record-detail.html#edit-individual", {
+          href: h("#edit/" + record.id),
+        }),
+      );
   if (record.kind === "identify")
     (await import("../identify/count-editor.js")).countEditor(
       record,

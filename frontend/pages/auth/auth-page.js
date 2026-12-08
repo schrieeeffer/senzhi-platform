@@ -34,12 +34,12 @@ async function showPhoto(page) {
   const species = featured.find((row) => row.assetId);
   if (!species || !page.isConnected) return;
   const box = page.querySelector("[data-visual]");
-  const img = new Image();
+  const img = box.querySelector("[data-featured-photo]");
+  img.hidden = false;
   img.alt = species.title;
   img.onload = () => img.classList.add("ready");
   // 把选中物种的 assetId 交给 MediaController.file → MediaService.open，浏览器把返回的图片显示在表单旁。
   img.src = "/api/file/" + species.assetId;
-  box.prepend(img);
   const link = box.querySelector("[data-species]");
   link.href = U.url("item/" + species.id);
   link.textContent = species.title;

@@ -1,0 +1,102 @@
+/* 分类树的搜索、展开、选中状态和窄屏抽屉。 */
+/* 分类目录 */
+.taxonomy {
+  position: sticky;
+  top: 12px;
+  align-self: start;
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+  padding: 16px 12px;
+}
+.taxonomy .sectionhead {
+  margin: 0 4px 10px;
+}
+.taxonomy .sectionhead h2 {
+  margin: 0;
+  font-size: 14px;
+}
+.treeSearch {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  margin-bottom: 10px;
+}
+.treeSearch input {
+  width: 100%;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  font-size: 13px;
+}
+.treeSearch button {
+  flex: none;
+  width: 32px;
+  padding: 0;
+}
+.treeRow {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 30px;
+  padding: 0 2px;
+  border-radius: 4px;
+}
+.treeRow:hover {
+  background: var(--surface-2);
+}
+.treeRow button {
+  padding: 3px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+}
+.treeRow button:first-child {
+  flex: none;
+  width: 22px;
+  padding: 0;
+  color: var(--muted);
+}
+.treeRow .nodeName {
+  display: block;
+  flex: 1;
+}
+.treeRow .nodeName:hover:not(:disabled) {
+  color: var(--pine);
+}
+.treeRow.selected {
+  background: var(--moss);
+}
+.treeRow.selected .nodeName {
+  color: var(--pine);
+  font-weight: 600;
+}
+.treeRow small {
+  font-size: 12px;
+}
+.treeKids {
+  margin-left: 10px;
+  padding-left: 6px;
+  border-left: 1px solid var(--line);
+}
+.taxonomy .maptools {
+  margin-left: 24px;
+}
+@media (max-width: 800px) {
+  .taxonomy {
+    display: none;
+  }
+  .taxonomy.open {
+    position: fixed;
+    z-index: 12;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    display: block;
+    width: min(345px, 92vw);
+    max-height: none;
+    border-radius: 0;
+    box-shadow: 0 0 0 100vw rgba(16, 38, 30, 0.4);
+  }
+}

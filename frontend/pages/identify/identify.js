@@ -64,13 +64,13 @@ export async function identify(type, routeParams, renderId) {
       serviceLabel: audio ? "知音" : "识图",
       title,
       birdAtlasLink: audio
-        ? U.ref(U.url("atlas", { coverage: "audio" }), "浏览鸟声图鉴", "btn quiet")
+        ? renderTemplate("pages/identify/identify.html#bird-atlas")
         : "",
-      historyLink: U.ref(
-        signed ? "#list/identify?mine=true" : U.url("login", { next: route }),
-        signed ? "我的识别历史" : "登录并保存记录",
-        "btn quiet",
-      ),
+      historyLink: signed
+        ? renderTemplate("pages/identify/identify.html#recognition-history")
+        : renderTemplate("pages/identify/identify.html#sign-in-to-save", {
+            href: h(U.url("login", { next: route })),
+          }),
       modeTabs: audio
         ? ""
         : renderTemplate("pages/identify/identify.html#mode-tabs", {
@@ -138,45 +138,42 @@ export async function identify(type, routeParams, renderId) {
     if (target)
       actions.insertAdjacentHTML(
         "beforeend",
-        U.ref("#item/" + Number(target), "物种档案", "btn"),
+        renderTemplate("pages/identify/identify.html#species-profile-link", {
+          href: h("#item/" + Number(target)),
+        }),
       );
     if (row?.state === "成功") {
-      for (const [label, action] of [
-        [audio ? "保存声音观察" : "保存观察", "save"],
-        [audio ? "请专家复核" : "专家求证", "review"],
-      ]) {
-        actions.append(
-          U.btn(
-            label,
-            async () => {
-              if (!signed) {
-                U.go("login", {
-                  next:
-                    U.route().path + (audio ? "" : "?category=" + encodeURIComponent(mode)),
-                });
-                return;
-              }
-              const completed = readonlyPreview ? await run() : current;
-              if (!completed || completed.state !== "成功") return;
-              if (action === "save")
-                U.go("new/observation", {
-                  identifyId: completed.id,
-                  title: (completed.details.candidates?.[0]?.name || mode) + "观察",
-                });
-              else requestReview(completed, choices.experts);
-            },
-            action === "save" ? "primary" : "",
-          ),
-        );
+      actions.insertAdjacentHTML("beforeend", audio
+        ? renderTemplate("pages/identify/identify.html#audio-result-actions")
+        : renderTemplate("pages/identify/identify.html#image-result-actions"));
+      for (const button of actions.querySelectorAll("[data-result-action]")) {
+        button.onclick = () => U.safe(async () => {
+          if (!signed) {
+            U.go("login", {
+              next:
+                U.route().path + (audio ? "" : "?category=" + encodeURIComponent(mode)),
+            });
+            return;
+          }
+          const completed = readonlyPreview ? await run() : current;
+          if (!completed || completed.state !== "成功") return;
+          if (button.dataset.resultAction === "save")
+            U.go("new/observation", {
+              identifyId: completed.id,
+              title: (completed.details.candidates?.[0]?.name || mode) + "观察",
+            });
+          else requestReview(completed, choices.experts);
+        });
       }
     }
     if (row?.id)
       actions.insertAdjacentHTML(
         "beforeend",
-        U.ref(
-          U.url("item/" + row.id, { space: "portal" }),
-          row.details.count != null ? "查看记录与校正计数" : "任务详情",
-          "result-link",
+        renderTemplate(
+          row.details.count != null
+            ? "pages/identify/identify.html#open-count-result"
+            : "pages/identify/identify.html#open-task-result",
+          { href: h(U.url("item/" + row.id, { space: "portal" })) },
         ),
       );
     const retry = result.querySelector("[data-run]");

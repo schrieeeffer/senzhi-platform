@@ -2,7 +2,8 @@
 
 <template id="thread">
   <div data-source="/api/community/posts/{{postId}}" class="forum forum-thread">
-    <nav class="forum-crumb">{{communityLink}} <span>/</span> {{breadcrumbCategory}}</nav>
+    <nav class="forum-crumb">
+      <a href="#community">观察社区</a> <span>/</span> {{breadcrumbCategory}}</nav>
     <article class="thread-paper">
       <header>{{authorLine}}
         <div class="thread-title">
@@ -51,4 +52,19 @@
 <template id="copy-link">
   <label>帖子链接<input readonly value="{{link}}">
   </label>
+</template>
+
+<template id="report-fields">
+  <label class="field wide">
+    <span>举报原因</span>
+    <textarea name="body" required></textarea>
+  </label>
+</template>
+
+<template id="edit-post">
+  <a href="{{href}}">编辑帖子</a>
+</template>
+
+<template id="moderation-record">
+  <a href="{{href}}">审核记录</a>
 </template>

@@ -17,7 +17,7 @@
     <section class="audit-card">
       <header class="card-title">
         <h2>角色授权</h2>
-        {{ref}}
+        <a href="#list/account?space=work">账号与单位 →</a>
       </header>
       <div class="account-finder">
         <label>查找用户<input type="search" id="aud-find" maxlength="100" placeholder="输入账号或姓名">
@@ -92,4 +92,12 @@
 <template id="log-target">
   <span>{{names}}{{object_id}}</span>
   <small>{{statesText}}{{object_title}}{{note}}</small>
+</template>
+
+<template id="open-overview">
+  <a class="btn quiet" href="#overview">数据概览</a>
+</template>
+
+<template id="open-workspace">
+  <a class="btn quiet" href="#workspace">管理工作台</a>
 </template>

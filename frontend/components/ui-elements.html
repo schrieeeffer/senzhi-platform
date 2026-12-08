@@ -53,31 +53,6 @@
   {{inner}}
 </template>
 
-<template id="select">
-  <select{{attr}}>{{options}}</select>
-</template>
-
-<template id="option">
-  <option value="{{value}}" {{selected}}>{{label}}</option>
-</template>
-
-<template id="textarea">
-  <textarea{{attr}}>{{value}}</textarea>
-</template>
-
-<template id="checkbox">
-  <input type="checkbox"{{attr}}{{checked}}>
-</template>
-
-<template id="input">
-  <input type="{{type}}"{{attr}} value="{{value}}" {{step}}>
-</template>
-
-<template id="form-field">
-  <label class="field {{widthClass}}">
-    <span>{{label}}</span>{{control}}</label>
-</template>
-
 <!--
   ui.js 的 submit 读取本弹窗的具名控件，再交给打开弹窗的回调。
   记录动作由 action-button.js 发给 RecordController.act。其他弹窗的去向写在各自的回调旁。
@@ -98,4 +73,13 @@
     <button type="button" data-cancel>取消</button>
     <button class="primary" id="confirmDelete">确认{{verb}}</button>
   </div>
+</template>
+
+
+<template id="choice-option">
+  <option></option>
+</template>
+
+<template id="species-search">
+  <input type="search" placeholder="按中文名、学名或异名搜索" aria-label="搜索全部物种">
 </template>

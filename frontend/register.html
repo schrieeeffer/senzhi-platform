@@ -9,11 +9,13 @@
   </head>
   <body>
     <a class="skip" href="#content">跳到正文</a>
+    <p id="startup-error" role="alert" hidden>页面文件未加载成功。 <button type="button">重新加载</button></p>
     <div id="shell">
       <main id="content" tabindex="-1">
         <div class="auth-page" data-auth-page="register" data-view="frontend/register.html">
           <div class="auth-card">
             <figure class="auth-visual" data-visual>
+              <img data-featured-photo alt="" hidden>
               <figcaption><a data-species></a> <em data-latin></em> <small data-credit hidden></small></figcaption>
             </figure>
             <section class="auth-main">
@@ -68,8 +70,9 @@
         </div>
       </main>
     </div>
+    <template id="toast-notice" data-dom-template><div class="toast"></div></template>
     <div id="toasts" aria-live="polite"></div>
     <dialog id="modal"></dialog>
-    <script type="module" src="./start.js"></script>
+    <script defer src="./start.js"></script>
   </body>
 </html>

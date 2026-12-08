@@ -1,0 +1,117 @@
+/* 物种档案的封面、形态、生境、物候与资料来源。 */
+/* 物种档案 */
+.profilebox {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 32%);
+  gap: 24px;
+}
+.profilebox img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.speciesCover {
+  min-width: 0;
+  margin: 0;
+}
+.speciesCover img {
+  display: block;
+  object-fit: contain;
+  background: var(--surface-2);
+}
+.speciesCover figcaption,
+.factsource,
+.bibliography {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.speciesCover figcaption {
+  margin-top: 0.4em;
+}
+.speciesFact {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.speciesFact p {
+  margin: 0.45rem 0;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+.factsource small {
+  display: block;
+  margin-top: 0.2em;
+}
+.morefacts,
+.bibliography {
+  margin-top: 0.6em;
+}
+.morefacts summary,
+.bibliography summary {
+  color: var(--pine);
+  cursor: pointer;
+}
+.morefacts[open] > p {
+  margin-top: 1rem;
+}
+/* 资料比对、物候月份、样本统计 */
+.evidence {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.evidence summary {
+  font-weight: 500;
+  cursor: pointer;
+}
+.evidence del {
+  color: #865343;
+}
+.evidence ins {
+  color: var(--pine);
+}
+.months {
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  max-width: 550px;
+}
+.months > div {
+  flex: 1;
+  font-size: 12px;
+  text-align: center;
+}
+.months i {
+  display: block;
+  min-height: 1px;
+  background: var(--leaf);
+}
+.months small {
+  white-space: nowrap;
+}
+.samplebars {
+  margin-block: 1rem;
+}
+.samplebars .stacked {
+  display: flex;
+}
+.samplebars .stacked i + i {
+  background-color: #9bb887;
+}
+@media (max-width: 800px) {
+  .profilebox {
+    display: block;
+  }
+  .profilebox img {
+    height: 190px;
+    margin-top: 12px;
+  }
+}
+@media (max-width: 540px) {
+  .profilebox img {
+    height: 168px;
+  }
+}

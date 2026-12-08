@@ -1,0 +1,105 @@
+<!-- 记录详情。record-actions.js 根据类型、身份和进度取出相应控件，data-command 交给 RecordController.act。 -->
+<template id="record-controls">
+  <div>
+    <!-- 进入相关页面、导出或继续办理。 -->
+    <a class="btn" data-control="related-species">查看关联物种</a>
+    <a class="btn" data-control="identify-sample">用此样本识别</a>
+    <a class="btn" data-control="retry-identification">重新识别</a>
+    <a class="btn" data-control="save-observation">保存为观察</a>
+    <a class="btn" data-control="edit-observation">编辑观察</a>
+    <a class="btn" data-control="show-reviews">查看复核</a>
+    <a class="btn" data-control="edit-sample-species">修改物种关联</a>
+    <a class="btn" data-control="edit-post">编辑分享</a>
+    <a class="btn" data-control="edit-task">编辑计划</a>
+    <a class="btn" data-control="collect-observation">现场采集</a>
+    <a class="btn" data-control="record-flight">登记架次</a>
+    <a class="btn" data-control="edit-record">编辑</a>
+    <a class="btn" data-control="new-zone">划分作业分区</a>
+    <a class="btn" data-control="area-tasks">区内任务</a>
+    <a class="btn" data-control="new-area-task">新增区内任务</a>
+    <a class="btn" data-control="open-session">继续问答</a>
+    <a class="btn" data-control="original-file">查看原始文件</a>
+    <a class="btn" data-control="task-plan">计划快照</a>
+    <a class="btn" data-control="task-point">计划点</a>
+    <a class="btn" data-control="task-observation">观察记录</a>
+    <a class="btn" data-control="task-sample">样本中心</a>
+    <a class="btn" data-control="task-flight">巡查架次</a>
+    <!-- 后端工作流操作。状态、权限与表单数据由 JS 和 Java 检查。 -->
+    <button type="button" data-control="return-observation" data-command="return">退回这条观察</button>
+    <button type="button" data-control="allow-location" data-command="exception">批准定位例外</button>
+    <button type="button" data-control="approve-content" data-command="approve">审核通过</button>
+    <button type="button" data-control="return-content" data-command="return">退回修改</button>
+    <button type="button" data-control="hide-post" data-command="hide">下架</button>
+    <button type="button" data-control="resolve-report" data-command="resolve">处理举报</button>
+    <button type="button" data-control="assign-expert" data-command="assign">分派专家</button>
+    <button type="button" data-control="accept-case" data-command="accept">接受分派</button>
+    <button type="button" data-control="reject-case" data-command="reject">拒绝接收</button>
+    <button type="button" data-control="request-material" data-command="more">要求补充材料</button>
+    <button type="button" data-control="answer-case" data-command="answer">提交专业答复</button>
+    <button type="button" data-control="close-case" data-command="close">确认解决</button>
+    <button type="button" data-control="publish-task" data-command="publish">发布并分派</button>
+    <button type="button" data-control="accept-task" data-command="accept">接收任务</button>
+    <button type="button" data-control="reject-task" data-command="reject">拒收</button>
+    <button type="button" data-control="start-task" data-command="start">开始执行</button>
+    <button type="button" data-control="submit-task" data-command="submit">提交验收</button>
+    <button type="button" data-control="approve-task" data-command="approve">验收通过</button>
+    <button type="button" data-control="return-task" data-command="return">退回补正</button>
+    <button type="button" data-control="reopen-task" data-command="reopen">重开新版本</button>
+    <button type="button" data-control="cancel-task" data-command="cancel">取消任务</button>
+    <button type="button" data-control="read-notice" data-command="read">标为已读</button>
+    <button type="button" data-control="disable-area" data-command="disable">停用区域</button>
+    <button type="button" data-control="enable-area" data-command="enable">恢复区域</button>
+    <button type="button" data-control="request-review">申请专家复核</button>
+    <button type="button" data-control="like-post">点赞 <span></span></button>
+    <button type="button" data-control="unlike-post">取消点赞</button>
+    <button type="button" data-control="comment">评论</button>
+    <button type="button" data-control="report">举报</button>
+    <button type="button" data-control="supply-material">补充材料</button>
+  </div>
+</template>
+
+<template id="reason-fields">
+  <label class="field wide">
+    <span>意见或原因</span>
+    <textarea name="reason" required></textarea>
+  </label>
+</template>
+
+<template id="field-summary">
+  <label class="field wide">
+    <span>现场总结</span>
+    <textarea name="reason" required></textarea>
+  </label>
+</template>
+
+<template id="post-message">
+  <label class="field wide">
+    <span>内容</span>
+    <textarea name="body" required></textarea>
+  </label>
+</template>
+
+<template id="request-review-fields">
+  <label class="field">
+    <span>受理专家</span>
+    <select name="assigneeId"><option value="">由管理员分派</option></select>
+  </label>
+  <label class="field wide">
+    <span>观察背景</span>
+    <textarea name="body"></textarea>
+  </label>
+</template>
+
+<template id="assign-expert-fields">
+  <label class="field">
+    <span>受理专家</span>
+    <select name="assigneeId" required></select>
+  </label>
+</template>
+
+<template id="publish-answer">
+  <label class="field">
+    <span>公开这组问答</span>
+    <input type="checkbox" name="public">
+  </label>
+</template>

@@ -5,7 +5,6 @@ import { renderTemplate } from "../../templates.js";
 import * as U from "../../ui.js";
 import {
   html as h,
-  ref,
   nfmt as n,
   item,
   head,
@@ -31,18 +30,10 @@ export async function showFieldResults(filters, renderId) {
         "成果统计与导出",
         "按地域、执行方式、日期、作业人员和物种汇总任务成果。",
       ),
-      csvDownload: ref(
-        // 把当前筛选连同 kindFilter 交给 SurveyQueryController.export → Reports.export，浏览器把响应保存为 CSV。
-        "/api/export.csv?" + new URLSearchParams(filter),
-        "导出当前类型 CSV",
-        "btn",
-      ),
-      allResultsCsvDownload: ref(
-        // 沿用当前地域、人员和日期，清空 kindFilter 后交给同一导出接口，下载各关联类型的成果。
-        "/api/export.csv?" + new URLSearchParams({ ...filter, kindFilter: "" }),
-        "导出全部关联类型 CSV",
-        "btn",
-      ),
+      // 把当前筛选连同 kindFilter 交给 SurveyQueryController.export → Reports.export，浏览器把响应保存为 CSV。
+      csvDownloadUrl: h("/api/export.csv?" + new URLSearchParams(filter)),
+      // 沿用当前地域、人员和日期，清空 kindFilter 后交给同一导出接口，下载各关联类型的成果。
+      allResultsCsvDownloadUrl: h("/api/export.csv?" + new URLSearchParams({ ...filter, kindFilter: "" })),
       names: h(names[filter.kindFilter]),
       counts: n(results.counts[filter.kindFilter]),
     }),

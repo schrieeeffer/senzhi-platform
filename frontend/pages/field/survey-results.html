@@ -55,7 +55,10 @@
         </label>
       </div>
       <div class="actions">
-        <button class="primary">查询成果</button>{{csvDownload}}{{allResultsCsvDownload}}</div>
+        <button class="primary">查询成果</button>
+        <a class="btn" href="{{csvDownloadUrl}}">导出当前类型 CSV</a>
+        <a class="btn" href="{{allResultsCsvDownloadUrl}}">导出全部关联类型 CSV</a>
+      </div>
     </form>
   </section>
   <section class="section panel">

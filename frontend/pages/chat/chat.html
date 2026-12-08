@@ -36,6 +36,7 @@
       <form id="chat-composer" action="/api/create/message" method="post">
         <div class="chat-input-box">
           <div data-photo hidden>
+            <small data-photo-engine></small>
             <label>照片类别 <select name="imageGroup">
                 <option value="auto">自动判断</option>
                 <option>动物</option>
@@ -135,10 +136,36 @@
 </template>
 
 <template id="continue-after-login">
-  <div class="guest-chat-links">{{ref}}</div>
+  <div class="guest-chat-links">
+    <a class="btn" href="#login?next=chat">登录后继续问答</a>
+  </div>
 </template>
 
 <template id="pending-answer">
-  {{message}}
-  <p>{{leafIcon}} 知道正在{{value}}…</p>
+  <div class="chat-pending" role="status">
+    {{message}}
+    <p>{{leafIcon}} 知道正在{{value}}…</p>
+  </div>
+</template>
+
+<template id="history-pager">
+  <button type="button" data-prev>上一页</button>
+  <span></span>
+  <button type="button" data-next>下一页</button>
+</template>
+
+<template id="older-messages">
+  <button type="button" class="older-messages">查看更早的消息</button>
+</template>
+
+<template id="ask-expert">
+  <a href="{{href}}">继续请教专家 →</a>
+</template>
+
+<template id="manage-history">
+  <a class="history-manage" href="#list/session?mine=true">管理全部会话 →</a>
+</template>
+
+<template id="sign-in-for-history">
+  <a class="history-manage" href="#login?next=chat">登录查看历史对话 →</a>
 </template>

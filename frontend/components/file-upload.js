@@ -1,4 +1,4 @@
-import { renderTemplate } from "../templates.js";
+import { renderTemplate, templateElement } from "../templates.js";
 import * as U from "../ui.js";
 const { toast } = U;
 export function uploader(
@@ -50,7 +50,7 @@ export function uploader(
     if (f.size > 12 * 1024 * 1024) throw Error("文件超过 12 MiB");
     const fd = new FormData();
     fd.append("file", f);
-    const p = document.createElement("div");
+    const p = templateElement("components/file-upload.html#upload-progress");
     p.textContent = "正在上传 " + f.name + "…";
     host.append(p);
     try {

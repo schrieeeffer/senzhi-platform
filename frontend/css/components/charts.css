@@ -1,0 +1,40 @@
+/* 统计页面共用的条形图和环形图。 */
+/* 条形图 */
+.chartrow {
+  display: grid;
+  grid-template-columns: 90px 1fr 48px;
+  gap: 8px;
+  align-items: center;
+  margin: 8px 0;
+  font-size: 13px;
+}
+.track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #edf0ee;
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: var(--leaf);
+}
+/* 环形图 */
+.donut {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+}
+.donut b {
+  display: grid;
+  place-items: center;
+  width: 91px;
+  height: 91px;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}

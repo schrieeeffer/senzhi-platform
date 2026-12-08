@@ -29,16 +29,20 @@
 
 <template id="search-filters">
   <select name="category">
-    <option value="">动植物全部</option>{{categoryOptions}}</select>
-  <select name="coverage" aria-label="本地资料">{{coverageOptions}}</select>
-</template>
-
-<template id="category-option">
-  <option {{selected}}>{{categoryName}}</option>
-</template>
-
-<template id="coverage-option">
-  <option value="{{value}}" {{selected}}>{{label}}</option>
+    <option value="">动植物全部</option>
+    <option>动物</option>
+    <option>植物</option>
+  </select>
+  <select name="coverage" aria-label="本地资料">
+    <option value="">全部资料</option>
+    <option value="full">四项齐全</option>
+    <option value="intro">有中文介绍</option>
+    <option value="habitat">有生境</option>
+    <option value="morphology">有形态特征</option>
+    <option value="photo">有本地照片</option>
+    <option value="audio">有野外鸟声</option>
+    <option value="pending">四项待补录</option>
+  </select>
 </template>
 
 <template id="species-name">

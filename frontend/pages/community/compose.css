@@ -1,0 +1,55 @@
+/* 发帖、编辑及附件预览。 */
+.forum-compose {
+  max-width: 850px;
+}
+.forum-compose form > label,
+.forum-compose details label {
+  display: grid;
+  gap: 6px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.forum-compose textarea {
+  resize: vertical;
+  width: 100%;
+  min-height: 68px;
+}
+.forum-compose form {
+  display: grid;
+  gap: 16px;
+}
+.forum-compose form input,
+.forum-compose form select {
+  max-width: 100%;
+}
+.forum-compose fieldset {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px;
+  min-width: 0;
+}
+.forum-compose legend {
+  padding: 0 5px;
+  font-weight: 500;
+}
+.compose-previews {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.compose-previews img {
+  width: 72px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.forum-compose .actions {
+  margin: 0;
+}
+.forum-form-error {
+  color: var(--danger);
+  margin: 0;
+}
+.forum-form-error:empty {
+  display: none;
+}

@@ -1,93 +1,25 @@
-import { renderTemplate } from "../templates.js";
+import { renderTemplate, templateElement } from "../templates.js";
 import * as U from "../ui.js";
 import { atlasManagement } from "./access.js";
 import { refreshNoticeBadge } from "../pages/account/notice-badge.js";
-// 工作台里显示的入口名称和 # 地址在这里配对。找到名称后，可以用对应地址的第一段到 app.js 查页面模板。
+// 每个链接的名称和目标都写在 navigation.html。这里只根据会话角色筛选可见项。
+function allowed(element) {
+  const roles = element.dataset.roles;
+  return !roles || U.role(...roles.split(" "));
+}
+function menuGroups(key) {
+  const wrapper = templateElement(key);
+  return Array.from(wrapper.children).filter(allowed).map((group) => [
+    group.querySelector("h2").textContent,
+    Array.from(group.querySelectorAll("a")).filter(allowed).map((link) => [
+      link.getAttribute("href").slice(1), link.textContent,
+    ]),
+  ]);
+}
 export function workspaceGroups() {
-  const groups = [
-    [
-      "我的记录",
-      [
-        ["list/identify?mine=true", "识别历史"],
-        ["individuals", "个体样本库"],
-        ["list/observation?mine=true", "个人观察"],
-        ["list/favorite?mine=true", "我的收藏"],
-        ["list/sample?mine=true", "我的样本"],
-        ["list/session?mine=true", "问答会话"],
-        ["community?scope=mine", "我的帖子"],
-        ["community?scope=saved", "收藏的帖子"],
-        ["list/question?mine=true", "我的专家问题"],
-        ["list/notice", "站内通知"],
-        ["profile", "个人资料"],
-        ["new/expertApplication", "申请专家认证"],
-        ["list/expertApplication?mine=true", "我的认证申请"],
-      ],
-    ],
-  ];
-  if (U.role("EXPERT", "SUPER"))
-    groups.push([
-      "专家工作台",
-      [
-        ["list/review", "鉴定复核"],
-        ["list/question", "问题受理"],
-        ["list/suggestion", "知识修订"],
-      ],
-    ]);
-  if (U.role("MANAGER", "WORKER", "SUPER"))
-    groups.push([
-      "野外协作",
-      [
-        ["fieldmap", "作业地图与定位"],
-        ["fieldkit", "离线采集与轨迹"],
-        ["list/task", "调查任务"],
-        ["list/project", "调查项目"],
-        ["list/area", "作业区"],
-        ["list/zone", "作业分区"],
-        ["list/flight", "巡查架次"],
-        ["export", "成果统计与导出"],
-        ["list/observation", "现场观察"],
-        ["list/sample", "样本中心"],
-        ...(U.role("MANAGER", "SUPER")
-          ? [
-              ["overview", "调查统计"],
-              ["list/account", "成员管理"],
-            ]
-          : []),
-      ],
-    ]);
-  if (U.role("ADMIN", "SUPER"))
-    groups.push([
-      "系统管理",
-      [
-        ["list/account", "账号与权限"],
-        ["list/unit", "单位管理"],
-        ["list/taxon", "分类维护"],
-        ["atlas", "物种资料"],
-        ["list/relation", "知识关系"],
-        ["list/article", "科普与公告"],
-        ["list/post?state=待审核", "帖子审核"],
-        ["list/comment", "评论管理"],
-        ["list/report", "举报处理"],
-        ["list/expertApplication", "专家认证"],
-        ["list/question?state=待分配", "专家分派"],
-        ["list/review", "观察复核分派"],
-        ["list/suggestion", "修订审核"],
-        ["list/setting", "接口配置"],
-      ],
-    ]);
-  return groups;
+  return menuGroups("layout/navigation.html#workspace-sections");
 }
 
-const front = [
-  ["home", "首页"],
-  ["identify/image", "识图"],
-  ["identify/audio", "知音"],
-  ["atlas", "知识图鉴"],
-  ["chat", "知道问答"],
-  ["community", "社区交流"],
-  ["list/question", "专家问答"],
-  ["fieldmap", "野外作业"],
-];
 const publicKinds = new Set([
   "post",
   "question",
@@ -141,7 +73,7 @@ function loginNext(path) {
     ? {}
     : { next: location.hash.slice(1) };
 }
-function renderNavigation(path, title, kind, publicView) {
+function renderNavigation(path, kind, publicView) {
   const q = U.route().q,
     me = U.who,
     layout = areaOf(path, q, kind, publicView);
@@ -162,73 +94,35 @@ function renderNavigation(path, title, kind, publicView) {
   frame.dataset.layout = layout;
   if (layout === "work" || path.startsWith("identify/") || path === "chat")
     frame.dataset.service = path.split("/")[0];
-  const brand = renderTemplate("layout/navigation.html#brand", {
-    leafIcon: U.icon("leaf"),
-  });
-  const user = me.id
-    ? renderTemplate("layout/navigation.html#account-menu", {
-        gridIcon: U.icon("grid"),
-        bellIcon: U.icon("bell"),
-        avatarInitial: U.html(String(me.name || me.login || "").slice(0, 1)),
-        displayName: U.html(me.name),
-        roleLabel: U.html(U.roles[me.role]),
-      })
-    : U.ref(U.url("login", loginNext(path)), "登录", "btn") +
-      U.ref("#register", "注册", "primary");
-  const nav =
-    layout === "work"
-      ? ""
-      : renderTemplate("layout/navigation.html#main-nav", {
-          front: front.map(([p, l]) => navEntry(p, l, selected === p)).join(""),
-        });
-  document.querySelector("#mast").innerHTML = renderTemplate(
-    "layout/navigation.html#header",
-    { brand, nav, user },
-  );
+  else delete frame.dataset.service;
+  const top = frame.querySelector(".globalnav");
+  top.hidden = layout === "work";
+  for (const link of top.querySelectorAll("a")) {
+    const active = link.hash === "#" + selected;
+    link.classList.toggle("active", active);
+    if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  const account = frame.querySelector(".account");
+  if (me.id) {
+    account.innerHTML = renderTemplate("layout/navigation.html#account-menu", {
+      gridIcon: U.icon("grid"), bellIcon: U.icon("bell"),
+      avatarInitial: U.html(String(me.name || me.login || "").slice(0, 1)),
+      displayName: U.html(me.name), roleLabel: U.html(U.roles[me.role]),
+    });
+  } else {
+    account.querySelector("[data-login]").href = U.url("login", loginNext(path));
+  }
   refreshNoticeBadge();
   const exit = frame.querySelector(".header-exit");
   if (exit) exit.onclick = () => U.safe(U.signOut);
-  let groups =
-    layout === "work"
-      ? [
-          [
-            "工作台",
-            [
-              ...(U.role("SUPER", "MANAGER") ? [["overview", "数据概览"]] : []),
-              ...(U.role("SUPER", "ADMIN") ? [["audit", "统计与日志"]] : []),
-              ["workspace", "全部业务"],
-            ],
-          ],
-          ...workspaceGroups(),
-        ]
-      : [
-          [
-            "知识服务",
-            [
-              ["atlas", "物种与分类"],
-              ["list/sample", "样本中心"],
-              ["list/article", "科普与指南"],
-              ["chat", "知道问答"],
-            ],
-          ],
-        ];
-  if (layout === "work" && U.role("SUPER"))
-    groups = [
-      [
-        "超级管理员工作台",
-        [
-          ["overview", "工作台概览"],
-          ["list/account", "账号与单位"],
-          ["atlas", "物种与知识"],
-          ["list/review", "专家协作"],
-          ["list/task", "调查任务"],
-          ["list/post?state=待审核", "帖子审核"],
-          ["list/comment", "评论管理"],
-          ["audit", "统计与日志"],
-          ["workspace", "全部业务"],
-        ],
-      ],
-    ];
+  let groups = [];
+  if (layout === "atlas") groups = menuGroups("layout/navigation.html#atlas-shortcuts");
+  if (layout === "work") {
+    groups = U.role("SUPER")
+      ? menuGroups("layout/navigation.html#super-shortcuts")
+      : [...menuGroups("layout/navigation.html#work-shortcuts"), ...workspaceGroups()];
+  }
   const rail = document.querySelector("#rail");
   rail.hidden = layout === "public";
   rail.innerHTML =
@@ -257,31 +151,44 @@ function renderNavigation(path, title, kind, publicView) {
             .join(""),
           navEntry: navEntry("home", "返回平台首页", false),
         });
-  const mobile = document.querySelector("#mobilelinks");
-  mobile.innerHTML = [
-    ["home", "home", "首页"],
-    ["atlas", "book", "图鉴"],
-    ["fieldmap", "map", "野外"],
-    ["workspace", "user", "我的"],
-  ]
-    .map(([p, i, l]) =>
-      renderTemplate("layout/navigation.html#nav-link", {
-        p,
-        selected: selected === p ? "active" : "",
-        icon: U.icon(i),
-        l,
-      }),
-    )
-    .join("");
+  for (const link of document.querySelectorAll("#mobilelinks a")) {
+    link.classList.toggle("active", link.hash === "#" + selected);
+  }
 }
-export function shell(path, title) {
-  document.querySelector("#shell").innerHTML = renderTemplate(
-    "layout/navigation.html#shell",
-  );
-  renderNavigation(path, title);
+
+// 从账号页直接进来时也读取同一份 index.html。保存原始节点，切换路由或返回首页时可以重复使用。
+let layout;
+export async function loadLayout() {
+  if (layout) return;
+  let source = document.getElementById("homesearch")?.closest("#shell");
+  if (!source) {
+    const response = await fetch(new URL("../index.html", import.meta.url));
+    if (!response.ok) throw Error("无法加载平台页面");
+    const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+    source = doc.getElementById("shell");
+  }
+  layout = source.cloneNode(true);
+}
+
+let firstPage = true;
+export function shell(path) {
+  if (firstPage) {
+    firstPage = false;
+    if (path === "home" && document.getElementById("homesearch")) {
+      renderNavigation(path);
+      return;
+    }
+  }
+  const view = layout.cloneNode(true);
+  if (path !== "home") {
+    const loading = view.querySelector("#route-loading").content.cloneNode(true);
+    view.querySelector("#content").replaceChildren(loading);
+  }
+  document.getElementById("shell").replaceChildren(...view.childNodes);
+  renderNavigation(path);
 }
 export function detailNavigation(row) {
-  renderNavigation(U.route().path, row.title, row.kind, row.publicView);
+  renderNavigation(U.route().path, row.kind, row.publicView);
 }
 document.addEventListener(
   "click",

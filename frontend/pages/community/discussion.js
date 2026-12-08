@@ -25,21 +25,15 @@ export async function discussion(host, post) {
   const floors = host.querySelector("[data-floors]");
   function compose(box, replyTo, rootId, author) {
     if (!U.who.id) {
-      box.innerHTML = U.ref(
-        U.url("login", { next: "thread/" + post.id + "?discussion=1" }),
-        "登录后参与讨论",
-        "btn",
-      );
+      const next = "thread/" + post.id + "?discussion=1";
+      box.innerHTML = renderTemplate("pages/community/discussion.html#sign-in-to-discuss", {
+        href: h(U.url("login", { next })),
+      });
       return;
     }
-    box.innerHTML = renderTemplate("pages/community/discussion.html#reply-form", {
-      label: h(replyTo ? "回复 " + author : "发表评论"),
-      rows: replyTo ? 2 : 3,
-      cancelButton: replyTo
-        ? renderTemplate("pages/community/discussion.html#cancel-reply")
-        : "",
-      submitLabel: replyTo ? "发表回复" : "发表评论",
-    });
+    box.innerHTML = replyTo
+      ? renderTemplate("pages/community/discussion.html#reply-form", { author: h(author) })
+      : renderTemplate("pages/community/discussion.html#comment-form");
     const form = box.querySelector("form");
     if (replyTo) {
       form.elements.body.focus();

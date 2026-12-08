@@ -21,18 +21,20 @@
 </template>
 
 <template id="transect-controls">
-  <h3>生成往返调查样线</h3>
-  <div class="filters">
-    <label>间距（米）<input data-spacing type="number" min="10" max="10000" value="120">
-    </label>
-    <label>航向（度）<input data-heading type="number" min="0" max="179" value="0">
-    </label>
-    <label>
-      <input data-opt type="checkbox" checked> 比较18个方向，选最短样线</label>
-    <button type="button">生成样线</button>
+  <div class="panel">
+    <h3>生成往返调查样线</h3>
+    <div class="filters">
+      <label>间距（米）<input data-spacing type="number" min="10" max="10000" value="120">
+      </label>
+      <label>航向（度）<input data-heading type="number" min="0" max="179" value="0">
+      </label>
+      <label>
+        <input data-opt type="checkbox" checked> 比较18个方向，选最短样线</label>
+      <button type="button">生成样线</button>
+    </div>
+    <output>
+    </output>
   </div>
-  <output>
-  </output>
 </template>
 
 <template id="survey-point">

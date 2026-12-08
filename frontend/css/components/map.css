@@ -1,4 +1,4 @@
-/* 地图与图表：pages/field/map-controls.js 绘制 SVG 底图与点位，管理页复用图表与编辑行样式。 */
+/* 多个野外作业页面共用的地图、署名和缩放工具栏。 */
 .map {
   display: block;
   width: 100%;
@@ -45,60 +45,11 @@
   padding: 3px 10px;
   font-size: 13px;
 }
-.pointRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin: 8px 0;
-}
-.pointRow input:not([type="checkbox"]) {
-  width: 108px;
-}
-
-/* 条形图 */
-.chartrow {
-  display: grid;
-  grid-template-columns: 90px 1fr 48px;
-  gap: 8px;
-  align-items: center;
-  margin: 8px 0;
-  font-size: 13px;
-}
-.track {
-  height: 8px;
-  overflow: hidden;
-  border-radius: 4px;
-  background: #edf0ee;
-}
-.track i {
-  display: block;
-  height: 100%;
-  background: var(--leaf);
-}
-
-/* 环形图 */
-.donut {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 130px;
-  height: 130px;
-  border-radius: 50%;
-}
-.donut b {
-  display: grid;
-  place-items: center;
-  width: 91px;
-  height: 91px;
-  border-radius: 50%;
-  background: #fff;
-  font-size: 22px;
-  font-variant-numeric: tabular-nums;
-}
-
 @media (max-width: 800px) {
   .map {
     height: 260px;
   }
+}
+.map .editable-point {
+  cursor: pointer;
 }

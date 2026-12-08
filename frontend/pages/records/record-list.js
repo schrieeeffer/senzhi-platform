@@ -156,10 +156,12 @@ export async function showList(kind, filters, renderId) {
               }[kind] || "发布分享",
         })
       : "") +
-    (kind === "identify" ? ref("#identify/image", "提交识别", "primary") : "") +
-    (kind === "session" ? ref("#chat", "发起会话", "primary") : "") +
+    (kind === "identify" ? renderTemplate("pages/records/record-list.html#start-identification") : "") +
+    (kind === "session" ? renderTemplate("pages/records/record-list.html#start-chat") : "") +
     (kind === "task" && role("WORKER", "MANAGER", "SUPER")
-      ? ref(url("export", filters), "成果筛选与导出", "btn")
+      ? renderTemplate("pages/records/record-list.html#export-results", {
+          href: h(url("export", filters)),
+        })
       : "") +
     (kind === "area" ? renderTemplate("pages/records/record-list.html#map-link") : "");
   setRoot(
@@ -219,25 +221,9 @@ export async function showList(kind, filters, renderId) {
           const units = role("MANAGER")
             ? ch.units.filter((unit) => unit.id === U.who.unitId)
             : ch.units;
-          dialogForm(
+          const form = dialogForm(
             "调整 " + r.name + " 的授权",
-            [
-              ...(r.protectedSuper
-                ? []
-                : [["role", "角色", "select", allowed.map((k) => [k, roles[k]])]]),
-              [
-                "unitId",
-                "所属单位",
-                "select",
-                [
-                  ...(!role("MANAGER") || r.unit_id === U.who.unitId ? [["", "无"]] : []),
-                  ...units.map((x) => [x.id, x.title]),
-                ],
-              ],
-              ...(!role("MANAGER") && !r.protectedSuper
-                ? [["active", "账号有效", "check"]]
-                : []),
-            ],
+            renderTemplate("pages/admin/account-permissions.html#fields"),
             async (v) => {
               // 路径传账号 id，弹窗把 role、unitId、active 交给 AdminController.account → Accounts.authorize。
               // 提交后再读取行状态。
@@ -250,8 +236,13 @@ export async function showList(kind, filters, renderId) {
               // 如果被修改的正是当前用户，AuthController.me 重新返回生效的身份交给 U.user。
               if (r.id === U.who.id) U.user(await apiGet("/api/me"));
             },
-            { role: r.role, active: r.active, unitId: r.unit_id },
           );
+          const picks = { unitId: units };
+          if (r.protectedSuper) form.elements.role.closest("label").remove();
+          else picks.role = allowed.map((id) => ({ id, name: roles[id] }));
+          if (role("MANAGER") && r.unit_id !== U.who.unitId) form.elements.unitId.options[0].remove();
+          if (role("MANAGER") || r.protectedSuper) form.elements.active.closest("label").remove();
+          U.fillForm(form, { role: r.role, unitId: r.unit_id, active: r.active }, picks);
         })),
   );
 }

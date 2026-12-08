@@ -1,0 +1,23 @@
+/* 物种档案的鸟声录音列表。 */
+.bird-recordings article {
+  display: grid;
+  gap: 6px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line, #dbe2dd);
+}
+.bird-recordings article:last-child {
+  border-bottom: 0;
+}
+.bird-recordings audio {
+  width: min(100%, 36rem);
+}
+.bird-recordings article p {
+  margin: 0;
+}
+.bird-recordings h2 small {
+  font-size: .8rem;
+  font-weight: 400;
+}
+.bird-recordings article small {
+  overflow-wrap: anywhere;
+}

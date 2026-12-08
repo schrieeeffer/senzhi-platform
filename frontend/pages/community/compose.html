@@ -6,7 +6,8 @@
 -->
 <template id="post-form">
   <div class="forum forum-compose">
-    <nav class="forum-crumb">{{communityLink}} / {{actionLabel}}</nav>
+    <nav class="forum-crumb">
+      <a href="#community">观察社区</a> / {{actionLabel}}</nav>
     <form class="thread-paper" id="forum-compose">
       <h1>{{heading}}</h1>
       <label>标题<input name="title" maxlength="200" required placeholder="给这次观察起个标题">
@@ -33,7 +34,9 @@
       </details>
       <div class="actions">
         <button type="submit" data-submit class="primary">提交审核</button>
-        <button type="submit" data-draft>保存草稿</button>{{backLink}}</div>
+        <button type="submit" data-draft>保存草稿</button>
+        <a href="#community">返回社区</a>
+      </div>
       <p class="forum-form-error" role="alert"></p>
     </form>
   </div>

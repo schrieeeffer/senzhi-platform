@@ -74,20 +74,11 @@ export async function showOverview(filters, renderId) {
       gridIcon: U.icon("grid"),
       roles: h(roles[U.who.role]),
       scope: scope.map(h).join(" / "),
-      auditLink: role("SUPER") ? ref("#audit", "统计与日志", "btn") : "",
+      auditLink: role("SUPER") ? renderTemplate("pages/admin/overview.html#open-audit") : "",
       unitOptions: filterOptions(choices.units, filters.unitId),
       areaOptions: filterOptions(choices.areas, filters.areaId),
-      speciesCategories: ["动物", "植物"]
-        .map((x) =>
-          renderTemplate("pages/admin/overview.html#species-category-option", {
-            groupName: filters.groupName === x ? "selected" : "",
-            x,
-          }),
-        )
-        .join(""),
       since: h(filters.since),
       until: h(filters.until),
-      resetLink: ref("#overview", "重置"),
       speciesMetric: metric("物种总数", n(totals.species), groupLabel || "当前范围无物种"),
       samplesMetric: metric(
         "样本总数",
@@ -128,12 +119,9 @@ export async function showOverview(filters, renderId) {
         url("list/sample", { ...filters, unknown: true }),
         "待鉴定样本 " + n(overview.unknown),
       ),
-      surveyExportLink: ref(
-        // 点击链接时，浏览器把当前筛选交给 SurveyQueryController.export → Reports.export，
-        // 直接下载返回的调查 CSV。
-        "/api/export.csv?" + new URLSearchParams(filters),
-        "导出调查成果 CSV",
-      ),
+      // 点击链接时，浏览器把当前筛选交给 SurveyQueryController.export → Reports.export，
+      // 直接下载返回的调查 CSV。
+      surveyExportLinkUrl: h("/api/export.csv?" + new URLSearchParams(filters)),
       routes: n(totals.routes),
       posts: n(totals.posts),
       questions: n(totals.questions),
@@ -150,7 +138,9 @@ export async function showOverview(filters, renderId) {
   setFilters(
     ["unitId", "areaId", "since", "until", "groupName"].some((k) => Boolean(filters[k])),
   );
-  U.submit(document.querySelector("#overviewfilter"), (v) => {
+  const filterForm = document.querySelector("#overviewfilter");
+  U.fillForm(filterForm, { groupName: filters.groupName });
+  U.submit(filterForm, (v) => {
     clearSelectionNotice(document.querySelector("#statdetail"));
     go("overview", v);
   });

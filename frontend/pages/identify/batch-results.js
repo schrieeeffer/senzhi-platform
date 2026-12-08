@@ -2,12 +2,8 @@ import { renderTemplate } from "../../templates.js";
 import * as U from "../../ui.js";
 
 export function batchResults(form, rows) {
-  let out = form.querySelector("[data-batch]");
-  if (!out) {
-    out = document.createElement("section");
-    out.dataset.batch = "";
-    form.append(out);
-  }
+  const out = form.querySelector("[data-batch]");
+  out.hidden = false;
   out.innerHTML = renderTemplate("pages/identify/batch-results.html#batch-summary", {
     rows: rows
       .map((r) =>

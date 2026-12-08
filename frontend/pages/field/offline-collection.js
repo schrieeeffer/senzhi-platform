@@ -81,7 +81,6 @@ export async function fieldKit(routeParams, renderId) {
     U.setRoot(
       renderTemplate("pages/field/offline-collection.html#guest-prompt", {
         head: U.head("离线采集与轨迹"),
-        ref: U.ref("#login?next=fieldkit", "登录", "btn"),
       }),
     );
     return;

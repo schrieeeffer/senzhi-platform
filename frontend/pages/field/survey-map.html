@@ -20,7 +20,7 @@
         <button class="primary" id="devicefix">定位到我</button>
       </div>
       <output id="positioninfo" aria-live="polite">WGS84 十进制度</output>
-      <div class="actions">{{areaControls}}{{androidDownload}}{{locationLink}}</div>
+      <div class="actions">{{areaControls}}<a class="btn" href="/api/android.apk">安卓定位 App</a>{{locationLink}}</div>
       {{desktopHelp}}
     </section>
   </div>
@@ -30,7 +30,8 @@
   <details class="section">
     <summary>首次在电脑上启用定位</summary>
     <p>安装 JDK 21 后，下载本机入口，在文件所在目录运行 <code>java PortalGateway.java</code>，保持窗口打开，再点击“电脑定位入口”。浏览器会单独申请位置权限。</p>
-    {{ref}}
+    <!-- MediaController.desktopLocation 提供可下载的 PortalGateway.java。 -->
+    <a href="/api/desktop-location.java">下载本机入口源码</a>
   </details>
 </template>
 
@@ -40,4 +41,21 @@
 
 <template id="region-count">
   <div class="line">{{label}} <strong>{{count}}</strong> 条</div>
+</template>
+
+<template id="fieldwork-links">
+  <a class="btn" href="#list/task?space=work">我的调查任务</a>
+  <a class="btn" href="#fieldkit?space=work">离线采集与轨迹</a>
+</template>
+
+<template id="enter-work-map">
+  <a class="btn" href="#fieldmap?space=work">进入授权作业地图</a>
+</template>
+
+<template id="sign-in-for-fieldwork">
+  <a class="btn" href="#login?next=fieldmap%3Fspace%3Dwork">登录野外工作台</a>
+</template>
+
+<template id="desktop-location">
+  <a class="btn" href="http://127.0.0.1:18691/#fieldmap">电脑定位入口</a>
 </template>

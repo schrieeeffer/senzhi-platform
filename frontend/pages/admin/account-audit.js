@@ -48,9 +48,8 @@ export async function auditDesk(q, renderId) {
     renderTemplate("pages/admin/account-audit.html#audit-desk", {
       listIcon: U.icon("list"),
       role: U.role("SUPER")
-        ? U.ref("#overview", "数据概览", "btn quiet")
-        : U.ref("#workspace", "管理工作台", "btn quiet"),
-      ref: U.ref("#list/account?space=work", "账号与单位 →"),
+        ? renderTemplate("pages/admin/account-audit.html#open-overview")
+        : renderTemplate("pages/admin/account-audit.html#open-workspace"),
     }),
   );
   const root = document.querySelector(".audit-desk"),

@@ -1,4 +1,4 @@
-/* 页面骨架：内容区、页头、区块、面板、站点页脚与移动端底部导航。 */
+/* 页面骨架：内容区、页头、区块、面板与移动端底部导航。 */
 .portalframe {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -160,31 +160,6 @@
   font-size: 13px;
 }
 
-/* 站点页脚（首页） */
-.sitefoot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 24px;
-  margin-top: 40px;
-  padding: 20px 0 4px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 13px;
-}
-.sitefoot nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 20px;
-}
-.sitefoot a {
-  color: var(--ink-2);
-}
-.sitefoot a:hover {
-  color: var(--pine);
-}
-
 /* 移动端底部导航 */
 .bottomnav,
 .mobileOnly {
@@ -267,10 +242,6 @@
   .bottomnav svg {
     width: 22px;
     height: 22px;
-  }
-  .sitefoot {
-    flex-direction: column;
-    align-items: flex-start;
   }
 }
 @media (max-width: 540px) {

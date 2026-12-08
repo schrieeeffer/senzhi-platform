@@ -53,28 +53,15 @@ export function filterBox(kind, q, extra = "", showState = true) {
         : "",
     domainFilters: extra,
     sortFilter: !["account", "log"].includes(kind)
-      ? renderTemplate("pages/records/list-filters.html#field-filter", {
-          items: [
-            ["", "默认排序"],
-            ["name", "名称顺序"],
-            ["old", "较早记录"],
-            ["updated", "最近更新"],
-          ]
-            .map(([k, t]) =>
-              renderTemplate("pages/records/list-filters.html#field-option", {
-                k,
-                sort: q.sort === k ? "selected" : "",
-                t,
-              }),
-            )
-            .join(""),
-        })
+      ? renderTemplate("pages/records/list-filters.html#sort-filter")
       : "",
   });
 }
 
 export function wireQuery(path, q) {
   const f = document.querySelector("#query");
+  // 地址中的筛选条件决定 HTML 表单的当前选值，也能在返回上一页时恢复选择。
+  U.fillForm(f, q);
   U.submit(f, (v) => {
     clearSelectionNotice(document.querySelector("#content"));
     go(path, { ...q, ...v, page: 1 });
