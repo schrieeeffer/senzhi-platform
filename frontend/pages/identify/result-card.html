@@ -1,0 +1,106 @@
+<!-- 识别结果卡。result-card.js 将识别记录的状态、候选物种、置信度、模型信息填入结果区。 -->
+
+<template id="atlas-matches">
+  <p class="candidate-note">{{catalogNote}} {{links}}</p>
+</template>
+
+<template id="specialist-error">
+  <p class="candidate-note">专项复核：{{specialistError}}</p>
+</template>
+
+<template id="specialist-review">
+  <section class="specialist-result">
+    <h4>图鉴专项复核</h4>
+    <p>{{taxon}}</p>
+    <p>{{note}}</p>
+    <small>{{model}} · {{runtimeSummary}}</small>
+  </section>
+</template>
+
+<template id="waiting">
+  <div class="result-wait">{{icon}}
+    <h3>等待{{audio}}</h3>
+    <p>选择样本或上传文件后开始识别。</p>
+  </div>
+</template>
+
+<template id="failed">
+  <h3>识别失败</h3>
+  <p>{{error}}</p>
+  <button type="button" data-run>重新识别</button>
+</template>
+
+<template id="result">
+  <div class="result-kicker">
+    <span class="state-chip">{{mode}}</span>
+    <span>{{previewBadge}}</span>
+  </div>
+  <div class="result-main">
+    <div>
+      <h3>{{speciesName}}</h3>
+      <em>{{latin}}</em>
+    </div>
+    {{confidence}}
+  </div>
+  {{candidates}}
+  {{evidence}}
+  {{specialistResult}}
+  <dl class="result-source">
+    <div>
+      <dt>结果来源</dt>
+      <dd>{{source}}</dd>
+    </div>
+    {{model}}
+    {{taskState}}
+  </dl>
+</template>
+
+<template id="confidence">
+  <div class="result-score">
+    <strong>{{percent}}</strong>
+    <small>{{model}}</small>
+  </div>
+</template>
+
+<template id="candidates">
+  <div class="candidate-list">
+    <h4>候选物种</h4>
+    {{candidates}}
+  </div>
+</template>
+
+<template id="candidate-score">
+  <span>{{name}}</span>
+  <span class="candidate-meter">
+    <i style="width:{{score}}%">
+    </i>
+  </span>
+  <span>{{percent}}</span>
+</template>
+
+<template id="species-link">
+  <a href="#item/{{id}}">{{cells}}</a>
+</template>
+
+<template id="unlinked-species">
+  <div class="unlinked-candidate">{{cells}}</div>
+</template>
+
+<template id="visual-evidence">
+  <p class="visual-evidence">
+    <strong>画面依据</strong> {{evidence}}</p>
+</template>
+
+<template id="runtime">
+  <div>
+    <dt>运行信息</dt>
+    <dd>{{runtimeSummary}}</dd>
+  </div>
+</template>
+
+<template id="task-state">
+  <div>
+    <dt>任务状态</dt>
+    <dd>{{state}}{{finishedAt}}</dd>
+  </div>
+</template>

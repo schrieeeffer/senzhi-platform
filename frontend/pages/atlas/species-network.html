@@ -1,0 +1,65 @@
+<!-- 物种档案中的知识关系图。档案提供第一层关系；展开节点时请求 GET /api/relations/{id}/neighbors → AtlasController.neighbors。 -->
+
+<template id="network-canvas">
+  <div class="graph-field">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    </svg>
+    <b class="graph-center">
+    </b>
+  </div>
+  <div class="graph-info" aria-live="polite"></div>
+</template>
+
+<template id="entity-details">
+  <h4>{{name}}</h4>
+  <small>知识实体 #{{id}}</small>{{category}}
+  <div class="graph-links">{{item}}{{source}}</div>
+  {{length}}
+</template>
+
+<template id="entity-description">
+  <p>{{body}}</p>
+</template>
+
+<template id="related-species">
+  <h4>{{heading}}</h4>
+  {{sharedTerms}}
+  <div class="graph-links">{{speciesLinks}}</div>
+</template>
+
+<template id="search-terms">
+  <p>{{terms}}</p>
+</template>
+
+<template id="empty-relations">
+  <p class="muted">当前没有其他已公开的关联物种。</p>
+</template>
+
+<template id="selection-details">
+  {{length}}
+  <h3>{{label}}</h3>
+  {{isRelation}}
+</template>
+
+<template id="relation-filter">
+  <label>关系类型<select data-type>{{nodes}}</select>
+  </label>
+</template>
+
+<template id="relation-option">
+  <option value="{{index}}" {{selected}}>{{label}}</option>
+</template>
+
+<template id="entity-picker">
+  <label>选择关联实体<select data-edge>{{entries}}</select>
+  </label>
+  <div data-detail></div>
+</template>
+
+<template id="entity-option">
+  <option value="{{i}}">{{title}}</option>
+</template>
+
+<template id="entity-links">
+  <div class="graph-links">{{entries}}</div>
+</template>

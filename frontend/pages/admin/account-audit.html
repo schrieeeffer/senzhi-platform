@@ -1,0 +1,90 @@
+<!-- 账号授权与审计。GET /api/list/account、GET /api/list/log、POST /api/account/{id} → AdminController；app_user、audit_log。 -->
+
+<template id="audit-desk">
+  <div class="audit-desk">
+    <header class="service-title">
+      <div>
+        <span class="module-label">{{listIcon}}统计与日志</span>
+        <h1>角色授权及操作追踪</h1>
+      </div>
+      {{role}}
+    </header>
+    <section class="audit-card">
+      <header class="card-title">
+        <h2>角色授权</h2>
+        {{ref}}
+      </header>
+      <div class="account-finder">
+        <label>查找用户<input type="search" id="aud-find" maxlength="100" placeholder="输入账号或姓名">
+        </label>
+        <label>授权对象<select id="aud-user">
+          </select>
+        </label>
+      </div>
+      <div class="account-summary" aria-live="polite"></div>
+      <form class="authorization-form">
+        <label>角色<select name="role">
+          </select>
+        </label>
+        <label>所属单位<select name="unitId">
+          </select>
+        </label>
+        <label>账号状态<select name="active">
+            <option value="1">已启用</option>
+            <option value="0">已停用</option>
+          </select>
+        </label>
+        <button type="submit" class="primary">保存授权</button>
+      </form>
+      <output data-authorized role="status">
+      </output>
+    </section>
+    <section class="audit-card">
+      <header class="card-title">
+        <h2>关键业务操作日志</h2>
+        <button type="button" data-reload>刷新日志</button>
+      </header>
+      <form class="audit-filters">
+        <label>操作人或业务<input type="search" name="q" placeholder="账号、姓名、操作或对象" maxlength="100">
+        </label>
+        <label>从<input type="date" name="since">
+        </label>
+        <label>至<input type="date" name="until">
+        </label>
+        <label>日志类型<select name="view">
+            <option value="business">关键业务</option>
+            <option value="all">全部操作（含登录）</option>
+            <option value="archived">已归档日志</option>
+          </select>
+        </label>
+        <label>记录范围<select name="scope">
+            <option value="">全部业务</option>
+            <option value="target">所选账号的授权变更</option>
+            <option value="actor">所选账号执行的操作</option>
+          </select>
+        </label>
+        <button type="submit">筛选</button>
+      </form>
+      <div id="audit-log"></div>
+      <p class="audit-note">在“已归档日志”中可查看归档记录。</p>
+    </section>
+  </div>
+</template>
+
+<template id="option">
+  <option value="{{v}}" {{selected}}>{{t}}</option>
+</template>
+
+<template id="account-identity">
+  <b>{{login}}</b> {{name}} <span class="state-chip">{{roles}}</span> <span>{{certification_status}}</span>
+</template>
+
+<template id="log-actor">
+  <b>{{actor_login}}</b>
+  <small>{{actor}} · {{roleIdentity}}</small>
+</template>
+
+<template id="log-target">
+  <span>{{names}}{{object_id}}</span>
+  <small>{{statesText}}{{object_title}}{{note}}</small>
+</template>

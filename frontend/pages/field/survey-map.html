@@ -1,0 +1,43 @@
+<!-- 调查地图 #fieldmap。GET /api/map/regions 获得公开统计，授权用户从 /api/areas/{id}/map 读取作业几何数据。 -->
+
+<template id="survey-map">
+  {{heading}}
+  <div class="field-layout">
+    <section class="panel">
+      <div id="fieldcanvas"></div>
+    </section>
+    <section class="panel field-info">
+      <h2>{{mapTitle}}</h2>
+      <div id="maplocations"></div>
+      <hr>
+      <h2>地图定位</h2>
+      <label>经度 longitude<input type="number" step="any" min="-180" max="180" id="maplng">
+      </label>
+      <label>纬度 latitude<input type="number" step="any" min="-90" max="90" id="maplat">
+      </label>
+      <div class="actions">
+        <button id="setposition">按坐标定位</button>
+        <button class="primary" id="devicefix">定位到我</button>
+      </div>
+      <output id="positioninfo" aria-live="polite">WGS84 十进制度</output>
+      <div class="actions">{{areaControls}}{{androidDownload}}{{locationLink}}</div>
+      {{desktopHelp}}
+    </section>
+  </div>
+</template>
+
+<template id="desktop-location-help">
+  <details class="section">
+    <summary>首次在电脑上启用定位</summary>
+    <p>安装 JDK 21 后，下载本机入口，在文件所在目录运行 <code>java PortalGateway.java</code>，保持窗口打开，再点击“电脑定位入口”。浏览器会单独申请位置权限。</p>
+    {{ref}}
+  </details>
+</template>
+
+<template id="area-link">
+  <div class="line">{{ref}}</div>
+</template>
+
+<template id="region-count">
+  <div class="line">{{label}} <strong>{{count}}</strong> 条</div>
+</template>

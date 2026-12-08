@@ -1,0 +1,70 @@
+<!-- 与 navigation.js 配合使用。 -->
+
+<template id="nav-entry">
+  <a href="{{href}}"{{active}}>{{label}}</a>
+</template>
+
+<template id="brand">
+  <a class="portal-brand" href="#home" aria-label="森知平台首页">
+    <span class="mark">{{leafIcon}}</span>
+    <span>
+      <strong>森知</strong>
+      <small>野生动植物识别与知识服务平台</small>
+    </span>
+  </a>
+</template>
+
+<template id="account-menu">
+  <a href="#workspace" class="desklink">{{gridIcon}}工作台</a>
+  <a href="#list/notice" class="icon-link notice-bell" data-notice-bell aria-label="站内通知" title="站内通知">{{bellIcon}}<span class="unread-badge" data-unread aria-hidden="true" hidden>
+    </span>
+  </a>
+  <a href="#profile" class="account-link" title="个人资料">
+    <span class="avatar" aria-hidden="true">{{avatarInitial}}</span>
+    <span class="account-name">{{displayName}}</span>
+    <span class="identity-role">{{roleLabel}}</span>
+  </a>
+  <button type="button" class="header-exit">退出</button>
+</template>
+
+<template id="main-nav">
+  <nav class="globalnav" aria-label="平台导航">
+    <div>{{front}}</div>
+  </nav>
+</template>
+
+<template id="header">
+  <div class="mast-inner">{{brand}}{{nav}}
+    <div class="account">{{user}}</div>
+  </div>
+</template>
+
+<template id="side-nav">
+  <nav aria-label="{{layout}}">{{groups}}
+    <div class="railgroup">{{navEntry}}</div>
+  </nav>
+</template>
+
+<template id="nav-group">
+  <div class="railgroup">
+    <b>{{label}}</b>{{links}}</div>
+</template>
+
+<template id="nav-link">
+  <a href="#{{p}}" class="{{selected}}">{{icon}}{{l}}</a>
+</template>
+
+<template id="shell">
+  <div id="pageframe">
+    <header id="mast"></header>
+    <div class="portalframe">
+      <aside id="rail"></aside>
+      <div class="stage">
+        <main tabindex="-1" id="content" class="inside">
+          <div class="loading" role="status">正在读取数据…</div>
+        </main>
+      </div>
+    </div>
+  </div>
+  <nav id="mobilelinks" class="bottomnav" aria-label="移动导航"></nav>
+</template>

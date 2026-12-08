@@ -1,0 +1,88 @@
+<!-- 野外观察表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
+
+<template id="fields">
+  <label class="field">
+    <span>观察标题</span>
+    <input type="text" name="title" required>
+  </label>
+  <label class="field">
+    <span>观察日期</span>
+    <input type="date" name="date" required>
+  </label>
+  <label class="field">
+    <span>物种（可留待鉴定）</span>
+    <select name="speciesId" data-choices="featured">
+      <option value="">请选择</option>
+    </select>
+  </label>
+  <label class="field">
+    <span>暂定名称</span>
+    <input type="text" name="tentative">
+  </label>
+  <label class="field">
+    <span>观察生境</span>
+    <input type="text" name="habitat" required>
+  </label>
+  <label class="field">
+    <span>观察数量</span>
+    <input type="number" name="quantity" required step="any">
+  </label>
+  <label class="field">
+    <span>可公开的位置范围</span>
+    <input type="text" name="locationLabel">
+  </label>
+  <label class="field wide">
+    <span>行为特征与现场说明</span>
+    <textarea name="body"></textarea>
+  </label>
+  <label class="field">
+    <span>物候阶段（可选）</span>
+    <select name="phenophase">
+      <option value="">请选择</option>
+      <option value="萌芽">萌芽</option>
+      <option value="展叶">展叶</option>
+      <option value="开花">开花</option>
+      <option value="结果">结果</option>
+      <option value="变色">变色</option>
+      <option value="落叶">落叶</option>
+      <option value="迁徙">迁徙</option>
+      <option value="繁殖">繁殖</option>
+    </select>
+  </label>
+  <label class="field">
+    <span>同意专家确认后公开此个人观察</span>
+    <input type="checkbox" name="publicRequested">
+  </label>
+  <label class="field" data-draft-field>
+    <span>保存为草稿</span>
+    <input type="checkbox" name="draft">
+  </label>
+  <label class="field" data-task-field>
+    <span>计划走查点</span>
+    <select name="pointId" required data-choices="points">
+      <option value="">请选择</option>
+    </select>
+  </label>
+  <label class="field" data-task-field>
+    <span>位置来源</span>
+    <select name="locationSource" required>
+      <option value="">请选择</option>
+      <option value="手工">手工</option>
+      <option value="地图">地图</option>
+      <option value="GPS">GPS</option>
+      <option value="测试模拟">测试模拟</option>
+    </select>
+  </label>
+  <label class="field" data-task-field>
+    <span>经度 longitude</span>
+    <input type="number" name="longitude" required step="any">
+  </label>
+  <label class="field" data-task-field>
+    <span>纬度 latitude</span>
+    <input type="number" name="latitude" required step="any">
+  </label>
+  <label class="field wide" data-task-field>
+    <span>人工修正或例外原因</span>
+    <textarea name="reason"></textarea>
+  </label>
+</template>

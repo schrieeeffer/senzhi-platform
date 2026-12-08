@@ -1,0 +1,24 @@
+<!-- 调查项目表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
+
+<template id="fields">
+  <label class="field">
+    <span>调查项目名称</span>
+    <input type="text" name="title" required>
+  </label>
+  <label class="field">
+    <span>项目负责人</span>
+    <select name="leaderId" required>
+      <option value="">请选择</option>
+    </select>
+  </label>
+  <label class="field wide">
+    <span>项目目标</span>
+    <textarea name="body" required></textarea>
+  </label>
+  <label class="field" data-unit-field>
+    <span>所属单位</span>
+    <select name="unitId" required data-choices="units">
+      <option value="">请选择</option>
+    </select>
+  </label>
+</template>

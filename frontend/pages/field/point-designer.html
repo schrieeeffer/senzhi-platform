@@ -1,0 +1,60 @@
+<!-- 编排任务计划点与航线。人工修改保存在当前表单内，自动生成样线调用 POST /api/field/transects → FieldExtensions.transects。 -->
+
+<template id="route-map-toolbar">
+  <h2>走查点与巡查样线</h2>
+  <label>地图操作 <select data-mode>
+      <option>走查点</option>
+      <option>起降点</option>
+      <option>样线点</option>
+    </select>
+  </label>
+  <div data-map></div>
+  <div class="maptools">
+    <button type="button" data-add>手工添加</button>
+    <button type="button" data-undo>撤销最后一点</button>
+  </div>
+  <div data-rows></div>
+  <label>
+    <input type="checkbox" data-use-scope> 指定区内执行边界</label>
+  <div data-scope hidden></div>
+  <div data-survey></div>
+</template>
+
+<template id="transect-controls">
+  <h3>生成往返调查样线</h3>
+  <div class="filters">
+    <label>间距（米）<input data-spacing type="number" min="10" max="10000" value="120">
+    </label>
+    <label>航向（度）<input data-heading type="number" min="0" max="179" value="0">
+    </label>
+    <label>
+      <input data-opt type="checkbox" checked> 比较18个方向，选最短样线</label>
+    <button type="button">生成样线</button>
+  </div>
+  <output>
+  </output>
+</template>
+
+<template id="survey-point">
+  <div class="pointRow" data-index="{{i}}">
+    <label>名称<input data-key="name" value="{{name}}">
+    </label>{{items}}<label>
+      <input data-key="required" type="checkbox" {{required}}>必到</label>
+    <label>说明<input data-key="note" value="{{note}}">
+    </label>
+  </div>
+</template>
+
+<template id="point-type-option">
+  <label>{{items}}<input data-key="{{k}}" type="number" step="any" value="{{p}}">
+  </label>
+</template>
+
+<template id="flight-point">
+  <div class="pointRow" data-route="{{i}}">{{name}} {{items}}</div>
+</template>
+
+<template id="flight-point-type-option">
+  <label>{{items}}<input type="number" step="any" data-coordinate="{{k}}" value="{{xy}}">
+  </label>
+</template>

@@ -10,18 +10,13 @@ public class Workflows {
   final Accounts users;
   final Fieldwork field;
 
-  Workflows(Store st, Accounts users, Fieldwork field) {
+  private final ExpertCases expertCases;
+
+  Workflows(Store st, Accounts users, Fieldwork field, ExpertCases expertCases) {
+    this.expertCases = expertCases;
     this.st = st;
     this.users = users;
     this.field = field;
-  }
-
-  Item countSource(Item observation) {
-    Long identifyId = observation.getDetails().id("identifyId");
-    if (identifyId == null) return null;
-    Item source = st.mapper().one(identifyId);
-    return source != null && "identify".equals(source.kind) && "无人机目标计数".equals(source.category)
-        ? source : null;
   }
 
   @Transactional
@@ -491,85 +486,6 @@ public class Workflows {
       st.state(a, r, r.state, why);
       return r;
     }
-    if (!Set.of("question", "review").contains(r.kind)) throw Problem.bad("无此状态操作");
-    boolean review = r.kind.equals("review");
-    switch (cmd) {
-      case "assign" -> {
-        a.require("ADMIN", "SUPER");
-        st.audit().actingAs(a, "ADMIN");
-        st.expect(r, "待分配");
-        Actor e = users.get(v.requireId("assigneeId"));
-        Problem.check(e.is("EXPERT", "SUPER"), "须指定已认证专家");
-        r.assigneeId = e.id();
-        st.state(a, r, "待接收", "已分派");
-      }
-      case "accept", "reject" -> {
-        st.expert(a, r);
-        st.expect(r, "待接收");
-        if (cmd.equals("reject")) {
-          r.assigneeId = null;
-          reason = v.need("reason", 800);
-        }
-        st.state(a, r, cmd.equals("accept") ? "处理中" : "待分配", reason);
-      }
-      case "more", "answer" -> {
-        st.expert(a, r);
-        st.expect(r, "处理中");
-        reason = v.need("reason", 1200);
-        String next = cmd.equals("more") ? "待补充" : "已答复";
-        st.reply(a, r, next, reason, file);
-        if (review && cmd.equals("answer")) {
-          String verdict = v.need("verdict", 20);
-          Problem.check(Set.of("确认", "暂不能确定").contains(verdict), "无效鉴定结论");
-          Item ob = st.locked(r.parentId);
-          Values d = ob.getDetails();
-          d.put("conclusion", reason);
-          d.put("verdict", verdict);
-          d.put("expert", a.name());
-          r.uniqueKey = null;
-          Item count = countSource(ob);
-          if (verdict.equals("确认") && count != null) {
-            Problem.check(!v.str("reviewedCount").isBlank(), "请填写专家核定数量");
-            int quantity = v.integer("reviewedCount", -1, 0, 100000);
-            d.put("reviewedCount", quantity);
-            Values reviewDetails = r.getDetails();
-            reviewDetails.put("reviewedCount", quantity);
-            r.details(reviewDetails);
-          } else if (verdict.equals("确认")) {
-            ob.speciesId = v.requireId("speciesId");
-            st.raw(ob.speciesId, "species");
-            ob.publicView = d.flag("publicRequested") && ob.taskId == null;
-            st.db()
-                .update(
-                    "update item set species_id=?,public_view=? where kind='sample' and parent_id=?"
-                        + " and not deleted",
-                    ob.speciesId,
-                    ob.publicView,
-                    ob.id);
-          }
-          ob.details(d);
-          st.state(a, ob, verdict.equals("确认") && ob.taskId == null ? "已通过" : ob.state, reason);
-        }
-        st.state(a, r, next, reason);
-      }
-      case "supplement" -> {
-        st.own(a, r);
-        st.expect(r, "待补充");
-        st.reply(a, r, "补充材料", v.need("reason", 1200), file);
-        st.state(a, r, "处理中", "已补充");
-      }
-      case "close" -> {
-        st.own(a, r);
-        st.expect(r, "已答复");
-        r.publicView = !review && v.flag("public");
-        st.state(a, r, "已关闭", "提问人确认");
-      }
-      default -> throw Problem.bad("无此操作");
-    }
-    st.notify(
-        a.id() == r.ownerId || cmd.equals("assign") ? r.assigneeId : r.ownerId,
-        r,
-        r.title + " · " + r.state);
-    return r;
+    return expertCases.transition(a, r, cmd, v, reason, file);
   }
 }

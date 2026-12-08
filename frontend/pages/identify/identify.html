@@ -1,0 +1,113 @@
+<!-- 识图 #identify/image 与知音 #identify/audio。GET /api/demo/identify 提供游客示例；POST /api/create/identify → RecognitionController.identify → Knowledge.identify。 -->
+
+<template id="recognition">
+  <div class="service-page">
+    <header class="service-title">
+      <div>
+        <span class="module-label">{{icon}}{{serviceLabel}}</span>
+        <h1>{{title}}</h1>
+      </div>
+      <div class="actions">{{birdAtlasLink}}{{historyLink}}</div>
+    </header>
+    {{modeTabs}}
+    <form id="recognize" action="/api/create/identify" method="post" class="recognize-form">
+      <div class="recognition-grid">
+        <section class="material-card">
+          <header class="card-title">
+            <h2>{{mediaLabel}}</h2>
+            <span id="media-type">
+            </span>
+          </header>
+          <div id="preview"></div>
+          <div id="media-caption"></div>
+          {{samplePicker}}
+          {{enginePicker}}
+          <div class="material-buttons">{{uploadButton}}<button type="submit" class="primary" id="startRecognition">{{submitLabel}} →</button>
+          </div>
+          {{audioTools}}
+        </section>
+        <section class="result-card" aria-label="识别结果">
+          <header class="card-title">
+            <h2>{{resultsHeading}}</h2>
+          </header>
+          <div class="result-body" id="recognition-result" aria-live="polite"></div>
+          <div class="result-actions" id="result-actions"></div>
+        </section>
+      </div>
+      {{recognitionSettings}}
+    </form>
+  </div>
+</template>
+
+<template id="mode-tabs">
+  <nav class="mode-tabs" aria-label="图像任务类型">{{modes}}</nav>
+</template>
+
+<template id="mode-tab">
+  <a href="{{url}}" {{currentPageAttribute}}>{{label}}</a>
+</template>
+
+<template id="sample-picker">
+  <div class="sample-choice">
+    <label for="example">馆藏样本</label>
+    <select id="example">
+      <option value="">自行上传</option>{{options}}</select>
+  </div>
+  <div id="upload"></div>
+</template>
+
+<template id="engine-picker">
+  <label class="engine-choice">识别方式<select name="engine">{{recognitionEngines}}</select>
+  </label>
+</template>
+
+<template id="upload-button">
+  <button type="button" data-pick>{{fileIcon}}{{uploadLabel}}</button>
+</template>
+
+<template id="audio-tools">
+  <div data-audio-tools></div>
+</template>
+
+<template id="recognition-settings">
+  <details class="recognition-settings">
+    <summary>识别设置与历史结果</summary>
+    <label hidden><input type="checkbox" name="testFailure">模拟一次接口超时</label>
+    <div data-comparison></div>
+  </details>
+</template>
+
+<template id="sample-option">
+  <option value="{{assetId}}">{{title}} · #{{assetId}}</option>
+</template>
+
+<template id="detected-box">
+  <i style="left:{{left}}%;top:{{top}}%;width:{{width}}%;height:{{height}}%">
+    <span>{{boxNumber}}</span>
+  </i>
+</template>
+
+<template id="empty-preview">
+  <div class="empty-media">{{icon}}
+    <p>{{hint}}</p>
+  </div>
+</template>
+
+<template id="image-preview">
+  <figure class="specimen-stage">
+    <div>
+      <img alt="{{title}}" src="/api/file/{{active}}">
+      <span class="count-overlay">
+      </span>
+    </div>
+  </figure>
+</template>
+
+<template id="file-details">
+  <div class="media-name">{{title}}</div>
+  <small>{{filename}}{{bytes}}</small>{{credit}}
+</template>
+
+<template id="file-attribution">
+  <small class="media-credit">{{credit}} {{ext}}</small>
+</template>

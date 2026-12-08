@@ -1,0 +1,36 @@
+<!-- 新建与编辑共用外框。具体字段在各业务的 forms/ 目录，record-editor.js 按记录类型选表单，向 /api/create/{kind} 或 /api/edit/{id} 提交。 -->
+
+<template id="record-form">
+  {{heading}}
+  <section class="formbox">
+    <form id="editform">
+      <div class="formgrid">{{formFields}}</div>
+      <div id="spatial"></div>
+      <div id="upload"></div>
+      <div class="actions">
+        <button type="submit" class="primary">{{saveLabel}}</button>
+        <button type="button" id="cancel">返回</button>
+      </div>
+    </form>
+  </section>
+</template>
+
+<template id="project-members">
+  <legend>项目作业人员</legend>{{workers}}
+</template>
+
+<template id="worker-checkbox">
+  <label>
+    <input type="checkbox" data-member="{{id}}" {{memberIds}}> {{name}}</label>
+</template>
+
+<template id="location-controls">
+  <h2>现场定位</h2>
+  <div data-map></div>
+  <div class="maptools">
+    <button type="button" id="getfix">获取 / 刷新 GPS</button>
+    <span class="meta" id="fixinfo">手工补位须说明原因</span>
+  </div>
+  <output id="pointdistance" aria-live="polite">
+  </output>
+</template>

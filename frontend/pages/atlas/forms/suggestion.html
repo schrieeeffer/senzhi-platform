@@ -1,0 +1,12 @@
+<!-- 图鉴修订建议表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
+
+<template id="fields">
+  <label class="field">
+    <span>物种编号</span>
+    <input type="text" name="speciesId" required>
+  </label>
+  <label class="field wide">
+    <span>修改建议及依据</span>
+    <textarea name="body" required></textarea>
+  </label>
+</template>

@@ -1,0 +1,14 @@
+<!-- 与 zone-overlap.js 配合使用。 -->
+
+<template id="overlap-confirmation">
+  <p>拟保存的边界与以下分区有共同面积。</p>
+  <ul>{{zones}}</ul>
+  <div class="actions">
+    <button type="button" data-back>返回调整</button>
+    <button class="primary" type="button" data-confirm>确认重叠并保存</button>
+  </div>
+</template>
+
+<template id="overlapping-zone">
+  <li>{{s}}</li>
+</template>

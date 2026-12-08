@@ -1,0 +1,20 @@
+<!-- 服务设置表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
+
+<template id="fields">
+  <label class="field">
+    <span>服务配置名称</span>
+    <input type="text" name="title" required>
+  </label>
+  <label class="field wide">
+    <span>服务说明</span>
+    <textarea name="body" required></textarea>
+  </label>
+  <label class="field">
+    <span>启用本地识图 / 知音</span>
+    <input type="checkbox" name="identifyEnabled">
+  </label>
+  <label class="field">
+    <span>启用离线知识检索</span>
+    <input type="checkbox" name="chatEnabled">
+  </label>
+</template>

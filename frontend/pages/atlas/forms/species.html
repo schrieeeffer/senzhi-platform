@@ -1,0 +1,40 @@
+<!-- 物种档案表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
+
+<template id="fields">
+  <label class="field">
+    <span>中文名</span>
+    <input type="text" name="title" required>
+  </label>
+  <label class="field">
+    <span>学名</span>
+    <input type="text" name="latin" required>
+  </label>
+  <label class="field">
+    <span>属节点编号</span>
+    <input type="text" name="parentId" required>
+  </label>
+  <label class="field">
+    <span>类别</span>
+    <select name="category" required>
+      <option value="">请选择</option>
+      <option value="动物">动物</option>
+      <option value="植物">植物</option>
+    </select>
+  </label>
+  <label class="field">
+    <span>生境</span>
+    <input type="text" name="habitat" required>
+  </label>
+  <label class="field wide">
+    <span>形态特征</span>
+    <textarea name="traits" required></textarea>
+  </label>
+  <label class="field">
+    <span>来源</span>
+    <input type="text" name="source" required>
+  </label>
+  <label class="field wide">
+    <span>简介</span>
+    <textarea name="body" required></textarea>
+  </label>
+</template>

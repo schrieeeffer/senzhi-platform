@@ -1,0 +1,74 @@
+<!-- 社区 #community。GET /api/community/posts → CommunityController.feed；rows 是帖子，total 是符合筛选条件的篇数。 -->
+
+<template id="feed">
+  <div class="forum" data-source="{{sourceUrl}}">
+    <header class="forum-header">
+      <h1>观察社区</h1>
+      {{publishLink}}
+    </header>
+    <nav class="forum-tabs" aria-label="社区栏目">{{tabs}}</nav>
+    <div class="forum-grid">
+      <section class="forum-feed">
+        <div class="forum-filters">
+          <div class="forum-pills">{{categoryTabs}}</div>
+          <select aria-label="帖子排序" data-sort>
+            <option value="latest">最新发布</option>
+            <option value="popular">热门讨论</option>
+          </select>
+        </div>
+        {{searchSummary}}
+        <div id="community-list"></div>
+      </section>
+      <aside class="forum-aside">
+        <form class="forum-search" role="search">{{searchIcon}}<input aria-label="搜索帖子" maxlength="120" name="q" value="{{searchQuery}}" placeholder="搜索帖子或作者">
+          <button>搜索</button>
+        </form>
+        <section>
+          <h2>讨论主题</h2>
+          {{categories}}
+        </section>
+        {{popularPosts}}
+        {{moderationLinks}}
+      </aside>
+    </div>
+  </div>
+</template>
+
+<template id="scope-tab">
+  <a href="{{url}}" {{s}}>{{l}}</a>
+</template>
+
+<template id="category-tab">
+  <a href="{{link}}" {{activeAttribute}}>{{categoryLabel}}</a>
+</template>
+
+<template id="search-summary">
+  <p class="forum-summary">“{{q}}” · {{total}} 篇 {{ref}}</p>
+</template>
+
+<template id="topic-link">
+  <a class="topic-link" href="{{link}}">
+    <span>{{t}}</span>
+    <small>{{counts}} 篇</small>
+  </a>
+</template>
+
+<template id="popular-posts">
+  <section>
+    <h2>热门讨论</h2>
+    {{rows}}
+  </section>
+</template>
+
+<template id="popular-post">
+  <a class="hot-thread" href="{{postLink}}">
+    <b>{{title}}</b>
+    <small>{{author}} · {{likes}} 赞 · {{comments}} 条讨论</small>
+  </a>
+</template>
+
+<template id="moderation-links">
+  <section>
+    <h2>内容管理</h2>
+    {{postManagement}} · {{commentManagement}}</section>
+</template>

@@ -1,0 +1,136 @@
+<!-- 自然问答 #chat。POST /api/create/message → ChatController.ask → Knowledge.ask；GET /api/chat/history 读取会话列表。 -->
+
+<template id="conversation">
+  <div class="chat-studio">
+    <aside class="chat-history" aria-label="我的对话">
+      <div class="history-top">
+        <button type="button" data-new class="primary">＋ 新建对话</button>
+        <button type="button" class="history-close" aria-label="关闭会话列表">×</button>
+      </div>
+      {{historySearch}}
+      <div class="history-title">
+        <h2>最近对话</h2>
+        <span data-total>
+        </span>
+      </div>
+      <div class="history-list" data-history></div>
+      <div class="history-pages" data-history-pages></div>
+      {{manageHistoryLink}}
+    </aside>
+    <section class="chat-main">
+      <header class="chat-toolbar">
+        <div>
+          <button type="button" class="history-toggle" aria-expanded="false">☰ 会话</button>
+          <h1>知道 · 自然问答</h1>
+        </div>
+        <label>模型 <select data-engine aria-label="问答模型">{{modelOptions}}</select>
+        </label>
+      </header>
+      <div class="chat-stream" aria-label="对话内容">
+        <div class="chat-log" role="log"></div>
+      </div>
+      <form id="chat-composer" action="/api/create/message" method="post">
+        <div class="chat-input-box">
+          <div data-photo hidden>
+            <label>照片类别 <select name="imageGroup">
+                <option value="auto">自动判断</option>
+                <option>动物</option>
+                <option>植物</option>
+              </select>
+            </label>
+            <div id="chatphoto"></div>
+          </div>
+          <textarea name="question" rows="2" maxlength="2200" aria-label="你的问题" placeholder="描述你观察到的物种、特征，或询问野外记录方法…">
+          </textarea>
+          <div class="composer-tools">
+            <div>
+              <label class="retrieval-switch">
+                <input type="checkbox" data-retrieval>
+                <span>
+                </span>调用知识检索</label>{{attachmentButton}}</div>
+            <div>
+              <small class="key-hint">Enter 发送 · Shift + Enter 换行</small>
+              <button type="submit" class="send-message primary" aria-label="发送问题">↑</button>
+            </div>
+          </div>
+        </div>
+        <p class="chat-status" role="status"></p>
+      </form>
+    </section>
+  </div>
+</template>
+
+<template id="history-search">
+  <label class="history-search">{{searchIcon}}<input type="search" maxlength="200" aria-label="搜索对话名称" placeholder="搜索对话名称">
+  </label>
+</template>
+
+<template id="model-options">
+  <option value="model">生成模型 · {{modelLabel}}{{textAvailable}}</option>
+  <option value="retrieve">仅检索图鉴与指南</option>
+</template>
+
+<template id="guest-model-option">
+  <option value="demo">公开图鉴</option>
+</template>
+
+<template id="attach-photo">
+  <button type="button" class="attach-photo" aria-label="附加观察照片">{{cameraIcon}}<span>附图</span>
+  </button>
+</template>
+
+<template id="message">
+  <article class="chat-message {{senderClass}}">
+    <div class="message-by">{{senderLabel}}<time>{{createdAt}}</time>
+    </div>
+    <div class="chat-bubble">{{body}}{{attachment}}</div>
+    {{answerSources}}
+  </article>
+</template>
+
+<template id="attached-photo">
+  <img alt="随问题提交的照片" src="/api/file/{{assetId}}">
+</template>
+
+<template id="answer-sources">
+  <div class="answer-evidence">
+    <span>{{mode}}{{model}}</span>{{citations}}{{expertLink}}</div>
+  {{reasoningTools}}
+</template>
+
+<template id="guest-history">
+  <p>登录后查看问答记录。</p>
+</template>
+
+<template id="history-link">
+  <a class="history-row{{activeClass}}" href="{{url}}">
+    <strong>{{title}}</strong>
+    <small>{{last_at}} · {{messages}} 条消息</small>
+  </a>
+</template>
+
+<template id="empty-history">
+  <p>{{value}}</p>
+</template>
+
+<template id="welcome">
+  <div class="chat-welcome">{{leafIcon}}
+    <h2>知道自然问答</h2>
+    <p>你想了解哪种野生动植物？</p>
+    <div class="prompt-grid">{{prompts}}</div>
+  </div>
+</template>
+
+<template id="suggested-question">
+  <button type="button" data-prompt="{{promptIndex}}">{{title}}<span aria-hidden="true">↗</span>
+  </button>
+</template>
+
+<template id="continue-after-login">
+  <div class="guest-chat-links">{{ref}}</div>
+</template>
+
+<template id="pending-answer">
+  {{message}}
+  <p>{{leafIcon}} 知道正在{{value}}…</p>
+</template>

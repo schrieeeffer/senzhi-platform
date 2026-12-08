@@ -1,0 +1,23 @@
+<!-- 图鉴分类目录。GET /api/directory、/api/directory/{id}/path → AtlasController → Directory；节点来自 directory_entry。 -->
+
+<template id="taxonomy-sidebar">
+  <div class="atlas">
+    <aside class="taxonomy" id="taxonomy">
+      <div class="sectionhead">
+        <h2>分类目录</h2>
+        <button type="button" class="mobileOnly" data-close-tree>关闭</button>
+      </div>
+      <form class="treeSearch">
+        <input name="q" aria-label="搜索分类名称或学名" placeholder="名称或学名">
+        <button>{{searchIcon}}</button>
+      </form>
+      <div id="nodes"></div>
+    </aside>
+    <section class="atlas-results">
+      <button class="mobileOnly" id="opentree">{{treeIcon}} 分类目录</button>{{content}}</section>
+  </div>
+</template>
+
+<template id="empty-branch">
+  <small>没有下级节点或匹配名称</small>
+</template>

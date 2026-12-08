@@ -1,10 +1,112 @@
-// 每个业务的 HTML 片段保存在 pages/ 对应的文件中。
+// 模板键就是相对 frontend/ 的真实文件路径和 <template id>。
+const templateFiles = {
+  account: ["pages/account/account.html"],
+  admin: [
+    "pages/admin/account-audit.html",
+    "pages/admin/overview-samples.html",
+    "pages/admin/overview.html",
+  ],
+  atlas: [
+    "components/text-section.html",
+    "pages/atlas/bird-recordings.html",
+    "pages/atlas/species-list.html",
+    "pages/atlas/species-network.html",
+    "pages/atlas/species-profile.html",
+    "pages/atlas/taxonomy-tree.html",
+  ],
+  chat: ["pages/chat/answer-sources.html", "pages/chat/chat.html"],
+  community: [
+    "pages/community/cards.html",
+    "pages/community/compose.html",
+    "pages/community/credit.html",
+    "pages/community/discussion.html",
+    "pages/community/feed.html",
+    "pages/community/observation-picker.html",
+    "pages/community/thread.html",
+  ],
+  editor: [
+    "pages/editor/record-editor.html",
+    "pages/field/point-designer.html",
+    "pages/field/zone-overlap.html",
+  ],
+  field: [
+    "pages/field/area-layers.html",
+    "pages/field/map-controls.html",
+    "pages/field/offline-collection.html",
+    "pages/field/survey-map.html",
+    "pages/field/survey-results.html",
+  ],
+  home: ["pages/home/home.html"],
+  identify: [
+    "pages/expert/request-review.html",
+    "pages/identify/audio-preview.html",
+    "pages/identify/audio-tools.html",
+    "pages/identify/batch-results.html",
+    "pages/identify/count-editor.html",
+    "pages/identify/identify.html",
+    "pages/identify/individuals.html",
+    "pages/identify/result-card.html",
+  ],
+  records: [
+    "pages/expert/review-decision.html",
+    "pages/records/list-filters.html",
+    "pages/records/public-resources.html",
+    "pages/records/record-detail.html",
+    "pages/records/record-list.html",
+  ],
+  shared: [
+    "components/file-upload.html",
+    "components/model-options.html",
+    "components/pagination.html",
+    "components/record-table.html",
+    "components/ui-elements.html",
+    "layout/navigation.html",
+    "layout/route-error.html",
+    "pages/observations/observation-list.html",
+  ],
+};
+
 const templates = new Map();
 const loading = new Map();
 
-async function loadGroup(group) {
-  const response = await fetch(new URL(`./pages/${group}.html`, import.meta.url));
-  if (!response.ok) throw Error("无法读取页面模板：" + group);
+const voidElements = new Set([
+  "area",
+  "base",
+  "br",
+  "col",
+  "embed",
+  "hr",
+  "img",
+  "input",
+  "link",
+  "meta",
+  "param",
+  "source",
+  "track",
+  "wbr",
+]);
+
+// 一个片段可能输出多块并列内容。给各根元素标出文件位置；嵌入的子模板保留自己的位置。
+function markViewRoots(markup, key) {
+  let depth = 0;
+  const tags = /<!--[\s\S]*?-->|<\/?([a-z][\w:-]*)\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/gi;
+  return markup.replace(tags, (tag, element) => {
+    if (!element) return tag;
+    if (tag.startsWith("</")) {
+      depth = Math.max(0, depth - 1);
+      return tag;
+    }
+    const root = depth === 0;
+    if (!voidElements.has(element.toLowerCase()) && !tag.endsWith("/>")) depth++;
+    return root
+      ? tag.replace("<" + element, "<" + element + ' data-view="frontend/' + key + '"')
+      : tag;
+  });
+}
+
+async function readTemplateFile(file) {
+  const response = await fetch(new URL(file, import.meta.url));
+  if (!response.ok) throw Error("无法读取页面模板：" + file);
   const source = await response.text();
   // 保留表格行、下拉选项和属性的原始 HTML，绑定数据后由所在页面一次解析。
   const blocks = source.matchAll(
@@ -12,32 +114,33 @@ async function loadGroup(group) {
   );
   let count = 0;
   for (const [, name, markup] of blocks) {
+    const key = file + "#" + name;
     templates.set(
-      group + "/" + name,
-      markup
+      key,
+      markViewRoots(markup, key)
         .replace(/^\s*\r?\n|\r?\n\s*$/g, "")
         .replace(/>\r?\n[ \t]*</g, "><"),
     );
     count++;
   }
-  if (!count) throw Error("页面模板为空：" + group);
+  if (!count) throw Error("页面模板为空：" + file);
+}
+
+export function loadTemplateFile(file) {
+  if (!loading.has(file)) {
+    loading.set(
+      file,
+      readTemplateFile(file).catch((error) => {
+        loading.delete(file);
+        throw error;
+      }),
+    );
+  }
+  return loading.get(file);
 }
 
 export function loadTemplates(...groups) {
-  return Promise.all(
-    groups.map((group) => {
-      if (!loading.has(group)) {
-        loading.set(
-          group,
-          loadGroup(group).catch((error) => {
-            loading.delete(group);
-            throw error;
-          }),
-        );
-      }
-      return loading.get(group);
-    }),
-  );
+  return Promise.all(groups.flatMap((group) => templateFiles[group]).map(loadTemplateFile));
 }
 
 // 插入的文字和属性由调用处的 html() 转义；列表和按钮可使用已经渲染好的 HTML。

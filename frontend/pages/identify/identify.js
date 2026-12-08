@@ -1,0 +1,288 @@
+import { apiGet, apiPost } from "../../api.js";
+import { uploader } from "../../components/file-upload.js";
+import { recognitionEngines } from "../../components/model-options.js";
+import { requestReview } from "../expert/request-review.js";
+import { audioPreview } from "./audio-preview.js";
+import { recognitionTools } from "./audio-tools.js";
+import { batchResults } from "./batch-results.js";
+import { resultCard } from "./result-card.js";
+import { renderTemplate } from "../../templates.js";
+import * as U from "../../ui.js";
+import { html as h } from "../../ui.js";
+
+const modes = [
+  ["动物识别", "动物识别"],
+  ["植物识别", "植物识别"],
+  ["动物个体比对", "个体比对"],
+  ["无人机目标计数", "无人机计数"],
+];
+
+export async function identify(type, routeParams, renderId) {
+  const audio = type === "audio",
+    signed = Boolean(U.who.id),
+    mode = audio
+      ? "声音辨识"
+      : modes.some((x) => x[0] === routeParams.category)
+        ? routeParams.category
+        : "植物识别";
+  const [choices, models, previewData] = await Promise.all([
+    signed ? U.choices() : null,
+    signed ? apiGet("/api/ai/models") : {},
+    apiGet(
+      "/api/demo/identify?type=" +
+        (audio ? "audio" : "image") +
+        "&category=" +
+        encodeURIComponent(mode),
+    ).catch(() => null),
+  ]);
+  if (renderId !== U.epoch) return;
+  const samples = (choices?.examples || []).filter(
+    (s) => s.category === (audio ? "音频" : "图像"),
+  );
+  const initial = Number(routeParams.assetId || previewData?.sample?.asset_id || 0);
+  const title = audio ? "声音上传与辨识" : "图像识别与观察记录",
+    route = "identify/" + (audio ? "audio" : "image");
+  const options = samples
+    .map((x) =>
+      renderTemplate("pages/identify/identify.html#sample-option", {
+        assetId: Number(x.asset_id),
+        title: h(x.title),
+      }),
+    )
+    .join("");
+  U.setRoot(
+    renderTemplate("pages/identify/identify.html#recognition", {
+      icon: U.icon(audio ? "sound" : "camera"),
+      serviceLabel: audio ? "知音" : "识图",
+      title,
+      birdAtlasLink: audio
+        ? U.ref(U.url("atlas", { coverage: "audio" }), "浏览鸟声图鉴", "btn quiet")
+        : "",
+      historyLink: U.ref(
+        signed ? "#list/identify?mine=true" : U.url("login", { next: route }),
+        signed ? "我的识别历史" : "登录并保存记录",
+        "btn quiet",
+      ),
+      modeTabs: audio
+        ? ""
+        : renderTemplate("pages/identify/identify.html#mode-tabs", {
+            modes: modes
+              .map((m) =>
+                renderTemplate("pages/identify/identify.html#mode-tab", {
+                  url: h(U.url(route, { category: m[0] })),
+                  currentPageAttribute: mode === m[0] ? 'aria-current="page"' : "",
+                  label: h(m[1]),
+                }),
+              )
+              .join(""),
+          }),
+      mediaLabel: audio ? "音频素材" : "影像素材",
+      samplePicker: signed
+        ? renderTemplate("pages/identify/identify.html#sample-picker", { options })
+        : "",
+      enginePicker: signed
+        ? renderTemplate("pages/identify/identify.html#engine-picker", {
+            recognitionEngines: recognitionEngines(mode, models),
+          })
+        : "",
+      uploadButton: signed
+        ? renderTemplate("pages/identify/identify.html#upload-button", {
+            fileIcon: U.icon("file"),
+            uploadLabel: audio ? "选择音频" : "重新上传",
+          })
+        : "",
+      submitLabel: audio ? "开始辨识" : "开始识别",
+      audioTools:
+        signed && audio ? renderTemplate("pages/identify/identify.html#audio-tools") : "",
+      resultsHeading: audio ? "辨识结果" : "识别结果",
+      recognitionSettings: signed
+        ? renderTemplate("pages/identify/identify.html#recognition-settings")
+        : "",
+    }),
+  );
+  const form = document.querySelector("#recognize"),
+    preview = form.querySelector("#preview"),
+    result = form.querySelector("#recognition-result"),
+    actions = form.querySelector("#result-actions"),
+    caption = form.querySelector("#media-caption"),
+    engine = form.elements.engine,
+    example = form.querySelector("#example");
+  let active = 0,
+    ids = [],
+    names = new Map(),
+    current = null,
+    readonlyPreview = false,
+    busy = false,
+    uploaderControl,
+    generation = 0;
+  function metadata(id) {
+    return (
+      samples.find((s) => s.asset_id === id) ||
+      (previewData?.sample?.asset_id === id ? previewData.sample : null)
+    );
+  }
+  function display(row, previewOnly = false) {
+    current = row;
+    readonlyPreview = previewOnly;
+    result.innerHTML = resultCard(row, previewOnly, audio);
+    actions.textContent = "";
+    const target = row?.speciesId;
+    if (target)
+      actions.insertAdjacentHTML(
+        "beforeend",
+        U.ref("#item/" + Number(target), "物种档案", "btn"),
+      );
+    if (row?.state === "成功") {
+      for (const [label, action] of [
+        [audio ? "保存声音观察" : "保存观察", "save"],
+        [audio ? "请专家复核" : "专家求证", "review"],
+      ]) {
+        actions.append(
+          U.btn(
+            label,
+            async () => {
+              if (!signed) {
+                U.go("login", {
+                  next:
+                    U.route().path + (audio ? "" : "?category=" + encodeURIComponent(mode)),
+                });
+                return;
+              }
+              const completed = readonlyPreview ? await run() : current;
+              if (!completed || completed.state !== "成功") return;
+              if (action === "save")
+                U.go("new/observation", {
+                  identifyId: completed.id,
+                  title: (completed.details.candidates?.[0]?.name || mode) + "观察",
+                });
+              else requestReview(completed, choices.experts);
+            },
+            action === "save" ? "primary" : "",
+          ),
+        );
+      }
+    }
+    if (row?.id)
+      actions.insertAdjacentHTML(
+        "beforeend",
+        U.ref(
+          U.url("item/" + row.id, { space: "portal" }),
+          row.details.count != null ? "查看记录与校正计数" : "任务详情",
+          "result-link",
+        ),
+      );
+    const retry = result.querySelector("[data-run]");
+    if (retry) retry.onclick = () => U.safe(run);
+    const overlay = preview.querySelector(".count-overlay");
+    if (overlay)
+      overlay.innerHTML = (row?.details?.boxes || [])
+        .map((box, i) =>
+          renderTemplate("pages/identify/identify.html#detected-box", {
+            left: box[0] * 100,
+            top: box[1] * 100,
+            width: box[2] * 100,
+            height: box[3] * 100,
+            boxNumber: String(i + 1),
+          }),
+        )
+        .join("");
+  }
+  function material(list, fileNames) {
+    generation++;
+    ids = list;
+    names = fileNames || new Map();
+    active = ids[ids.length - 1] || 0;
+    const info = metadata(active),
+      filename = names.get(active) || info?.filename || "";
+    form.querySelector("#media-type").textContent = active
+      ? info?.mime?.split("/")[1]?.toUpperCase() || (audio ? "音频" : "影像")
+      : "";
+    if (!active)
+      preview.innerHTML = renderTemplate("pages/identify/identify.html#empty-preview", {
+        icon: U.icon(audio ? "sound" : "camera"),
+        hint: h("选择馆藏样本或上传自己的文件"),
+      });
+    else if (audio) audioPreview(preview, active);
+    else
+      preview.innerHTML = renderTemplate("pages/identify/identify.html#image-preview", {
+        title: h(info?.title || filename || "待识别影像"),
+        active,
+      });
+    caption.innerHTML = active
+      ? renderTemplate("pages/identify/identify.html#file-details", {
+          title: h(info?.title || filename || "已选文件"),
+          filename: h(info?.filename || filename || "附件 #" + active),
+          bytes: info?.bytes ? " · " + (info.bytes / 1024).toFixed(0) + " KB" : "",
+          credit: info?.credit
+            ? renderTemplate("pages/identify/identify.html#file-attribution", {
+                credit: U.html(info.credit),
+                ext: U.ext(info.source_url, "素材出处"),
+              })
+            : "",
+        })
+      : "";
+    if (example) example.value = info ? String(active) : "";
+    const showPreview =
+      previewData?.sample?.asset_id === active && (!signed || engine?.value === "demo");
+    display(showPreview ? previewData.result : null, showPreview);
+  }
+  async function run() {
+    if (!signed) {
+      if (!previewData?.result) throw Error("暂无可预览的馆藏样本");
+      display(previewData.result, true);
+      return previewData.result;
+    }
+    if (busy) return null;
+    const files = uploaderControl.get();
+    if (!files.length) throw Error("请选择馆藏样本或上传文件");
+    busy = true;
+    const revision = generation,
+      rows = [],
+      submit = form.querySelector("[type=submit]"),
+      label = submit.textContent;
+    submit.disabled = true;
+    submit.textContent = audio ? "正在辨识…" : "正在识别…";
+    try {
+      for (const assetId of files) {
+        rows.push(
+          await apiPost(form.getAttribute("action"), {
+            category: mode,
+            engine: engine.value,
+            testFailure: engine.value === "demo" && form.elements.testFailure.checked,
+            assetId,
+          }),
+        );
+      }
+    } finally {
+      if (form.isConnected && revision === generation && rows.length) {
+        display(rows[rows.length - 1]);
+        if (files.length > 1) batchResults(form, rows);
+      }
+      busy = false;
+      submit.disabled = false;
+      submit.textContent = label;
+    }
+    return rows[rows.length - 1];
+  }
+  if (signed) {
+    uploaderControl = uploader(form.querySelector("#upload"), {
+      compact: true,
+      multiple: true,
+      onFiles: material,
+      accept: audio ? "audio/wav,audio/mpeg" : "image/jpeg,image/png",
+    });
+    uploaderControl.set(initial, metadata(initial)?.filename);
+    example.onchange = () =>
+      uploaderControl.set(example.value, metadata(+example.value)?.filename);
+    form.querySelector("[data-pick]").onclick = uploaderControl.choose;
+    function configureEngine() {
+      form.elements.testFailure.closest("label").hidden = engine.value !== "demo";
+      form.elements.testFailure.checked = false;
+      material(ids, names);
+    }
+    engine.onchange = configureEngine;
+    configureEngine();
+    recognitionTools(form, audio, uploaderControl);
+  } else material(initial ? [initial] : []);
+  U.submit(form, run);
+}

@@ -1,0 +1,193 @@
+<!-- 图鉴档案 #item/{id}。GET /api/item/{id} → RecordController.detail → SpeciesProfileQuery；profiles 和 introduction 供档案展示，资料摘录从 /api/species/{id}/references 分页读取。 -->
+
+<template id="profile">
+  <article class="detail" data-source="/api/item/{{speciesId}}">
+    <div class="crumb">{{taxonomyPath}}</div>
+    <div class="profilebox">
+      <div>
+        <div class="tagrow">
+          <span class="tag">{{category}}</span>
+        </div>
+        <h1>{{title}}</h1>
+        <em class="latin">{{latin}}</em>
+        <p>{{authority}}</p>
+      </div>
+      {{coverPhoto}}
+    </div>
+    <div class="actions" id="speciesactions"></div>
+    {{birdRecordings}}
+    {{seasonalEvidence}}
+
+    <section class="section speciesFact" data-field="summary">
+      <h2>物种介绍</h2>
+      {{introduction}}
+    </section>
+    <section class="section speciesFact" data-field="habitat">
+      <h2>生境</h2>
+      {{habitat}}
+    </section>
+    <section class="section speciesFact" data-field="morphology">
+      <h2>形态特征</h2>
+      {{morphology}}
+    </section>
+    {{voucherRecords}}
+    {{classificationDetails}}
+
+    <section class="section">
+      <h2>样本与观察</h2>
+      {{emptySamples}}
+      <div class="actions">
+        {{imageSamplesLink}}
+        {{audioSamplesLink}}
+        {{observationsLink}}
+      </div>
+      <div class="samplegrid">{{sampleCards}}</div>
+    </section>
+    <section class="section">
+      <h2>知识关系图</h2>
+      <div id="species-network"></div>
+    </section>
+  </article>
+  <section class="panel">
+    <h2>关联资料</h2>
+    <form id="refq" class="filters">
+      <input name="q" value="{{referenceQuery}}" placeholder="检索本物种资料">
+      <button>查询</button>
+    </form>
+    <div id="refs"></div>
+  </section>
+</template>
+
+<template id="cover">
+  <figure class="speciesCover">
+    <a href="/api/file/{{assetId}}" target="_blank" rel="noopener">
+      <img src="/api/file/{{assetId}}" alt="{{title}}的图鉴照片">
+    </a>
+    <figcaption>{{photoCredit}}</figcaption>
+  </figure>
+</template>
+
+<template id="voucher-section">
+  <section class="section">
+    <h2>馆藏与分类记录</h2>
+    {{vouchers}}
+  </section>
+</template>
+
+<template id="voucher">
+  <p>{{summary}}</p>
+  <small>{{ext}} · {{sourceType}} · {{attribution}}</small>
+</template>
+
+<template id="empty-samples">
+  <p class="muted">该物种暂无可公开查看的图像或音频样本。</p>
+</template>
+
+<template id="sample-link">
+  <a href="#item/{{id}}">{{category}}{{title}}</a>
+</template>
+
+<template id="sample-photo">
+  <img src="/api/file/{{assetId}}" alt="{{title}}">
+</template>
+
+<template id="bibliography">
+  <details class="bibliography">
+    <summary>原始参考文献（{{entryCount}}）</summary>
+    <ul>{{bibliography}}</ul>
+  </details>
+</template>
+
+<template id="bibliography-entry">
+  <li>{{citation}}</li>
+</template>
+
+<template id="cited-fact">
+  <p>{{value}}</p>
+  <div class="factsource">{{sourceLink}}{{sourceDetails}}</div>
+  {{bibliography}}
+</template>
+
+<template id="source-metadata">
+  <small>{{items}}</small>
+</template>
+
+<template id="missing-fact">
+  <p class="muted">暂无可核实的{{title}}资料。</p>
+</template>
+
+<template id="additional-sources">
+  <details class="morefacts">
+    <summary>其他资料来源（{{sourceCount}}）</summary>
+    {{sources}}
+  </details>
+</template>
+
+
+<template id="evidence-history">
+  <details class="evidence">
+    <summary>物候记录 · {{observationCount}} 条</summary>
+    {{seasonalRecords}}
+  </details>
+  <details class="evidence">
+    <summary>知识版本对比 · {{revisionCount}} 次</summary>
+    {{revisions}}
+  </details>
+</template>
+
+<template id="monthly-observations">
+  <p>按观察月份统计。不同地点和年份共用月份，柱高表示记录数。</p>
+  <div class="months">{{total}}</div>
+  {{sources}}
+</template>
+
+<template id="month-bar">
+  <div title="{{notes}}">
+    <span>{{count}}</span>
+    <i style="height:{{barHeight}}px">
+    </i>
+    <small>{{month}}月</small>
+  </div>
+</template>
+
+<template id="observation-source">
+  <div class="line">{{ext}} · {{observer}} · {{license}}</div>
+</template>
+
+<template id="no-seasonal-records">
+  <p>暂无附日期及物候阶段的公开记录。</p>
+</template>
+
+<template id="revision">
+  <section>
+    <b>{{actor}} · {{time}}</b>{{changes}}</section>
+</template>
+
+<template id="field-change">
+  <p>{{names}}<br>
+    <del>{{before}}</del>
+    <br>
+    <ins>{{after}}</ins>
+  </p>
+</template>
+
+<template id="first-version">
+  <p>当前为首次收录版本。</p>
+</template>
+
+<template id="reference-source">
+  {{ext}}<br>
+  <small>{{sourceType}} · {{attribution}}</small>
+</template>
+
+<template id="reference-excerpt">
+  <details>
+    <summary>查看摘录</summary>
+    {{items}}<br>
+    <small>{{license}}</small>
+  </details>
+</template>
+
+<template id="line-break">
+  <br>
+</template>

@@ -4,22 +4,22 @@
 
 ## 前端与后端
 
-- [frontend/](frontend/) 存放浏览器前端。登录页分为 [login.html](frontend/login.html)（账号、密码、按钮）、[auth.css](frontend/css/pages/auth.css)（布局和颜色）、[auth.js](frontend/views/auth.js)（校验和提交）。注册和找回密码分别在 [register.html](frontend/register.html) 和 [reset.html](frontend/reset.html)。
-- [backend/java/](backend/java/) 存放 Java 服务。登录请求先到 [Api.java](backend/java/cn/senzhi/Api.java)，再由 [Accounts.java](backend/java/cn/senzhi/Accounts.java) 验证账号。
+- [frontend/](frontend/) 存放浏览器前端。登录页分为 [login.html](frontend/login.html)（账号、密码、按钮）、[auth.css](frontend/pages/auth/auth.css)（布局和颜色）、[auth-form.js](frontend/pages/auth/auth-form.js)（校验和提交）。注册和找回密码分别在 [register.html](frontend/register.html) 和 [reset.html](frontend/reset.html)。
+- [backend/java/](backend/java/) 存放 Java 服务。登录请求先到 [AuthController.java](backend/java/cn/senzhi/AuthController.java)，再由 [Accounts.java](backend/java/cn/senzhi/Accounts.java) 验证账号。
 - [backend/resources/](backend/resources/) 存放应用配置、建表 SQL 和 MyBatis 映射。[android/](android/) 存放安卓客户端。
 - 在项目根目录执行 Maven 命令，根目录的 [pom.xml](pom.xml) 将前后端打包为同一个可运行的 WAR。
 
 ### 跟着登录读一次
 
 1. 双击打开 `frontend/login.html`，可以直接看到完整表单。在编辑器中搜索 `name="login"` 和 `name="password"`，它们对应浏览器里的两个输入框。
-2. 在 [auth.js](frontend/views/auth.js) 找到 `form.onsubmit`。点击登录后，脚本读取这两个字段，检查是否填写，再通过 [ui.js](frontend/ui.js) 向 `POST /api/auth/login` 发送 JSON。后端确认身份后，页面跳转到工作台或登录前要访问的页面。
+2. 在 [auth-form.js](frontend/pages/auth/auth-form.js) 找到 `form.onsubmit`。点击登录后，脚本读取这两个字段，检查是否填写，再通过 [api.js](frontend/api.js) 向 `POST /api/auth/login` 发送 JSON。后端确认身份后，页面跳转到工作台或登录前要访问的页面。
 3. 要实际登录，按下文运行 Java 服务，然后打开 <http://127.0.0.1:18690/login.html>。已有的 <http://127.0.0.1:18690/#login> 也能进入同一份表单。
 
 ### 其他页面的 HTML 在哪里
 
-先在 [pages/](frontend/pages/) 中按业务找 HTML，再打开同一业务的 JS。例如 [首页 HTML](frontend/pages/home.html) 的 `search-panel` 写着搜索框和按钮。[home.js](frontend/views/home.js) 读取输入的关键词，转到图鉴查询。社区发帖的标题框、正文框在 [community.html](frontend/pages/community.html) 的 `compose-form`，保存草稿的代码在 [compose.js](frontend/views/community/compose.js)。新建观察、调查任务和物种档案的字段在 [editor.html](frontend/pages/editor.html)。
+页面按业务放在 [frontend/pages/](frontend/pages/)。例如，社区发帖的标题和正文在 [compose.html](frontend/pages/community/compose.html)，同目录的 [compose.js](frontend/pages/community/compose.js) 负责提交。调查任务的名称、执行人和日期在 [task.html](frontend/pages/field/forms/task.html)，[record-editor.js](frontend/pages/editor/record-editor.js) 读取这些具名字段并保存。
 
-业务页使用原生 `<template>` 保存页面片段。以首页为例，`{{speciesCards}}` 是精选物种卡片要放的位置。当后端返回数据，脚本把卡片填到这里，再把页面显示在浏览器中。要预览这些带数据的页面，请从运行中的平台进入。
+在浏览器中右键一个控件，选择「检查」。沿父元素找到最近的 `data-view`，值给出仓库内的 HTML 路径和模板 ID。列表区域的 `data-source` 是本次查询使用的地址，表单的 `action` 指向提交接口。打开「网络」，点一条 `/api/` 请求，响应头 `X-Senzhi-Handler` 给出处理它的 Java 类和方法。查询参数、提交内容和 JSON 响应也在这里。调整文件名后，可运行 `python scripts/check-web-sources.py` 核对模板、模块、样式和 JSP 引用。
 
 ## 本地运行
 
@@ -42,7 +42,7 @@ cd senzhi-platform
 
 平台可以在项目根目录用 JDK/JRE 17 或 21 直接启动。仓库自带 [打好的 WAR](target/senzhi.war)，执行 `java -jar target/senzhi.war` 后打开同一网址。这个命令单独启动 Java；使用问答模型时，Windows 推荐上面的启动器，其他系统的模型服务启动方法见[接入指南](docs/integrations.md)。音频转码随附 Windows x64 版 FFmpeg。
 
-修改前后端后运行 `mvn package` 重新生成 `target/senzhi.war`，需要 JDK 17 或 21、Maven 3.9 以及对应构建依赖。Maven 中间文件放在 `target/build/`。原网址在重启后会载入更新的脚本和样式。
+修改前后端后运行 `mvn clean package` 重新生成 `target/senzhi.war`，需要 JDK 17 或 21、Maven 3.9 以及对应构建依赖。清理阶段会移除旧类和旧页面，中间文件放在 `target/build/`。原网址在重启后会载入更新的脚本和样式。
 
 默认监听 `127.0.0.1:18690`。可用 `SENZHI_PORT` 和 `SENZHI_BIND` 调整端口和监听地址。使用自定义 `SENZHI_DATA` 目录会打开该目录自己的 H2 数据库，启动器内置演示库在默认 `data/` 目录还原。备份时，先关闭程序，然后复制整个 `data/` 目录。
 
@@ -63,15 +63,15 @@ cd senzhi-platform
 
 | 想修改什么 | 从这里开始 |
 | --- | --- |
-| 首页、登录、图鉴、工作台 | [前端路由](frontend/app.js) 分派页面，[ui.js](frontend/ui.js) 统一调用 API，[pages](frontend/pages/) 提供 HTML，[views](frontend/views/) 处理交互，[css](frontend/css/) 控制样式 |
-| 图鉴检索和编辑 | [browse.js](frontend/browse.js) → [Api.java](backend/java/cn/senzhi/Api.java) → [Directory.java](backend/java/cn/senzhi/Directory.java) |
+| 首页、登录、图鉴、工作台 | [前端路由](frontend/app.js) 分派页面，[api.js](frontend/api.js) 发送 GET 和 POST，[pages](frontend/pages/) 按业务放置 HTML、JS 和专用 CSS，[css](frontend/css/) 存放共用样式 |
+| 图鉴检索和编辑 | [species-list.js](frontend/pages/atlas/species-list.js) → [AtlasController.java](backend/java/cn/senzhi/AtlasController.java) → [Directory.java](backend/java/cn/senzhi/Directory.java) |
 | 登录、角色和记录可见性 | [Accounts.java](backend/java/cn/senzhi/Accounts.java)、[Store.java](backend/java/cn/senzhi/Store.java)、[MyBatis 映射](backend/resources/mappers/) |
 | 识别、检索和多轮对话 | [Knowledge.java](backend/java/cn/senzhi/Knowledge.java)、[RecognitionGateway.java](backend/java/cn/senzhi/RecognitionGateway.java)、[ConversationService.java](backend/java/cn/senzhi/ConversationService.java) |
-| 野外任务、点位和观察审核 | [Fieldwork.java](backend/java/cn/senzhi/Fieldwork.java)、[Workflows.java](backend/java/cn/senzhi/Workflows.java)、[field-kit.js](frontend/field-kit.js) |
+| 野外任务、点位和观察审核 | [Fieldwork.java](backend/java/cn/senzhi/Fieldwork.java)、[Workflows.java](backend/java/cn/senzhi/Workflows.java)、[offline-collection.js](frontend/pages/field/offline-collection.js) |
 | 社区、评论和 JSP 观察页面 | [CommunityController.java](backend/java/cn/senzhi/CommunityController.java)、[ObservationServlet.java](backend/java/cn/senzhi/ObservationServlet.java)、[JSP](frontend/WEB-INF/jsp/) |
 | 手机定位、拍照、文件下载 | [MainActivity.java](android/app/src/main/java/cn/senzhi/mobile/MainActivity.java)、[PortalGateway.java](android/app/src/main/java/cn/senzhi/mobile/PortalGateway.java) |
 
-例如，要调整图鉴搜索结果，先在页面中打开「知识」并检索。浏览器开发者工具的网络面板会显示 `GET /api/list/species?q=...`。在 `Api.list` 找到入口，跟进 `Directory.search` 查看筛选、排序和分页。修改后用同一查询检查接口的 `total`、`rows`，再看页面是否显示一致。修改写入逻辑时也要用普通账号复测权限。
+例如，要调整图鉴搜索结果，先在页面中打开「知识」并检索。浏览器开发者工具的网络面板会显示 `GET /api/list/species?q=...`。在 `AtlasController.searchSpecies` 找到入口，跟进 `Directory.search` 查看筛选、排序和分页。修改后用同一查询检查接口的 `total`、`rows`，再看页面是否显示一致。修改写入逻辑时也要用普通账号复测权限。
 
 ## 接入自己的数据和模型
 

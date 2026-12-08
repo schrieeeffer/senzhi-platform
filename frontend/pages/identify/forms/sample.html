@@ -1,0 +1,14 @@
+<!-- 识别样本表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
+
+<template id="fields">
+  <label class="field">
+    <span>样本名称</span>
+    <input type="text" name="title" required>
+  </label>
+  <label class="field">
+    <span>关联物种（可暂不鉴定）</span>
+    <select name="speciesId" data-choices="featured">
+      <option value="">请选择</option>
+    </select>
+  </label>
+</template>

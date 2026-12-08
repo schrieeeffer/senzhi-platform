@@ -9,7 +9,7 @@
         <link rel="stylesheet" href="${applicationScope.uiBase}css/main.css">
     </head>
     <body>
-        <main class="paper">
+        <main data-view="frontend/WEB-INF/jsp/observation-edit.jsp" class="paper">
             <a href="/practice/observations">返回观察手记</a>
             <h1>编辑观察草稿</h1>
 

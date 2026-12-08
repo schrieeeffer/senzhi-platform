@@ -132,4 +132,4 @@ foreach ($name in 'text','vision','image-generation') {
 
 ## 可选底图
 
-平台默认读取 `database/basemaps/course.json`。要切换底图，可把 `SENZHI_BASEMAP_FILE` 设为另一个本机 JSON 的路径。对象包含 `attribution`（显示在地图上的来源与许可）或 `sources`（每条为名称和来源网址），以及 `features`。每个要素依次是图层类型、名称、经纬度边界框、折线数组。图层类型与绘制规则见 [basemap.js](../frontend/basemap.js)。未接入底图时使用坐标、点位及调查区域业务图层。
+平台默认读取 `database/basemaps/course.json`。要切换底图，可把 `SENZHI_BASEMAP_FILE` 设为另一个本机 JSON 的路径。对象包含 `attribution`（显示在地图上的来源与许可）或 `sources`（每条为名称和来源网址），以及 `features`。每个要素依次是图层类型、名称、经纬度边界框、折线数组。图层类型与绘制规则见 [basemap.js](../frontend/pages/field/basemap.js)。未接入底图时使用坐标、点位及调查区域业务图层。

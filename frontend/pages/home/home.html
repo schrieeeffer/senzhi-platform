@@ -1,0 +1,103 @@
+<!-- 首页 #home。GET /api/home → WorkspaceController.home → Reports.home；首页搜索框把关键词传给 #atlas。 -->
+
+<template id="page">
+  {{searchPanel}}
+  <div class="metrics" data-source="/api/home">{{metrics}}</div>
+  <section class="section">
+    <div class="sectionhead">
+      <h2>识别与探索</h2>
+    </div>
+    <div class="entrygrid">{{entries}}</div>
+  </section>
+  <section class="section">
+    <div class="sectionhead">
+      <h2>精选物种</h2>
+      {{allSpeciesLink}}
+    </div>
+    <div class="cards">{{speciesCards}}</div>
+  </section>
+  <div class="section panels">{{articles}}{{posts}}{{questions}}</div>
+  <footer class="sitefoot">
+    <span>© {{year}} 森知 · 野生动植物识别与知识服务平台</span>
+    <nav>
+      <a href="/api/android.apk">安卓客户端</a>
+      <a href="/api/catalog.zip">物种数据下载</a>
+      <a href="#list/article">科普与指南</a>
+    </nav>
+  </footer>
+</template>
+
+<template id="metric">
+  <div class="metric">
+    <b>{{count}}</b>
+    <span>{{label}}</span>
+  </div>
+</template>
+
+<template id="entry">
+  <a class="entry" href="#{{route}}">
+    <i>{{icon}}</i>
+    <span>
+      <b>{{title}}</b>
+      <small>{{description}}</small>
+    </span>
+  </a>
+</template>
+
+<template id="no-species">
+  <p class="muted">暂无物种照片</p>
+</template>
+
+<template id="species-card">
+  <a class="species-card" href="#item/{{id}}">
+    <img loading="lazy" alt="{{title}}" src="/api/file/{{assetId}}">
+    <div>
+      <strong>{{caption}}</strong>
+      <em class="latin">{{latin}}</em>
+    </div>
+  </a>
+</template>
+
+<template id="search-panel">
+  <section class="hero">
+    <div class="hero-text">
+      <h1>野生动植物图鉴</h1>
+      <p>输入中文名、学名或异名查找物种。</p>
+      <form class="searchbar" id="homesearch">{{searchIcon}}<input aria-label="搜索物种" name="q" placeholder="搜索物种，如银杏、白鹭">
+        <button class="primary">查图鉴</button>
+      </form>
+      <div class="hotwords">
+        <span>热门</span>{{popularSearches}}</div>
+    </div>
+    {{featuredPhoto}}
+  </section>
+</template>
+
+<template id="featured-photo">
+  <figure>
+    <img src="/api/file/{{assetId}}" alt="{{title}}">
+    <figcaption>{{caption}} <em>{{latin}}</em>{{credit}}</figcaption>
+  </figure>
+</template>
+
+<template id="photo-credit">
+  <small>{{photoCredit}}</small>
+</template>
+
+<template id="feed-panel">
+  <section class="panel">
+    <div class="sectionhead">
+      <h2>{{label}}</h2>
+      {{allItemsLink}}
+    </div>
+    {{items}}
+  </section>
+</template>
+
+<template id="feed-line">
+  <div class="line">{{item}}</div>
+</template>
+
+<template id="empty-feed">
+  <p class="muted">暂无内容</p>
+</template>

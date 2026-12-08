@@ -1,0 +1,273 @@
+/* 管理端：统计与日志见 account-audit.html，系统概览见 overview.html。 */
+.audit-desk {
+  display: grid;
+  gap: 16px;
+  max-width: 1260px;
+  margin: 0 auto;
+}
+.audit-desk .service-title {
+  margin-bottom: 4px;
+}
+.audit-card {
+  min-width: 0;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.audit-card h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+/* 账号查找、授权、日志筛选 */
+.account-finder,
+.authorization-form,
+.audit-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+.account-finder label,
+.authorization-form label,
+.audit-filters label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 500;
+}
+.account-finder select,
+.authorization-form select,
+.audit-filters select,
+.audit-filters input,
+.account-finder input,
+.graph-info select {
+  max-width: 100%;
+}
+.account-finder label:first-child,
+.audit-filters label:first-child {
+  flex: 1 1 205px;
+}
+.account-finder label:nth-child(2) {
+  flex: 2 1 260px;
+}
+.authorization-form label {
+  flex: 1 1 135px;
+}
+.authorization-form[hidden] {
+  display: none;
+}
+.authorization-form button {
+  min-width: 120px;
+}
+.account-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+.account-summary b {
+  color: var(--ink);
+}
+[data-authorized]:not(:empty) {
+  display: block;
+  margin-top: 12px;
+  color: var(--ok);
+}
+.audit-filters {
+  padding: 12px 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+.audit-note {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+#audit-log td {
+  vertical-align: top;
+}
+#audit-log td small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* 系统数据概览 */
+.overview-audit {
+  margin: 0 0 16px;
+}
+.overview-desk {
+  max-width: 1440px;
+  margin: auto;
+}
+.overview-desk .service-title {
+  align-items: center;
+  margin-bottom: 12px;
+}
+.overview-desk .service-title p {
+  margin: 4px 0 0;
+}
+.overview-desk .service-title .actions {
+  margin: 0;
+}
+.overview-filters {
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.overview-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.overview-metrics .metric {
+  display: grid;
+  min-width: 0;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.overview-metrics .metric span {
+  order: -1;
+  color: var(--muted);
+  font-size: 13px;
+}
+.overview-metrics .metric b {
+  font-size: 24px;
+  line-height: 1.35;
+}
+.overview-metrics .metric small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.overview-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.overview-panels h2 {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+.overview-panels .chartrow {
+  grid-template-columns: minmax(70px, 1fr) minmax(70px, 2.2fr) 38px;
+}
+.overview-panels .chartrow span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#overviewmap .map {
+  height: 200px;
+  min-height: 0;
+}
+.status-ring {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 16px;
+  min-height: 180px;
+}
+.status-ring .donut {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(110px, 12vw, 150px);
+  height: clamp(110px, 12vw, 150px);
+}
+.status-ring .donut b {
+  display: grid;
+  place-items: center;
+  width: 64%;
+  height: 64%;
+  border-radius: 50%;
+  background: #fff;
+}
+.status-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: 8px 28px;
+}
+.status-legend .zero {
+  color: var(--faint);
+}
+.status-legend .zero b {
+  color: var(--faint);
+  font-weight: 400;
+}
+.status-legend span {
+  display: grid;
+  grid-template-columns: 8px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.status-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.status-legend b {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.overview-more {
+  margin: 18px 0;
+  color: var(--ink-2);
+}
+.overview-more summary {
+  cursor: pointer;
+}
+
+@media (max-width: 940px) {
+  .overview-panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .audit-card {
+    padding: 16px;
+  }
+  .audit-filters label,
+  .authorization-form label {
+    flex: 1 1 120px;
+  }
+  .audit-desk .service-title {
+    align-items: center;
+  }
+  .audit-desk .card-title a {
+    font-size: 13px;
+  }
+}
+@media (max-width: 640px) {
+  .overview-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .overview-metrics .metric {
+    padding: 10px 12px;
+  }
+  .overview-metrics .metric b {
+    font-size: 20px;
+  }
+  .overview-desk .service-title {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

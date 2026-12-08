@@ -1,0 +1,22 @@
+<!-- 与 audio-tools.js 配合使用。 -->
+
+<template id="history-comparison">
+  <div class="filters">
+    <label>第一次识别<select data-left>
+      </select>
+    </label>
+    <label>第二次识别<select data-right>
+      </select>
+    </label>
+    <button data-compare>对比</button>
+  </div>
+  <div data-diff aria-live="polite"></div>
+</template>
+
+<template id="record-option">
+  <option value="{{id}}">#{{id}} {{title}} · {{state}}</option>
+</template>
+
+<template id="comparison-row">
+  <div class="line">{{item}} · {{mode}} · {{state}} · {{candidates}} · {{correctedCount}}</div>
+</template>

@@ -1,0 +1,38 @@
+<!-- 识别结果申请专家复核。POST /api/identify/{id}/review → ExpertReviewController.reviewResult → Workflows.reviewResult。 -->
+
+<template id="review-form">
+  <form>
+    <p>将原始媒体、机器建议和观察背景一起提交给专家。</p>
+    <div class="formgrid">
+      <label class="field">
+        <span>观察日期</span>
+        <input type="date" name="date" required>
+      </label>
+      <label class="field">
+        <span>生境</span>
+        <input type="text" name="habitat" required>
+      </label>
+      <label class="field">
+        <span>大致地点</span>
+        <input type="text" name="locationLabel">
+      </label>
+      <label class="field">
+        <span>观察数量</span>
+        <input type="number" name="quantity" required step="any">
+      </label>
+      <label class="field">
+        <span>受理专家</span>
+        <select name="assigneeId">
+          <option value="">由管理员分派</option>
+        </select>
+      </label>
+      <label class="field wide">
+        <span>希望专家核实什么？</span>
+        <textarea name="body" required></textarea>
+      </label>
+    </div>
+    <div class="actions">
+      <button class="primary" type="submit">提交复核申请</button>
+    </div>
+  </form>
+</template>

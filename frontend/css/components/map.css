@@ -1,4 +1,4 @@
-/* 地图与图表：maps.js 绘制的 SVG 地图、条形图、环形图、计划点编辑行。 */
+/* 地图与图表：pages/field/map-controls.js 绘制 SVG 底图与点位，管理页复用图表与编辑行样式。 */
 .map {
   display: block;
   width: 100%;

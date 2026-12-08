@@ -1,0 +1,40 @@
+<!-- 调查分区表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
+
+<template id="fields">
+  <label class="field">
+    <span>分区名称</span>
+    <input type="text" name="title" required>
+  </label>
+  <label class="field">
+    <span>所属作业区</span>
+    <select name="areaId" required data-choices="areas">
+      <option value="">请选择</option>
+    </select>
+  </label>
+  <label class="field">
+    <span>行政区划</span>
+    <input type="text" name="district" required>
+  </label>
+  <label class="field">
+    <span>主要生境</span>
+    <input type="text" name="habitat" required>
+  </label>
+  <label class="field">
+    <span>负责人</span>
+    <input type="text" name="leader" required>
+  </label>
+  <label class="field">
+    <span>重点动植物</span>
+    <input type="text" name="targets">
+  </label>
+  <label class="field wide">
+    <span>区域说明</span>
+    <textarea name="body"></textarea>
+  </label>
+  <label class="field" data-unit-field>
+    <span>所属单位</span>
+    <select name="unitId" required data-choices="units">
+      <option value="">请选择</option>
+    </select>
+  </label>
+</template>

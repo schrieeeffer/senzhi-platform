@@ -1,0 +1,188 @@
+/* 首页：主视觉搜索区、统计条、功能入口、精选物种、内容栏。结构见 home.html。 */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  min-height: 320px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: #17382d;
+  color: #fff;
+}
+.hero-text {
+  z-index: 1;
+  align-self: center;
+  padding: clamp(28px, 3.6vw, 56px);
+}
+.hero h1 {
+  color: #fff;
+  font-size: clamp(28px, 2.8vw, 38px);
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+.hero p {
+  margin: 10px 0 24px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 15px;
+}
+.hero figure {
+  position: relative;
+  min-height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+.hero figure > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 45%;
+}
+.hero figure:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #17382d, transparent 26%),
+    linear-gradient(0deg, rgba(10, 24, 18, 0.5), transparent 34%);
+}
+.hero figcaption {
+  position: absolute;
+  z-index: 1;
+  right: 16px;
+  bottom: 12px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+  text-align: right;
+}
+.hero figcaption em {
+  font: italic 12px var(--latin);
+}
+.hero figcaption small {
+  display: block;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 11px;
+}
+
+/* 搜索框与热门词 */
+.searchbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 520px;
+  height: 48px;
+  padding: 0 5px 0 14px;
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--muted);
+}
+.searchbar input {
+  flex: 1;
+  height: 100%;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+}
+.searchbar input:focus {
+  box-shadow: none;
+}
+.searchbar button {
+  padding: 8px 18px;
+}
+.hotwords {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-top: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+}
+.hotwords a {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.hero + .metrics {
+  margin-top: 16px;
+}
+
+@media (max-width: 1120px) {
+  .hero {
+    min-height: 280px;
+  }
+  .hero-text {
+    padding: 28px;
+  }
+}
+@media (max-width: 800px) {
+  .hero {
+    min-height: 250px;
+    grid-template-columns: 1.25fr 0.75fr;
+  }
+  .hero-text {
+    padding: 22px;
+  }
+  .hero h1 {
+    font-size: 26px;
+  }
+}
+@media (max-width: 540px) {
+  .hero {
+    display: block;
+    min-height: 290px;
+  }
+  .hero figure {
+    position: absolute;
+    inset: 0 0 0 12%;
+  }
+  .hero figure:after {
+    background:
+      linear-gradient(
+        90deg,
+        #17382d 0%,
+        rgba(23, 56, 45, 0.85) 34%,
+        rgba(23, 56, 45, 0.55) 62%,
+        rgba(23, 56, 45, 0.1) 100%
+      ),
+      linear-gradient(0deg, rgba(10, 24, 18, 0.7), transparent 50%);
+  }
+  .hero figure > img {
+    object-position: 62% center;
+  }
+  .hero-text {
+    position: relative;
+    padding: 28px 18px 48px;
+  }
+  .hero h1 {
+    max-width: 270px;
+    font-size: 24px;
+  }
+  .hero p {
+    max-width: 230px;
+    font-size: 13px;
+  }
+  .hero figcaption {
+    right: 12px;
+    bottom: 8px;
+    font-size: 11px;
+  }
+  .hero figcaption small {
+    display: none;
+  }
+  .searchbar {
+    height: 44px;
+    margin-top: 14px;
+  }
+  .searchbar input {
+    font-size: 14px;
+  }
+  .searchbar button {
+    padding: 6px 12px;
+  }
+  .hotwords {
+    gap: 4px 10px;
+    font-size: 12px;
+  }
+}

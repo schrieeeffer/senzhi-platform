@@ -1,25 +1,24 @@
+import { apiGet } from "./api.js";
 import { loadTemplates, renderTemplate } from "./templates.js";
-// 前端入口：按地址栏 hash 渲染页面。各页面实现见 views/ 与其他模块。
-import { updateOverviewPage } from "./views/overview-samples.js";
-import { shell } from "./navigation.js";
-import { canEdit, redirectFor } from "./views/access.js";
-import { fieldMap } from "./field-map.js";
+// 地址栏 # 后面的第一段决定页面。下面的路由直接调用 pages/ 中对应的业务模块。
+import { updateOverviewPage } from "./pages/admin/overview-samples.js";
+import { shell } from "./layout/navigation.js";
+import { canEdit, redirectFor } from "./layout/access.js";
+import { fieldMap } from "./pages/field/survey-map.js";
 import * as U from "./ui.js";
-import {
-  showList,
-  showDetail,
-  showOverview,
-  showAtlas,
-  showFieldResults,
-} from "./browse.js";
-import { editor } from "./forms.js";
-import { identify } from "./identify-view.js";
-import { chat } from "./chat-view.js";
-import { auditDesk } from "./admin-audit.js";
-import { home } from "./views/home.js";
-import { auth } from "./views/auth-page.js";
-import { workspace, profile } from "./views/account.js";
-const { html: h, ref, head, setRoot, api, go, url, toast, names } = U;
+import { showOverview } from "./pages/admin/overview.js";
+import { showAtlas } from "./pages/atlas/species-list.js";
+import { showFieldResults } from "./pages/field/survey-results.js";
+import { showDetail } from "./pages/records/record-detail.js";
+import { showList } from "./pages/records/record-list.js";
+import { editor } from "./pages/editor/record-editor.js";
+import { identify } from "./pages/identify/identify.js";
+import { chat } from "./pages/chat/chat.js";
+import { auditDesk } from "./pages/admin/account-audit.js";
+import { home } from "./pages/home/home.js";
+import { auth } from "./pages/auth/auth-page.js";
+import { workspace, profile } from "./pages/account/account.js";
+const { html: h, ref, head, setRoot, go, url, toast, names } = U;
 const routeTemplates = {
   home: ["home"],
   workspace: ["account"],
@@ -58,12 +57,7 @@ async function render(event) {
     U.replaceRoute(...destination);
     return;
   }
-  if (
-    event?.type === "hashchange" &&
-    path === "overview" &&
-    updateOverviewPage(q)
-  )
-    return;
+  if (event?.type === "hashchange" && path === "overview" && updateOverviewPage(q)) return;
   const mark = U.tick(),
     [part, arg] = path.split("/");
   let titles = {
@@ -91,8 +85,7 @@ async function render(event) {
     await loadTemplates("shared", ...(routeTemplates[part] || []));
   } catch (error) {
     if (mark !== U.epoch) return;
-    const host =
-      document.querySelector("#content") || document.querySelector("#shell");
+    const host = document.querySelector("#content") || document.querySelector("#shell");
     host.textContent = error.message;
     return;
   }
@@ -106,10 +99,10 @@ async function render(event) {
         await fieldMap(q, mark);
         break;
       case "fieldkit":
-        await (await import("./field-kit.js")).fieldKit(q, mark);
+        await (await import("./pages/field/offline-collection.js")).fieldKit(q, mark);
         break;
       case "individuals":
-        await (await import("./recognition.js")).individuals(mark);
+        await (await import("./pages/identify/individuals.js")).individuals(mark);
         break;
       case "home":
         await home(mark);
@@ -129,12 +122,10 @@ async function render(event) {
         await showAtlas(q, mark);
         break;
       case "community":
-        await (await import("./views/community/feed.js")).community(q, mark);
+        await (await import("./pages/community/feed.js")).community(q, mark);
         break;
       case "thread":
-        await (
-          await import("./views/community/thread.js")
-        ).thread(+arg, q, mark);
+        await (await import("./pages/community/thread.js")).thread(+arg, q, mark);
         break;
       case "list":
         if (
@@ -146,7 +137,7 @@ async function render(event) {
         }
         if (arg === "post" && (q.mine || q.space !== "work")) {
           await (
-            await import("./views/community/feed.js")
+            await import("./pages/community/feed.js")
           ).community({ ...q, scope: q.mine ? "mine" : "public" }, mark);
           break;
         }
@@ -166,24 +157,20 @@ async function render(event) {
         break;
       case "new":
         if (arg === "post")
-          await (
-            await import("./views/community/compose.js")
-          ).composePost(null, q, mark);
+          await (await import("./pages/community/compose.js")).composePost(null, q, mark);
         else await editor(arg, q, mark);
         break;
       case "edit": {
-        const d = await api("item/" + Number(arg));
+        const d = await apiGet("/api/item/" + Number(arg));
         if (mark !== U.epoch) return;
         if (!canEdit(d.row, d)) {
-          U.replaceRoute(
-            (d.row.kind === "post" ? "thread/" : "item/") + d.row.id,
-          );
+          U.replaceRoute((d.row.kind === "post" ? "thread/" : "item/") + d.row.id);
           return;
         }
         if (d.row.kind === "post") {
-          (await import("./navigation.js")).detailNavigation(d.row);
+          (await import("./layout/navigation.js")).detailNavigation(d.row);
           await (
-            await import("./views/community/compose.js")
+            await import("./pages/community/compose.js")
           ).composePost(d.row.id, q, mark);
         } else await editor(d.row.kind, q, mark, { ...d.row, files: d.files });
         break;
@@ -200,13 +187,11 @@ async function render(event) {
   } catch (e) {
     if (mark !== U.epoch) return;
     setRoot(
-      renderTemplate("shared/render-panel", {
+      renderTemplate("layout/route-error.html#route-error", {
         head: head("页面暂时无法打开"),
         message: h(e.message),
         ref: ref("#home", "返回首页", "btn"),
-        id: !U.who.id
-          ? ref(url("login", { next: path }), "登录", "primary")
-          : "",
+        id: !U.who.id ? ref(url("login", { next: path }), "登录", "primary") : "",
       }),
     );
     document.querySelector("#retry").onclick = render;
@@ -222,7 +207,7 @@ window.addEventListener("identitychange", () => {
   toast("会话已过期，请重新登录", true);
   render();
 });
-api("me")
+apiGet("/api/me")
   .then((a) => {
     U.user(a);
     render();
@@ -236,4 +221,3 @@ api("me")
       go("fieldkit");
     else render();
   });
-

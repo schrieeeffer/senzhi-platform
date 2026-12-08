@@ -1,0 +1,78 @@
+<!-- 调查任务表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
+
+<template id="fields">
+  <label class="field">
+    <span>任务名称</span>
+    <input type="text" name="title" required>
+  </label>
+  <label class="field">
+    <span>调查项目</span>
+    <select name="projectId" required data-choices="projects">
+      <option value="">请选择</option>
+    </select>
+  </label>
+  <label class="field">
+    <span>作业区</span>
+    <select name="areaId" required data-choices="areas">
+      <option value="">请选择</option>
+    </select>
+  </label>
+  <label class="field">
+    <span>执行分区（可选整个区域）</span>
+    <select name="zoneId" data-choices="zones">
+      <option value="">请选择</option>
+    </select>
+  </label>
+  <label class="field">
+    <span>执行方式</span>
+    <select name="category" required>
+      <option value="">请选择</option>
+      <option value="地面走查">地面走查</option>
+      <option value="无人机巡查">无人机巡查</option>
+    </select>
+  </label>
+  <label class="field">
+    <span>执行人员</span>
+    <select name="assigneeId" required data-choices="workers">
+      <option value="">请选择</option>
+    </select>
+  </label>
+  <label class="field">
+    <span>目标物种（可待鉴定）</span>
+    <select name="speciesId" data-choices="featured">
+      <option value="">请选择</option>
+    </select>
+  </label>
+  <label class="field">
+    <span>优先级</span>
+    <select name="priority">
+      <option value="">请选择</option>
+      <option value="常规">常规</option>
+      <option value="优先">优先</option>
+    </select>
+  </label>
+  <label class="field">
+    <span>起始日期</span>
+    <input type="date" name="start" required>
+  </label>
+  <label class="field">
+    <span>结束日期</span>
+    <input type="date" name="end" required>
+  </label>
+  <label class="field wide">
+    <span>调查目标</span>
+    <textarea name="body" required></textarea>
+  </label>
+  <label class="field">
+    <span>材料要求</span>
+    <input type="text" name="requirements" required>
+  </label>
+  <label class="field">
+    <span>GPS 精度上限（米）</span>
+    <input type="number" name="accuracy" step="any">
+  </label>
+  <label class="field">
+    <span>最低音频数</span>
+    <input type="number" name="audioMin" step="any">
+  </label>
+</template>

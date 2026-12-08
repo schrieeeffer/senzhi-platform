@@ -1,0 +1,32 @@
+<!-- 分类节点表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
+
+<template id="fields">
+  <label class="field">
+    <span>中文名或分类名称</span>
+    <input type="text" name="title" required>
+  </label>
+  <label class="field">
+    <span>学名</span>
+    <input type="text" name="latin" required>
+  </label>
+  <label class="field">
+    <span>分类等级</span>
+    <select name="rank" required>
+      <option value="">请选择</option>
+      <option value="界">界</option>
+      <option value="门">门</option>
+      <option value="纲">纲</option>
+      <option value="目">目</option>
+      <option value="科">科</option>
+      <option value="属">属</option>
+    </select>
+  </label>
+  <label class="field">
+    <span>上级节点编号（根节点留空）</span>
+    <input type="text" name="parentId">
+  </label>
+  <label class="field">
+    <span>来源</span>
+    <input type="text" name="source" required>
+  </label>
+</template>

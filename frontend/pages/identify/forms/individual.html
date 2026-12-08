@@ -1,0 +1,18 @@
+<!-- 个体样本表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
+
+<template id="fields">
+  <label class="field">
+    <span>个体编号</span>
+    <input type="text" name="title" required>
+  </label>
+  <label class="field">
+    <span>动物物种</span>
+    <select name="speciesId" required data-choices="animals">
+      <option value="">请选择</option>
+    </select>
+  </label>
+  <label class="field wide">
+    <span>个体辨认依据</span>
+    <textarea name="body"></textarea>
+  </label>
+</template>

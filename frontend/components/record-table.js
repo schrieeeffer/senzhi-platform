@@ -4,7 +4,7 @@ import { bindPager, pager } from "./pagination.js";
 
 const readOnly = "当前权限或记录状态不允许删除";
 function selectAll() {
-  return renderTemplate("shared/all");
+  return renderTemplate("components/record-table.html#select-all");
 }
 
 function verb(action) {
@@ -12,7 +12,7 @@ function verb(action) {
 }
 
 function toolbar(action, cards) {
-  return renderTemplate("shared/toolbar", {
+  return renderTemplate("components/record-table.html#bulk-actions", {
     cards: cards ? "" : "mobileSelect",
     all: selectAll(),
     verb: html(verb(action)),
@@ -20,14 +20,14 @@ function toolbar(action, cards) {
 }
 
 function checkbox(row) {
-  return renderTemplate("shared/checkbox", {
+  return renderTemplate("components/record-table.html#select-row", {
     id: Number(row.id),
     title: html(row.title || row.name || "记录 " + row.id),
   });
 }
 
 function single(row, action) {
-  return renderTemplate("shared/single", {
+  return renderTemplate("components/record-table.html#remove-row", {
     id: Number(row.id),
     can: action?.can(row) ? "" : ' disabled title="' + readOnly + '"',
     verb: html(verb(action)),
@@ -44,16 +44,13 @@ function bind(parent, kind, result, onPage, after, action) {
     result.rows.filter((r) => action?.can(r)).map((r) => Number(r.id)),
   );
   const selected = () => [
-    ...new Set(
-      boxes.filter((b) => b.checked).map((b) => Number(b.dataset.row)),
-    ),
+    ...new Set(boxes.filter((b) => b.checked).map((b) => Number(b.dataset.row))),
   ];
   const batch = parent.querySelector("[data-batch]");
   function update() {
     const ids = selected();
     const blocked = ids.some((id) => !allowed.has(id));
-    parent.querySelector("[data-count]").textContent =
-      "已选 " + ids.length + " 条";
+    parent.querySelector("[data-count]").textContent = "已选 " + ids.length + " 条";
     batch.disabled = !ids.length || blocked;
     parent.querySelector("[data-hint]").textContent =
       !allowed.size && boxes.length
@@ -74,8 +71,7 @@ function bind(parent, kind, result, onPage, after, action) {
       update();
     };
   for (const b of parent.querySelectorAll("[data-del]:not(:disabled)"))
-    b.onclick = () =>
-      removeRows(kind, [Number(b.dataset.del)], after, action.verb);
+    b.onclick = () => removeRows(kind, [Number(b.dataset.del)], after, action.verb);
   batch.onclick = () => {
     if (!batch.disabled) removeRows(kind, selected(), after, action.verb);
   };
@@ -89,12 +85,12 @@ function bind(parent, kind, result, onPage, after, action) {
 export function table(parent, kind, result, columns, onPage, after, action) {
   const body = result.rows
     .map((row) =>
-      renderTemplate("shared/body-selectable-row", {
+      renderTemplate("components/record-table.html#record-row", {
         id: row.id,
         checkbox: checkbox(row),
         columns: columns
           .map(([label, render], i) =>
-            renderTemplate("shared/body", {
+            renderTemplate("components/record-table.html#value-cell", {
               i: i ? "" : "maincell",
               label: html(label),
               render: render(row),
@@ -105,15 +101,19 @@ export function table(parent, kind, result, columns, onPage, after, action) {
       }),
     )
     .join("");
-  parent.innerHTML = renderTemplate("shared/table-tablewrap", {
+  parent.innerHTML = renderTemplate("components/record-table.html#record-table", {
     toolbar: toolbar(action, false),
-    all: selectAll(),
-    columns: columns
-      .map(([label]) => renderTemplate("shared/table", { label: html(label) }))
+    selectAll: selectAll(),
+    headers: columns
+      .map(([label]) =>
+        renderTemplate("components/record-table.html#column-header", {
+          label: html(label),
+        }),
+      )
       .join(""),
-    body,
-    body2: body ? "" : renderTemplate("shared/table-empty"),
-    pager: pager(result),
+    rows: body,
+    emptyRow: body ? "" : renderTemplate("components/record-table.html#empty-table"),
+    pagination: pager(result),
   });
   bind(parent, kind, result, onPage, after, action);
 }
@@ -132,11 +132,11 @@ export function cards(
   parent.innerHTML =
     toolbar(action, true) +
     (result.rows.length
-      ? renderTemplate("shared/cards-selectable-cards", {
+      ? renderTemplate("components/record-table.html#card-grid", {
           listClass,
           rows: result.rows
             .map((row, index) =>
-              renderTemplate("shared/cards-selectable-card", {
+              renderTemplate("components/record-table.html#record-card", {
                 checkbox: checkbox(row),
                 render: render(row, index),
                 single: single(row, action),
@@ -144,7 +144,7 @@ export function cards(
             )
             .join(""),
         })
-      : renderTemplate("shared/cards-empty", {
+      : renderTemplate("components/record-table.html#empty-cards", {
           empty: html(empty || "没有符合条件的记录"),
         })) +
     pager(result);

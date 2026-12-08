@@ -1,0 +1,32 @@
+<!-- 与 public-resources.js 配合使用。 -->
+
+<template id="audio-sample">
+  <a href="{{detail}}" tabindex="-1" aria-hidden="true">
+    <img loading="lazy" src="{{file}}" alt="">
+  </a>
+</template>
+
+<template id="image-sample">
+  <audio controls preload="none" aria-label="{{title}}" src="{{file}}">
+  </audio>
+</template>
+
+<template id="sample-card">
+  <article class="resource-sample">{{media}}
+    <div>
+      <h2>{{ref}}</h2>
+      <small>{{category}}{{speciesId}}</small>
+    </div>
+  </article>
+</template>
+
+<template id="reading-card">
+  <article class="resource-entry">
+    <h2>{{ref}}</h2>
+    {{excerpt}}<small>{{meta}}</small>
+  </article>
+</template>
+
+<template id="excerpt">
+  <p>{{excerpt}}{{length}}</p>
+</template>

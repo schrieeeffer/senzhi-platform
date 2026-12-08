@@ -1,0 +1,54 @@
+<!-- 帖子详情 #thread/{id}。GET /api/community/posts/{id} → CommunityController.post；楼层从 comments 接口分页读取。 -->
+
+<template id="thread">
+  <div data-source="/api/community/posts/{{postId}}" class="forum forum-thread">
+    <nav class="forum-crumb">{{communityLink}} <span>/</span> {{breadcrumbCategory}}</nav>
+    <article class="thread-paper">
+      <header>{{authorLine}}
+        <div class="thread-title">
+          <h1>{{title}}</h1>
+          <span class="forum-category">{{categoryBadge}}</span>
+        </div>
+        {{publicationState}}
+        {{reviewNote}}
+      </header>
+      <div class="thread-text">{{body}}</div>
+      {{mediaGallery}}
+      {{observationId}}
+      <footer>{{reactionBar}}
+        <div class="thread-links">{{shareActions}}{{editLink}}{{deleteButton}}{{moderationActions}}</div>
+      </footer>
+    </article>
+    {{discussionPanel}}
+  </div>
+</template>
+
+<template id="publication-state">
+  <div class="thread-meta">{{state}}</div>
+</template>
+
+<template id="review-note">
+  <p class="notice">{{reviewNote}}</p>
+</template>
+
+<template id="linked-observation">
+  <p>{{item}}</p>
+</template>
+
+<template id="share-report-actions">
+  <button type="button" data-share>复制链接</button>
+  <button type="button" data-report>举报</button>
+</template>
+
+<template id="delete-post">
+  <button type="button" data-remove-post>删除我的帖子</button>
+</template>
+
+<template id="discussion-panel">
+  <section class="thread-paper" id="discussion"></section>
+</template>
+
+<template id="copy-link">
+  <label>帖子链接<input readonly value="{{link}}">
+  </label>
+</template>

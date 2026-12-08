@@ -1,0 +1,101 @@
+<!-- 通用详情 #item/{id}。GET /api/item/{id} → RecordController.detail。row 是主记录，文件、子记录和操作历史来自同一响应。 -->
+
+<template id="record-detail">
+  {{heading}}
+  <article class="detail" data-source="/api/item/{{id}}">
+    <div class="tagrow">{{state}}<small>{{category}} · #{{id}}</small>
+    </div>
+    <h1>{{title}}</h1>
+    <p class="meta">{{ownerName}} · {{createdAt}}</p>
+    {{description}}
+    {{fieldValues}}
+    {{mediaPreview}}
+    {{fileInfo}}
+    {{attachmentLinks}}
+    {{candidates}}
+    {{specialistResult}}
+    <div id="detailsmap"></div>
+    <div id="detailactions" class="actions"></div>
+  </article>
+  {{revisions}}
+  {{discussion}}
+  {{history}}
+</template>
+
+<template id="media-preview">
+  <div class="mediawrap">{{media}}{{correctedBoxes}}</div>
+</template>
+
+<template id="count-box">
+  <span class="bbox" style="left:{{left}}%;top:{{top}}%;width:{{width}}%;height:{{height}}%">
+  </span>
+</template>
+
+<template id="file-info">
+  <p class="mediaNote">{{filename}} · {{bytes}} 字节 · {{ext}}</p>
+</template>
+
+<template id="attachment-link">
+  <a class="btn" href="/api/file/{{attachmentId}}" target="_blank" rel="noopener">查看附件 #{{attachmentId}}</a>
+</template>
+
+<template id="recognition-result">
+  <h2>{{mode}}</h2>
+  {{candidates}}
+</template>
+
+<template id="model-prediction">
+  <div class="line">{{id}}<span>{{model}}{{score}}</span>
+  </div>
+  {{catalogNote}}
+</template>
+
+<template id="observation-revision">
+  <details class="panel">
+    <summary>退回前的观察 · 版本 {{version}}</summary>
+    <p>{{reviewer}} · {{time}} · {{reason}}</p>
+    {{kv}}
+  </details>
+</template>
+
+<template id="discussion">
+  <section class="panel conversation">
+    <h2>交流记录</h2>
+    {{children}}
+  </section>
+</template>
+
+<template id="comment">
+  <div class="bubble">
+    <b>{{ownerName}} · {{title}}</b>
+    <p>{{body}}</p>
+    {{assetId}}<small>{{createdAt}}</small>
+  </div>
+</template>
+
+<template id="history">
+  <section class="section panel">
+    <h2>处理历史</h2>
+    {{history}}
+  </section>
+</template>
+
+<template id="history-entry">
+  <div class="line">
+    <span>{{name}} · {{roleIdentity}} · {{prev_state}} {{note}}</span>
+    <small>{{created_at}}</small>
+  </div>
+</template>
+
+<template id="audio-preview">
+  <audio controls src="/api/file/{{asset}}">
+  </audio>
+</template>
+
+<template id="image-preview">
+  <img class="cover-preview" src="/api/file/{{asset}}" alt="记录附件">
+</template>
+
+<template id="track-legend">
+  <p class="meta">棕色虚线为计划样线，蓝色实线为实测或导入轨迹。</p>
+</template>

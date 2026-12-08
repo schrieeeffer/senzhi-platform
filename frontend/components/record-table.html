@@ -1,0 +1,72 @@
+<!-- 与 record-table.js 配合使用。 -->
+
+<template id="select-all">
+  <input type="checkbox" data-all aria-label="全选本页">
+</template>
+
+<template id="bulk-actions">
+  <div class="toolbar selection-tools">
+    <label class="{{cards}}">{{all}} 全选本页</label>
+    <span data-count aria-live="polite">已选 0 条</span>
+    <button type="button" class="danger" data-batch disabled>批量{{verb}}</button>
+    <small data-hint aria-live="polite">
+    </small>
+  </div>
+</template>
+
+<template id="select-row">
+  <input type="checkbox" data-row="{{id}}" aria-label="选择{{title}}">
+</template>
+
+<template id="remove-row">
+  <button type="button" data-del="{{id}}"{{can}}>{{verb}}</button>
+</template>
+
+<template id="record-row">
+  <tr class="selectable-row" data-record-id="{{id}}">
+    <td class="selectcol">{{checkbox}}</td>{{columns}}<td class="actioncell">{{single}}</td>
+  </tr>
+</template>
+
+<template id="value-cell">
+  <td class="{{i}}" data-label="{{label}}">{{render}}</td>
+</template>
+
+<template id="record-table">
+  {{toolbar}}
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="selectcol">{{selectAll}}</th>{{headers}}<th scope="col">操作</th>
+        </tr>
+      </thead>
+      <tbody>{{rows}}</tbody>
+    </table>
+  </div>
+  {{emptyRow}}
+  {{pagination}}
+</template>
+
+<template id="column-header">
+  <th scope="col">{{label}}</th>
+</template>
+
+<template id="empty-table">
+  <div class="empty">没有符合条件的记录</div>
+</template>
+
+<template id="card-grid">
+  <ul class="selectable-cards {{listClass}}">{{rows}}</ul>
+</template>
+
+<template id="record-card">
+  <li class="selectable-card">{{checkbox}}
+    <div>{{render}}</div>
+    {{single}}
+  </li>
+</template>
+
+<template id="empty-cards">
+  <div class="empty">{{empty}}</div>
+</template>

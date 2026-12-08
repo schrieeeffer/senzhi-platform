@@ -1,0 +1,32 @@
+<!-- 专家提问表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
+
+<template id="fields">
+  <label class="field">
+    <span>问题标题</span>
+    <input type="text" name="title" required>
+  </label>
+  <label class="field">
+    <span>专业方向</span>
+    <select name="category">
+      <option value="">请选择</option>
+      <option value="动物">动物</option>
+      <option value="植物">植物</option>
+      <option value="声音">声音</option>
+      <option value="其他">其他</option>
+    </select>
+  </label>
+  <label class="field">
+    <span>意向专家</span>
+    <select name="preferredExpert" data-choices="experts">
+      <option value="">请选择</option>
+    </select>
+  </label>
+  <label class="field">
+    <span>已有观察编号（可选）</span>
+    <input type="text" name="observationId">
+  </label>
+  <label class="field wide">
+    <span>观察背景与疑问</span>
+    <textarea name="body" required></textarea>
+  </label>
+</template>

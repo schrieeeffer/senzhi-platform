@@ -1,0 +1,61 @@
+<!-- 调查成果 #export。GET /api/field-results → SurveyQueryController.results；/api/export.csv 导出当前筛选结果。 -->
+
+<template id="results">
+  {{heading}}
+  <section class="panel" data-source="{{sourceUrl}}">
+    <form id="exportFilters">
+      <div class="formgrid">
+        <label class="field">
+          <span>作业区</span>
+          <select name="areaId">
+            <option value="">全部</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>分区</span>
+          <select name="zoneId">
+            <option value="">全部</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>执行方式</span>
+          <select name="method">
+            <option value="">全部</option>
+            <option value="地面走查">地面走查</option>
+            <option value="无人机巡查">无人机巡查</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>人员</span>
+          <select name="workerId">
+            <option value="">全部</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>物种编号</span>
+          <input type="number" name="speciesId" step="any">
+        </label>
+        <label class="field">
+          <span>从</span>
+          <input type="date" name="since">
+        </label>
+        <label class="field">
+          <span>到</span>
+          <input type="date" name="until">
+        </label>
+        <label class="field">
+          <span>成果类型</span>
+          <select name="kindFilter">
+
+          </select>
+        </label>
+      </div>
+      <div class="actions">
+        <button class="primary">查询成果</button>{{csvDownload}}{{allResultsCsvDownload}}</div>
+    </form>
+  </section>
+  <section class="section panel">
+    <h2>{{names}} · {{counts}}</h2>
+    <div id="exportRows"></div>
+  </section>
+</template>

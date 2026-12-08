@@ -1,0 +1,18 @@
+<!-- 概览样本明细。GET /api/overview/samples → AdminController.overviewSamples。 -->
+
+<template id="media-bar">
+  <div class="chartrow">
+    <span>{{recordLink}}</span>
+    <div class="track stacked">
+      <i style="width:{{imageWidth}}%">
+      </i>
+      <i style="width:{{audioWidth}}%">
+      </i>
+    </div>
+    <b>{{totalSamples}}</b>
+  </div>
+</template>
+
+<template id="retry-page">
+  {{message}} <button type="button">重试</button>
+</template>

@@ -48,7 +48,7 @@ label.field:has(> input[type="checkbox"]) > span {
   margin: 0;
 }
 
-/* 编辑页的空间设计、附件等分段（forms.js 的 #spatial / #upload） */
+/* 编辑页的空间设计、附件等分段（pages/editor/record-editor.html 的 #spatial 和 #upload） */
 #spatial h2,
 #spatial h3 {
   margin: 24px 0 12px;

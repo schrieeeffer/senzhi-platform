@@ -1,0 +1,22 @@
+<!-- 与 area-layers.js 配合使用。 -->
+
+<template id="area-selector">
+  <label>作业区<select data-area>
+    </select>
+  </label>
+  <div data-layers></div>
+</template>
+
+<template id="zone-selector">
+  <label>分区<select data-zone>
+      <option value="">全部分区</option>
+    </select>
+  </label>
+  <div data-map></div>
+  <div data-records></div>
+</template>
+
+<template id="layer-links">
+  <h3>{{name}}（{{length}}）</h3>
+  <div class="actions">{{links}}</div>
+</template>

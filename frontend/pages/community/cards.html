@@ -1,0 +1,64 @@
+<!-- 与 cards.js 配合使用。 -->
+
+<template id="author">
+  <div class="forum-by">
+    <span class="forum-avatar" aria-hidden="true">{{from}}</span>
+    <strong>{{author}}</strong>
+    <span class="forum-dot">·</span>
+    <time>{{published_at}}</time>
+  </div>
+</template>
+
+<template id="photo">
+  <figure>
+    <a href="{{link}}" {{linkAttributes}}>
+      <img loading="{{loadingMode}}" src="/api/file/{{id}}" alt="{{filename}}">{{extraPhotoCount}}</a>{{caption}}</figure>
+</template>
+
+<template id="more-photos">
+  <span class="more-photos">+{{length}}</span>
+</template>
+
+<template id="audio">
+  <label class="forum-audio">{{filename}}<audio controls preload="none" src="/api/file/{{id}}">
+    </audio>
+  </label>
+</template>
+
+<template id="media-gallery">
+  <div class="forum-gallery {{length}}">{{gallery}}</div>
+</template>
+
+<template id="reaction-button">
+  <button type="button" data-reaction="{{kind}}" data-post="{{id}}" aria-pressed="{{pressed}}">{{icon}}<span>{{label}}</span> <b>{{count}}</b>
+  </button>
+</template>
+
+<template id="reactions">
+  <div class="forum-engage">{{likeButton}}{{bookmarkButton}}{{discussionAction}}</div>
+</template>
+
+<template id="discussion-link">
+  <a href="{{postLink}}?discussion=1">{{chatIcon}}讨论 <b>{{comments}}</b>
+  </a>
+</template>
+
+<template id="discussion-button">
+  <span>{{chatIcon}}讨论 <b data-comments-total>{{comments}}</b>
+  </span>
+</template>
+
+<template id="post-card">
+  <article class="forum-card {{lead}}">
+    <div class="forum-card-head">{{authorLine}}<span class="forum-category">{{category}}</span>
+    </div>
+    <div class="forum-story">
+      <div class="forum-copy">
+        <h2>{{ref}}</h2>
+        <p>{{body}}</p>
+      </div>
+      {{mediaGallery}}
+    </div>
+    <footer>{{reactionBar}}{{state}}</footer>
+  </article>
+</template>

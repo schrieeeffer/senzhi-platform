@@ -1,0 +1,125 @@
+<!-- 离线采集 #fieldkit。在浏览器 IndexedDB 保存待传草稿，恢复联网后 POST /api/field/sync → FieldExtensions.sync。 -->
+
+<template id="guest-prompt">
+  {{head}}
+  <p>请使用已分配调查任务的账号登录。</p>
+  {{ref}}
+</template>
+
+<template id="collection-workspace">
+  {{head}}
+  <div class="actions">
+    <button id="downloadpack" class="primary">下载或更新离线任务</button>
+    <button id="sendqueue">立即补传</button>
+  </div>
+  <output id="kitstatus" aria-live="polite">
+  </output>
+  <section class="panel">
+    <label>采集任务<select id="kittask">
+      </select>
+    </label>
+    <div id="kitmap"></div>
+    <div id="kitcontrols"></div>
+  </section>
+  <section class="section panel">
+    <h2>本机待补传</h2>
+    <div id="kitqueue"></div>
+  </section>
+</template>
+
+<template id="queued-record">
+  <div class="line">{{title}} · {{kind}} <button data-discard="{{key}}">移除本机草稿</button>
+  </div>
+</template>
+
+<template id="empty-queue">
+  <p class="muted">没有待补传记录。</p>
+</template>
+
+<template id="task-option">
+  <option value="{{id}}">{{title}}</option>
+</template>
+
+<template id="empty-tasks">
+  <p>联网下载任务后，可在这里采集进行中或需补正的任务。</p>
+</template>
+
+<template id="tracking-controls">
+  <div class="maptools">
+    <button id="kitgps">获取现场定位</button>
+    <button id="kitstart">开始连续轨迹</button>
+    <button id="kitstop" disabled>结束轨迹</button>
+    <label>导入 GPX 或 GeoJSON<input type="file" id="trackfile" accept=".gpx,.geojson,.json">
+    </label>
+  </div>
+  <div aria-live="polite" id="trackstate"></div>
+  {{category}}
+</template>
+
+<template id="observation-draft">
+  <form>
+    <h3>现场观察草稿</h3>
+    <output id="kitdistance" aria-live="polite">
+    </output>
+    <label class="field">
+      <span>记录标题</span>
+      <input type="text" name="title" required>
+    </label>
+    <label class="field">
+      <span>计划点</span>
+      <select name="pointId" required>
+
+      </select>
+    </label>
+    <label class="field">
+      <span>观察日期</span>
+      <input type="date" name="date" required>
+    </label>
+    <label class="field">
+      <span>生境</span>
+      <input type="text" name="habitat" required>
+    </label>
+    <label class="field">
+      <span>观察数量</span>
+      <input type="number" name="quantity" step="any">
+    </label>
+    <label class="field">
+      <span>暂定物种</span>
+      <input type="text" name="tentative">
+    </label>
+    <label class="field wide">
+      <span>行为与特征</span>
+      <textarea name="body"></textarea>
+    </label>
+    <label class="field">
+      <span>经度</span>
+      <input type="number" name="longitude" step="any">
+    </label>
+    <label class="field">
+      <span>纬度</span>
+      <input type="number" name="latitude" step="any">
+    </label>
+    <label class="field">
+      <span>位置来源</span>
+      <select name="locationSource">
+        <option value="手工">手工</option>
+        <option value="地图">地图</option>
+        <option value="GPS">GPS</option>
+        <option value="测试模拟">测试模拟</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>人工补位或例外原因</span>
+      <input type="text" name="reason">
+    </label>
+    <label>现场照片、录音<input type="file" multiple name="media" accept="image/jpeg,image/png,audio/wav,audio/mpeg">
+    </label>
+    <button class="primary">保存到本机草稿</button>
+  </form>
+</template>
+
+<template id="flight-selector">
+  <label>关联本计划架次<select data-flight>
+      <option value="">仅关联任务计划</option>{{flights}}</select>
+  </label>
+</template>

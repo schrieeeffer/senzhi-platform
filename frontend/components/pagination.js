@@ -6,17 +6,17 @@ export function pager({ page = 1, size = 10, total = 0, maxSize = 100 }) {
   const sizes = [...new Set([8, 10, 20, 50, size])]
     .filter((n) => n <= maxSize)
     .sort((a, b) => a - b);
-  return renderTemplate("shared/pager-2", {
+  return renderTemplate("components/pagination.html#pagination", {
     total: nfmt(total),
     page,
     last,
-    page2: page <= 1 ? "disabled" : "",
-    page3: page >= last ? "disabled" : "",
-    sizes: sizes
+    previousDisabled: page <= 1 ? "disabled" : "",
+    nextDisabled: page >= last ? "disabled" : "",
+    pageSizes: sizes
       .map((n) =>
-        renderTemplate("shared/pager", {
-          n: n === size ? "selected" : "",
-          n2: n,
+        renderTemplate("components/pagination.html#page-size-option", {
+          selected: n === size ? "selected" : "",
+          pageSize: n,
         }),
       )
       .join(""),

@@ -4,7 +4,7 @@
  *   base/        设计变量、元素基础样式、按钮与输入控件
  *   layout/      顶栏、侧边导航、页面骨架
  *   components/  跨页面复用的组件：表格、反馈、表单、地图图表
- *   pages/       单个页面或业务模块独有的样式
+ *   ../pages/       单个页面或业务模块独有的样式
  *
  * 设计约定：
  *   颜色  松绿单主色 + 中性灰阶；琥珀、红只用于警示与错误
@@ -29,17 +29,17 @@
 @import url("components/form.css");
 @import url("components/map.css");
 
-@import url("pages/home.css");
-@import url("pages/auth.css");
-@import url("pages/workspace.css");
-@import url("pages/atlas.css");
-@import url("pages/detail.css");
-@import url("pages/identify.css");
-@import url("pages/chat.css");
-@import url("pages/admin.css");
-@import url("pages/field.css");
-@import url("pages/community.css");
-@import url("pages/resources.css");
-@import url("pages/discussion.css");
+@import url("../pages/home/home.css");
+@import url("../pages/auth/auth.css");
+@import url("../pages/account/workspace.css");
+@import url("../pages/atlas/atlas.css");
+@import url("../pages/records/record-detail.css");
+@import url("../pages/identify/identify.css");
+@import url("../pages/chat/chat.css");
+@import url("../pages/admin/admin.css");
+@import url("../pages/field/field.css");
+@import url("../pages/community/community.css");
+@import url("../pages/records/public-resources.css");
+@import url("../pages/community/discussion.css");
 
 @import url("base/compat.css");

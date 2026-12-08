@@ -1,0 +1,159 @@
+<!-- 个人资料、身份对应的入口和通知偏好。GET /api/me；POST /api/profile（AuthController）；/api/delivery（Delivery）。 -->
+
+<template id="guest-workspace">
+  {{head}}
+  <div class="panel empty-state">{{lockIcon}}
+    <h2>登录后使用工作台</h2>
+    <p>保存识别、观察、收藏与提问记录，处理与身份对应的业务。</p>
+    <div class="actions">{{loginLink}}{{registerLink}}</div>
+  </div>
+</template>
+
+<template id="workspace-group">
+  <section class="workgroup">
+    <div class="sectionhead">
+      <h2>{{name}}</h2>
+    </div>
+    <div class="entrygrid compact">{{links}}{{i}}</div>
+  </section>
+</template>
+
+<template id="profile-settings">
+  {{head}}
+  <div class="settings">
+    <section class="settings-block">
+      <header>
+        <h2>基本资料</h2>
+        <p>姓名显示在页面右上角</p>
+      </header>
+      <div class="panel">
+        <form id="profileform">
+          <dl class="settings-static">
+            <div>
+              <dt>登录账号</dt>
+              <dd>{{login}}</dd>
+            </div>
+            <div>
+              <dt>身份</dt>
+              <dd>{{roles}}</dd>
+            </div>
+          </dl>
+          <div class="formgrid">
+            <label class="field">
+              <span>显示姓名</span>
+              <input type="text" name="name" required>
+            </label>
+            <label class="field">
+              <span>邮箱</span>
+              <input type="email" name="email">
+            </label>
+          </div>
+          <div class="actions">
+            <button class="primary">保存修改</button>
+          </div>
+        </form>
+      </div>
+    </section>
+    <section class="settings-block">
+      <header>
+        <h2>通知</h2>
+        <p>站内通知始终开启</p>
+      </header>
+      <div class="panel" id="delivery">
+        <div class="loading">正在读取…</div>
+      </div>
+    </section>
+    <section class="settings-block">
+      <header>
+        <h2>密码</h2>
+      </header>
+      <div class="panel settings-row">
+        <span>
+          <b>重置密码</b>
+          <small>使用注册时保存的恢复码设置新密码</small>
+        </span>{{ref}}</div>
+    </section>
+  </div>
+</template>
+
+<template id="sign-out-button">
+  <button type="button" id="logout">退出系统</button>
+</template>
+
+<template id="workspace-link">
+  <a class="entry" href="{{href}}">
+    <i>{{icon}}</i>
+    <span>
+      <b>{{label}}</b>
+    </span>
+  </a>
+</template>
+
+<template id="delivery-channel">
+  <span>{{label}} <span class="status{{stateClass}}">{{stateLabel}}</span>
+  </span>
+</template>
+
+<template id="notification-toggle">
+  <div class="settings-row">
+    <span>
+      <b>{{label}}</b>
+      <small>{{hint}}</small>
+    </span>
+    <label class="switch">
+      <input type="checkbox" name="{{name}}"{{checked}} aria-label="{{label}}">
+      <span>
+      </span>
+    </label>
+  </div>
+</template>
+
+<template id="delivery-form">
+  <form id="deliveryform">
+    <div class="channel-state">{{emailChannel}}{{smsChannel}}</div>
+    {{emailToggle}}
+    {{smsToggle}}
+    <label class="field">
+      <span>手机号码</span>
+      <input type="tel" name="phone" placeholder="请输入带国际区号的手机号">
+    </label>
+    <div class="actions">
+      <button>保存通知设置</button>
+    </div>
+  </form>
+  <div class="delivery-log">
+    <h3>最近投递</h3>
+    {{deliveryHistory}}
+  </div>
+</template>
+
+<template id="delivery-history">
+  <table>
+    <thead>
+      <tr>
+        <th>渠道</th>
+        <th>通知</th>
+        <th>状态</th>
+        <th>时间</th>
+      </tr>
+    </thead>
+    <tbody>{{events}}</tbody>
+  </table>
+</template>
+
+<template id="delivery-event">
+  <tr>
+    <td>{{channel}}</td>
+    <td>{{title}}</td>
+    <td>{{status}}</td>
+    <td>{{touched}}</td>
+  </tr>
+</template>
+
+<template id="empty-delivery-history">
+  <p class="muted">暂无投递记录</p>
+</template>
+
+<template id="profile-error">
+  <p class="error">{{message}}</p>
+</template>

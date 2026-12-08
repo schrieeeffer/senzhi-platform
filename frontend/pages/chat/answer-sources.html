@@ -1,0 +1,17 @@
+<!-- 与 answer-sources.js 配合使用。 -->
+
+<template id="tool-stats">
+  <p>{{stats}}。</p>
+</template>
+
+<template id="tool-details">
+  <details class="chat-tools-used">
+    <summary>回答依据与会话记录</summary>
+    <ol>{{steps}}</ol>
+    {{memory}}
+  </details>
+</template>
+
+<template id="tool-step">
+  <li>{{s}}</li>
+</template>

@@ -1,0 +1,14 @@
+<!-- 与 file-upload.js 配合使用。 -->
+
+<template id="upload-control">
+  <label class="field{{compact}}">
+    <span>{{prompt}}，单个不超过 12 MiB</span>
+    <input type="file" accept="{{accept}}" {{multiple}}>
+  </label>
+  <div data-upload-list></div>
+</template>
+
+<template id="uploaded-file">
+  <span class="tag">{{get}} <button type="button" data-drop="{{id}}">移除</button>
+  </span>
+</template>

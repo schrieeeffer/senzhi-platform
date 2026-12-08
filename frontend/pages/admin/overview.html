@@ -1,0 +1,91 @@
+<!-- 系统概览。GET /api/overview → AdminController.overview → Reports；统计卡片和筛选条件在 overview.js 绑定。 -->
+
+<template id="overview">
+  <div class="overview-desk" data-source="{{sourceUrl}}">
+    <header class="service-title">
+      <div>
+        <span class="module-label">{{gridIcon}}{{roles}}工作台</span>
+        <h1>系统数据概览</h1>
+        <p class="meta">{{scope}}</p>
+      </div>
+      <div class="actions">{{auditLink}}<button type="button" id="show-overview-filters" aria-expanded="false">筛选</button>
+      </div>
+    </header>
+    <section class="overview-filters" hidden>
+      <form id="overviewfilter" class="filters">
+        <label>单位<select name="unitId">{{unitOptions}}</select>
+        </label>
+        <label>作业区<select name="areaId">{{areaOptions}}</select>
+        </label>
+        <label>物种类别<select name="groupName">
+            <option value="">全部物种</option>{{speciesCategories}}</select>
+        </label>
+        <label>从<input type="date" name="since" value="{{since}}">
+        </label>
+        <label>至<input name="until" type="date" value="{{until}}">
+        </label>
+        <button class="primary">应用筛选</button>{{resetLink}}</form>
+    </section>
+    <div class="overview-metrics">{{speciesMetric}}{{samplesMetric}}{{taskMetric}}{{areaMetric}}{{observationMetric}}{{accountMetric}}</div>
+    <div class="overview-panels">
+      <section class="audit-card">
+        <h2>物种与作业区地理分布</h2>
+        <div id="overviewmap"></div>
+        <small class="meta">点击作业区筛选统计，点击观察点查看记录。</small>
+      </section>
+      <section class="audit-card">
+        <h2>作业任务状态</h2>
+        <div class="status-ring">
+          <div class="donut" role="img" aria-label="调查任务 {{ringTotal}} 个" style="background:{{stops}}">
+            <b>{{formattedTaskTotal}}</b>
+          </div>
+          <div class="status-legend">{{states}}</div>
+        </div>
+      </section>
+      <section class="audit-card">
+        <h2>各物种样本量</h2>
+        <div class="samplebars">
+          <p class="meta">本页物种 · 深绿为图像，浅绿为音频</p>
+          <div id="sample-bars"></div>
+        </div>
+      </section>
+      <section class="audit-card">
+        <h2>样本统计明细</h2>
+        <p>{{unidentifiedSamplesLink}} · {{surveyExportLink}}</p>
+        <div id="statdetail"></div>
+        <div id="sample-page-status" class="mini" role="status"></div>
+      </section>
+    </div>
+    <details class="overview-more">
+      <summary>更多业务统计</summary>
+      <p>巡查样线 {{routes}} · 社区分享 {{posts}} · 专家问题 {{questions}} · 待审核、分派或验收 {{pending}}</p>
+    </details>
+  </div>
+</template>
+
+<template id="species-category-option">
+  <option {{groupName}}>{{x}}</option>
+</template>
+
+<template id="state-legend">
+  <span{{emptyClass}}>
+    <i style="background:{{color}}">
+    </i>{{label}}<b>{{count}}</b>
+  </span>
+</template>
+
+<template id="filter-options">
+  <option value="">全部</option>{{rows}}
+</template>
+
+<template id="filter-option">
+  <option value="{{id}}" {{v}}>{{title}}</option>
+</template>
+
+<template id="metric">
+  <div class="metric">
+    <span>{{label}}</span>
+    <b>{{value}}</b>
+    <small>{{context}}</small>
+  </div>
+</template>

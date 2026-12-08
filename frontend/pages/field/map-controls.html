@@ -1,0 +1,48 @@
+<!-- 与 map-controls.js 配合使用。 -->
+
+<template id="map-canvas">
+  <svg class="map" viewBox="0 0 760 320" preserveAspectRatio="none" role="img" aria-label="WGS84 交互点位与作业边界">
+  </svg>
+  <div class="maptools"></div>
+</template>
+
+<template id="boundary-editor">
+  <h2>作业边界与中心</h2>
+  <div class="filters">
+    <label>形状 <select data-shape>
+        <option>矩形</option>
+        <option>多边形</option>
+        <option>圆形</option>
+      </select>
+    </label>
+    <label>地图操作 <select data-mode>
+        <option>顶点</option>
+        <option>中心点</option>
+      </select>
+    </label>
+    <label data-radius>半径（米） <input type="number" min="1" max="100000" value="250">
+    </label>
+  </div>
+  <div data-map></div>
+  <div class="maptools">
+    <button type="button" data-undo>撤销顶点</button>
+    <button type="button" data-reset>重置</button>
+    <button type="button" data-gps>设备定位中心</button>
+  </div>
+  <div data-values></div>
+  <p class="meta">矩形取对角两点，多边形依次取点。可输入经纬度或拖动标记调整。</p>
+</template>
+
+<template id="coordinate-row">
+  <div class="pointRow">
+    <b>{{pointLabel}}</b>
+    <label>经度 <input data-i="{{pointIndex}}" data-k="0" type="number" step="any" value="{{longitude}}">
+    </label>
+    <label>纬度 <input data-i="{{pointIndex}}" data-k="1" type="number" step="any" value="{{latitude}}">
+    </label>
+  </div>
+</template>
+
+<template id="add-vertex">
+  <button type="button" data-add>添加顶点坐标</button>
+</template>

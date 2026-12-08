@@ -1,3 +1,4 @@
+import { apiGet, apiPost } from "./api.js";
 import { renderTemplate } from "./templates.js";
 export const names = {
   species: "物种图鉴",
@@ -60,10 +61,7 @@ export function role(...r) {
 export function html(v) {
   return String(v == null ? "" : v).replace(
     /[&<>"']/g,
-    (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        c
-      ],
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
   );
 }
 export const nfmt = (v) => Number(v || 0).toLocaleString("en-US");
@@ -101,8 +99,7 @@ export const iconPaths = {
   route:
     "M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M8 17h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7",
   send: "M21 3 3 10l7 3 3 7z M10 13 21 3",
-  building:
-    "M4 21V5l8-2v18 M12 9h8v12 M3 21h18 M7 8h2m-2 4h2m-2 4h2m7-4h1m-1 4h1",
+  building: "M4 21V5l8-2v18 M12 9h8v12 M3 21h18 M7 8h2m-2 4h2m-2 4h2m7-4h1m-1 4h1",
   award: "M18 9a6 6 0 1 1-12 0 6 6 0 0 1 12 0 M8.5 14 7 21l5-3 5 3-1.5-7",
   help: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14 M12 17.5v.01",
   note: "M5 3h14v18H5z M9 8h6 M9 12h6 M9 16h3",
@@ -114,42 +111,18 @@ export const iconPaths = {
   lock: "M5 11h14v10H5z M8 11V7a4 4 0 0 1 8 0v4",
 };
 export function icon(name) {
-  return renderTemplate("shared/icon", {
+  return renderTemplate("components/ui-elements.html#icon", {
     iconPaths: iconPaths[name] || iconPaths.file,
   });
 }
-export async function api(path, body, options = {}) {
-  const opt = { credentials: "same-origin", headers: {}, ...options };
-  if (body !== undefined) {
-    opt.method = "POST";
-    opt.headers["X-Senzhi"] = "1";
-    if (body instanceof FormData) opt.body = body;
-    else {
-      opt.headers["Content-Type"] = "application/json";
-      opt.body = JSON.stringify(body);
-    }
+window.addEventListener("senzhi:session-expired", () => {
+  if (who.id) {
+    user({ role: "GUEST", id: 0 });
+    window.dispatchEvent(new Event("identitychange"));
   }
-  const r = await fetch("/api/" + path, opt);
-  let data;
-  try {
-    data = await r.json();
-  } catch (e) {
-    throw Error("服务暂时没有返回有效数据（" + r.status + "）");
-  }
-  if (!r.ok) {
-    if (r.status === 401 && who.id) {
-      user({ role: "GUEST", id: 0 });
-      window.dispatchEvent(new Event("identitychange"));
-    }
-    throw Object.assign(Error(data.error || "请求失败（" + r.status + "）"), {
-      details: data,
-      status: r.status,
-    });
-  }
-  return data;
-}
+});
 export async function choices() {
-  if (!choicesCache) choicesCache = await api("choices");
+  if (!choicesCache) choicesCache = await apiGet("/api/choices");
   return choicesCache;
 }
 export function toast(s, bad = false) {
@@ -160,9 +133,7 @@ export function toast(s, bad = false) {
   setTimeout(() => el.remove(), bad ? 8500 : 4400);
 }
 export function route() {
-  const accountPage = /^\/(login|register|reset)\.html$/.exec(
-    location.pathname,
-  );
+  const accountPage = /^\/(login|register|reset)\.html$/.exec(location.pathname);
   const hash =
       location.hash.slice(1) ||
       (accountPage
@@ -197,7 +168,7 @@ export function refresh() {
   window.dispatchEvent(new Event("senzhi:refresh"));
 }
 export async function signOut() {
-  await api("auth/logout", {});
+  await apiPost("/api/auth/logout", {});
   localStorage.removeItem("senzhi-field-owner");
   user({ id: 0, role: "GUEST" });
   go("home");
@@ -206,7 +177,7 @@ export function login() {
   go("login", { next: location.hash.slice(1) || route().path });
 }
 export function ref(href, label, cls = "") {
-  return renderTemplate("shared/ref", {
+  return renderTemplate("components/ui-elements.html#internal-link", {
     cls: html(cls),
     href: html(href),
     label: html(label),
@@ -214,7 +185,7 @@ export function ref(href, label, cls = "") {
 }
 export function ext(href, label) {
   return /^https?:\/\//i.test(href || "")
-    ? renderTemplate("shared/ext", {
+    ? renderTemplate("components/ui-elements.html#external-link", {
         href: html(href),
         label: html(label || href),
       })
@@ -250,23 +221,18 @@ export function setRoot(markup) {
 }
 /** 页头：标题、可选说明，以及右侧操作区（已转义的 HTML）。 */
 export function head(title, desc = "", actions = "") {
-  return renderTemplate("shared/head-pagehead", {
+  return renderTemplate("components/ui-elements.html#page-heading", {
     title: html(title),
-    desc: desc ? renderTemplate("shared/head", { desc: html(desc) }) : "",
-    actions: actions ? renderTemplate("shared/head-actions", { actions }) : "",
+    desc: desc
+      ? renderTemplate("components/ui-elements.html#description", { desc: html(desc) })
+      : "",
+    actions: actions
+      ? renderTemplate("components/ui-elements.html#page-actions", { actions })
+      : "",
   });
 }
 const stateTones = {
-  ok: [
-    "已发布",
-    "已通过",
-    "已完成",
-    "成功",
-    "已答复",
-    "有效",
-    "已确认",
-    "已解决",
-  ],
+  ok: ["已发布", "已通过", "已完成", "成功", "已答复", "有效", "已确认", "已解决"],
   run: ["进行中", "处理中"],
   bad: ["退回修改", "已下架", "失败", "已拒收", "已停用", "需补正", "无效"],
   idle: ["草稿", "已取消", "已关闭", "已读", "已归档", "未提交"],
@@ -275,15 +241,16 @@ const stateTones = {
 export function status(state) {
   const text = String(state == null ? "" : state);
   if (!text) return "—";
-  const tone =
-    Object.keys(stateTones).find((k) => stateTones[k].includes(text)) || "warn";
-  return renderTemplate("shared/status", { tone, text: html(text) });
+  const tone = Object.keys(stateTones).find((k) => stateTones[k].includes(text)) || "warn";
+  return renderTemplate("components/ui-elements.html#status", { tone, text: html(text) });
 }
 export function kv(pairs) {
-  return renderTemplate("shared/kv-definition", {
+  return renderTemplate("components/ui-elements.html#field-list", {
     pairs: pairs
       .filter((x) => x[1] != null && x[1] !== "")
-      .map(([k, v]) => renderTemplate("shared/kv", { k: html(k), v }))
+      .map(([k, v]) =>
+        renderTemplate("components/ui-elements.html#field-value", { k: html(k), v }),
+      )
       .join(""),
   });
 }
@@ -308,7 +275,7 @@ export function date(value) {
 export function modal(title, inner) {
   const d = document.querySelector("#modal");
   if (d.open && d.close) d.close();
-  d.innerHTML = renderTemplate("shared/modal-sectionhead", {
+  d.innerHTML = renderTemplate("components/ui-elements.html#dialog-title", {
     title: html(title),
     inner,
   });
@@ -336,12 +303,12 @@ export function fields(defs, defaults = {}) {
         attr = ' name="' + html(key) + '" ' + (required ? "required" : "");
       let control;
       if (type === "select")
-        control = renderTemplate("shared/field-select", {
+        control = renderTemplate("components/ui-elements.html#select", {
           attr,
           options: opts
             .map((o) => {
               let [v, t] = Array.isArray(o) ? o : [o, o];
-              return renderTemplate("shared/field-option", {
+              return renderTemplate("components/ui-elements.html#option", {
                 value: html(v),
                 selected: String(value) === String(v) ? "selected" : "",
                 label: html(t),
@@ -350,23 +317,23 @@ export function fields(defs, defaults = {}) {
             .join(""),
         });
       else if (type === "textarea")
-        control = renderTemplate("shared/field-textarea", {
+        control = renderTemplate("components/ui-elements.html#textarea", {
           attr,
           value: html(value),
         });
       else if (type === "check")
-        control = renderTemplate("shared/field-checkbox", {
+        control = renderTemplate("components/ui-elements.html#checkbox", {
           attr,
           checked: value ? " checked" : "",
         });
       else
-        control = renderTemplate("shared/field-input", {
+        control = renderTemplate("components/ui-elements.html#input", {
           type: html(type),
           attr,
           value: html(value),
           step: type === "number" ? 'step="any"' : "",
         });
-      return renderTemplate("shared/field-label", {
+      return renderTemplate("components/ui-elements.html#form-field", {
         widthClass: type === "textarea" ? "wide" : "",
         label: html(label),
         control,
@@ -378,8 +345,7 @@ export function fields(defs, defaults = {}) {
 export function fillForm(form, values, choices = {}) {
   for (const [name, rows] of Object.entries(choices)) {
     const select = form.elements.namedItem(name);
-    for (const row of rows)
-      select.add(new Option(row.title || row.name, row.id));
+    for (const row of rows) select.add(new Option(row.title || row.name, row.id));
   }
   for (const input of form.querySelectorAll("[name]")) {
     const value = values[input.name];
@@ -415,16 +381,10 @@ export function submit(f, handler) {
     }
   };
 }
-export function dialogForm(
-  title,
-  defs,
-  handler,
-  defaults = {},
-  afterSave = refresh,
-) {
+export function dialogForm(title, defs, handler, defaults = {}, afterSave = refresh) {
   const d = modal(
     title,
-    renderTemplate("shared/dialog-form-formgrid", {
+    renderTemplate("components/ui-elements.html#dialog-form", {
       fields: fields(defs, defaults),
     }),
   );
@@ -456,7 +416,7 @@ export async function removeRows(kind, ids, after, verb = "移出") {
         "，操作后将移出当前列表。";
   const d = modal(
     "确认" + verb,
-    renderTemplate("shared/remove-rows-actions", {
+    renderTemplate("components/ui-elements.html#confirm-removal", {
       description,
       verb: html(verb),
     }),
@@ -467,7 +427,7 @@ export async function removeRows(kind, ids, after, verb = "移出") {
       const b = d.querySelector("#confirmDelete");
       b.disabled = true;
       try {
-        const r = await api("remove/" + kind, { ids });
+        const r = await apiPost("/api/remove/" + kind, { ids });
         closeModal();
         toast(
           "已" +
@@ -476,8 +436,7 @@ export async function removeRows(kind, ids, after, verb = "移出") {
             r.success +
             " 条" +
             (r.failed.length
-              ? "\n" +
-                r.failed.map((x) => "#" + x.id + " " + x.reason).join("\n")
+              ? "\n" + r.failed.map((x) => "#" + x.id + " " + x.reason).join("\n")
               : ""),
           r.failed.length > 0,
         );

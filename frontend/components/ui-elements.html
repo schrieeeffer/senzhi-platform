@@ -1,0 +1,97 @@
+<!-- 全站共享的链接、标题、表单和弹窗；由 ui.js 填入已经转义的值。 -->
+
+<template id="icon">
+  <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+    <path d="{{iconPaths}}"/>
+  </svg>
+</template>
+
+<template id="internal-link">
+  <a class="{{cls}}" href="{{href}}">{{label}}</a>
+</template>
+
+<template id="external-link">
+  <a target="_blank" rel="noopener noreferrer" href="{{href}}">{{label}}</a>
+</template>
+
+<template id="page-heading">
+  <div class="pagehead">
+    <div>
+      <h1>{{title}}</h1>
+      {{desc}}
+    </div>
+    {{actions}}
+  </div>
+</template>
+
+<template id="description">
+  <p>{{desc}}</p>
+</template>
+
+<template id="page-actions">
+  <div class="actions">{{actions}}</div>
+</template>
+
+<template id="status">
+  <span class="status {{tone}}">{{text}}</span>
+</template>
+
+<template id="field-list">
+  <dl class="definition">{{pairs}}</dl>
+</template>
+
+<template id="field-value">
+  <dt>{{k}}</dt>
+  <dd>{{v}}</dd>
+</template>
+
+<template id="dialog-title">
+  <div class="sectionhead">
+    <h2>{{title}}</h2>
+    <button type="button" data-close>关闭</button>
+  </div>
+  {{inner}}
+</template>
+
+<template id="select">
+  <select{{attr}}>{{options}}</select>
+</template>
+
+<template id="option">
+  <option value="{{value}}" {{selected}}>{{label}}</option>
+</template>
+
+<template id="textarea">
+  <textarea{{attr}}>{{value}}</textarea>
+</template>
+
+<template id="checkbox">
+  <input type="checkbox"{{attr}}{{checked}}>
+</template>
+
+<template id="input">
+  <input type="{{type}}"{{attr}} value="{{value}}" {{step}}>
+</template>
+
+<template id="form-field">
+  <label class="field {{widthClass}}">
+    <span>{{label}}</span>{{control}}</label>
+</template>
+
+<template id="dialog-form">
+  <form>
+    <div class="formgrid">{{fields}}</div>
+    <div class="actions">
+      <button type="button" data-cancel>取消</button>
+      <button class="primary" type="submit">确认</button>
+    </div>
+  </form>
+</template>
+
+<template id="confirm-removal">
+  <p>{{description}}</p>
+  <div class="actions">
+    <button type="button" data-cancel>取消</button>
+    <button class="primary" id="confirmDelete">确认{{verb}}</button>
+  </div>
+</template>

@@ -1,0 +1,233 @@
+/* 记录详情页（record-detail.html 和 ../atlas/species-profile.html）：字段表、物种档案、媒体样本、会话。 */
+.detail {
+  margin-bottom: 16px;
+}
+.detail p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.detail .tagrow {
+  margin: 10px 0;
+}
+.definition {
+  display: grid;
+  grid-template-columns: minmax(80px, 112px) 1fr;
+  gap: 8px 16px;
+  margin: 12px 0;
+}
+.definition dt {
+  color: var(--muted);
+}
+.definition dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* 物种档案 */
+.profilebox {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 32%);
+  gap: 24px;
+}
+.profilebox img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.speciesCover {
+  min-width: 0;
+  margin: 0;
+}
+.speciesCover img {
+  display: block;
+  object-fit: contain;
+  background: var(--surface-2);
+}
+.speciesCover figcaption,
+.factsource,
+.bibliography {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.speciesCover figcaption {
+  margin-top: 0.4em;
+}
+.speciesFact {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.speciesFact p {
+  margin: 0.45rem 0;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+.factsource small {
+  display: block;
+  margin-top: 0.2em;
+}
+.morefacts,
+.bibliography {
+  margin-top: 0.6em;
+}
+.morefacts summary,
+.bibliography summary {
+  color: var(--pine);
+  cursor: pointer;
+}
+.morefacts[open] > p {
+  margin-top: 1rem;
+}
+
+/* 资料比对、物候月份、样本统计 */
+.evidence {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.evidence summary {
+  font-weight: 500;
+  cursor: pointer;
+}
+.evidence del {
+  color: #865343;
+}
+.evidence ins {
+  color: var(--pine);
+}
+.months {
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  max-width: 550px;
+}
+.months > div {
+  flex: 1;
+  font-size: 12px;
+  text-align: center;
+}
+.months i {
+  display: block;
+  min-height: 1px;
+  background: var(--leaf);
+}
+.months small {
+  white-space: nowrap;
+}
+.samplebars {
+  margin-block: 1rem;
+}
+.samplebars .stacked {
+  display: flex;
+}
+.samplebars .stacked i + i {
+  background-color: #9bb887;
+}
+
+/* 图像、音频样本 */
+.detailphoto {
+  width: min(100%, 420px);
+  max-height: 305px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.cover-preview {
+  width: auto;
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: var(--radius);
+}
+.mediawrap {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+.bbox {
+  position: absolute;
+  border: 2px solid #fbd352;
+}
+.samplegrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.samplegrid a {
+  width: 120px;
+}
+.samplegrid img {
+  width: 100%;
+  height: 82px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.mediaNote {
+  color: var(--muted);
+  font-size: 12px;
+}
+.actions input:not([type="checkbox"]) {
+  max-width: 190px;
+}
+
+/* 会话记录 */
+.conversation {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0;
+}
+.bubble {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.bubble.user {
+  margin-left: 9%;
+  border-color: transparent;
+  background: var(--moss);
+}
+.messageText {
+  white-space: pre-wrap;
+}
+
+@media (max-width: 800px) {
+  .profilebox {
+    display: block;
+  }
+  .profilebox img {
+    height: 190px;
+    margin-top: 12px;
+  }
+}
+@media (max-width: 540px) {
+  .definition {
+    grid-template-columns: 85px 1fr;
+  }
+  .profilebox img {
+    height: 168px;
+  }
+}
+.bird-recordings article {
+  display: grid;
+  gap: 6px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line, #dbe2dd);
+}
+.bird-recordings article:last-child {
+  border-bottom: 0;
+}
+.bird-recordings audio {
+  width: min(100%, 36rem);
+}
+.bird-recordings article p {
+  margin: 0;
+}
+.bird-recordings h2 small {
+  font-size: .8rem;
+  font-weight: 400;
+}
+.bird-recordings article small {
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,39 @@
+<!-- 图鉴检索 #atlas。GET /api/list/species → AtlasController.searchSpecies → Directory.search。rows 显示当前页物种，total 显示命中数。 -->
+
+<template id="search-results">
+  {{heading}}
+  <div class="panel" data-source="{{sourceUrl}}">{{searchForm}}
+    <div id="specieslist"></div>
+  </div>
+</template>
+
+<template id="catalog-downloads">
+  <a class="btn" href="/api/catalog.zip" title="物种名录、分类与关联资料（ZIP）">{{downloadIcon}}下载数据</a>{{birdCoverageLink}}{{addSpeciesLink}}
+</template>
+
+<template id="bird-coverage-download">
+  <a class="btn" href="/api/bird-audio/coverage.csv">鸟声覆盖清单</a>
+</template>
+
+<template id="add-species">
+  <a class="primary" href="#new/species?space=work">{{plusIcon}}新增物种</a>
+</template>
+
+<template id="search-filters">
+  <select name="category">
+    <option value="">动植物全部</option>{{categoryOptions}}</select>
+  <select name="coverage" aria-label="本地资料">{{coverageOptions}}</select>
+</template>
+
+<template id="category-option">
+  <option {{selected}}>{{categoryName}}</option>
+</template>
+
+<template id="coverage-option">
+  <option value="{{value}}" {{selected}}>{{label}}</option>
+</template>
+
+<template id="species-name">
+  {{profileLink}}<br>
+  <em class="latin">{{latin}}</em>
+</template>

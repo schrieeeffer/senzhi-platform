@@ -1,0 +1,25 @@
+<!-- 与 list-filters.js 配合使用。 -->
+
+<template id="list-filters">
+  <form class="filters" id="query">
+    <input name="q" placeholder="关键词查询" aria-label="关键词" value="{{keyword}}">{{statusFilter}}{{domainFilters}}{{sortFilter}}<button class="primary">查询</button>
+    <button type="button" data-clear>重置</button>
+  </form>
+</template>
+
+<template id="status-filter">
+  <select name="state" aria-label="状态">
+    <option value="">全部状态</option>{{statusOpts}}</select>
+</template>
+
+<template id="status-option">
+  <option {{state}}>{{s}}</option>
+</template>
+
+<template id="field-filter">
+  <select name="sort" aria-label="排序">{{items}}</select>
+</template>
+
+<template id="field-option">
+  <option value="{{k}}" {{sort}}>{{t}}</option>
+</template>

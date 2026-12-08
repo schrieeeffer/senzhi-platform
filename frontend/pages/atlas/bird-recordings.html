@@ -1,0 +1,23 @@
+<!-- 物种档案的鸟声列表。SpeciesProfileQuery 调用 BirdRecordings.forSpecies，浏览器从 /api/file/{id} 播放选中的录音。 -->
+
+<template id="recordings">
+  <section class="section bird-recordings">
+    <h2>野外鸟声 <small>{{length}} 段</small>
+    </h2>
+    {{rows}}
+  </section>
+</template>
+
+<template id="recording">
+  <article>
+    <header>
+      <strong>{{name}}</strong> {{sampleLink}}</header>
+    {{meta}}<audio controls preload="none" aria-label="{{audioLabel}}" src="/api/file/{{asset_id}}">
+    </audio>
+    <small>{{credit}} · {{originalRecording}} · {{licenseLink}}{{taxonomyLink}}</small>
+  </article>
+</template>
+
+<template id="recording-metadata">
+  <p>{{meta}}</p>
+</template>

@@ -1,0 +1,17 @@
+<!-- 与 audio-preview.js 配合使用。 -->
+
+<template id="waveform">
+  <div class="wave-stage">
+    <canvas aria-label="音频波形">
+    </canvas>
+    <span data-wave-status>正在读取声音…</span>
+  </div>
+  <div class="audio-transport">
+    <button type="button" data-play aria-label="播放声音">▶ 播放</button>
+    <span data-elapsed>00:00</span>
+    <input type="range" min="0" max="1000" value="0" data-seek aria-label="播放位置">
+    <span data-duration>—</span>
+  </div>
+  <audio preload="metadata">
+  </audio>
+</template>

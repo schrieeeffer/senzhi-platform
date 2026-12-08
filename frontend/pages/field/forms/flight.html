@@ -1,0 +1,28 @@
+<!-- 无人机架次表单。输入控件的 name 是提交字段，由 pages/editor/record-editor.js 读取并保存。 -->
+
+<template id="fields">
+  <label class="field">
+    <span>架次编号</span>
+    <input type="text" name="title" required>
+  </label>
+  <label class="field">
+    <span>任务编号</span>
+    <input type="text" name="taskId" required>
+  </label>
+  <label class="field">
+    <span>起飞时间</span>
+    <input type="datetime-local" name="start" required>
+  </label>
+  <label class="field">
+    <span>结束时间</span>
+    <input type="datetime-local" name="end" required>
+  </label>
+  <label class="field wide">
+    <span>架次总结</span>
+    <textarea name="body" required></textarea>
+  </label>
+  <label class="field">
+    <span>异常情况</span>
+    <input type="text" name="reason">
+  </label>
+</template>

@@ -9,7 +9,7 @@
         <link rel="stylesheet" href="${applicationScope.uiBase}css/main.css">
     </head>
     <body>
-        <main class="paper">
+        <main data-view="frontend/WEB-INF/jsp/observations.jsp" class="paper">
             <a href="/#workspace">返回工作台</a>
             <h1>个人观察手记</h1>
             <p><c:out value="${applicationScope.platformName}"/> · <c:out value="${requestScope.name}"/></p>
@@ -55,6 +55,6 @@
 
         <div id="toasts" aria-live="polite"></div>
         <dialog id="modal"></dialog>
-        <script type="module" src="${applicationScope.uiBase}practice.js"></script>
+        <script type="module" src="${applicationScope.uiBase}pages/observations/observation-list.js"></script>
     </body>
 </html>

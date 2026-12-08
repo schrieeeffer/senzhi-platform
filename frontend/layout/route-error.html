@@ -1,0 +1,9 @@
+<!-- 路由加载失败时的反馈。交互入口为 app.js。 -->
+
+<template id="route-error">
+  {{head}}
+  <div class="panel">
+    <p class="error">{{message}}</p>
+    <div class="actions">{{ref}}<button id="retry">重试</button>{{id}}</div>
+  </div>
+</template>

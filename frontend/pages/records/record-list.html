@@ -1,0 +1,39 @@
+<!-- 通用列表 #list/{kind}。GET /api/list/{kind}；RecordController.list 处理业务记录，AdminController 处理账号和日志。 -->
+
+<template id="record-list">
+  {{heading}}
+  <section class="panel" data-source="{{sourceUrl}}">{{searchForm}}
+    <div id="listing"></div>
+    <div id="areamap"></div>
+  </section>
+</template>
+
+<template id="account-role">
+  <span class="tag">{{roles}}</span>
+</template>
+
+<template id="kind-filter">
+  <select name="category">
+    <option value="">全部类型</option>{{opts}}</select>
+</template>
+
+<template id="kind-option">
+  <option {{category}}>{{s}}</option>
+</template>
+
+<template id="date-range">
+  <input aria-label="开始日期" name="since" type="date" value="{{since}}">
+  <input aria-label="截止日期" name="until" type="date" value="{{until}}">
+</template>
+
+<template id="authorize-account">
+  <button data-account="{{id}}">调整</button>
+</template>
+
+<template id="create-record">
+  <a class="primary" href="{{url}}">{{plusIcon}}{{work}}</a>
+</template>
+
+<template id="map-link">
+  <button id="showmap">名录 / 地图</button>
+</template>
